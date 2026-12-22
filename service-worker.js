@@ -23,13 +23,13 @@
 importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
  
 // Mude esta versão a cada deploy para forçar atualização automática
-const CACHE_NAME = 'reset-emocional-v11';
+const CACHE_NAME = 'reset-emocional-v12';
 const ASSETS = [
-  '/projeto_reset/',
-  '/projeto_reset/index.html',
-  '/projeto_reset/manifest.json',
-  '/projeto_reset/icon-192.png',
-  '/projeto_reset/icon-512.png'
+  './',
+  './index.html',
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png'
 ];
  
 // INSTALL — baixa todos os assets na nova versão
@@ -71,7 +71,7 @@ self.addEventListener('fetch', event => {
       .catch(() => {
         // Sem rede — usa cache
         return caches.match(event.request)
-          .then(cached => cached || caches.match('/projeto_reset/'));
+          .then(cached => cached || caches.match('./'));
       })
   );
 });
