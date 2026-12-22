@@ -2438,7 +2438,7 @@ body.theme-aquarela .theme-toggle, body.theme-aquarela .settings-toggle { displa
   <div class="landing-grid g3">
     <button class="tile grande" onclick="abrirDesacelera()"><img src="img/ic-reset.png" alt=""><span>Desacelera</span></button>
     <button class="tile grande" onclick="abrirEscritaDireto()"><img src="img/ic-tira.png" alt=""><span>Resetando</span></button>
-    <button class="tile grande" onclick="alert('Aula pra ti: em breve 🧡')"><img src="img/ic-comunidade.png" alt=""><span>Aula<br>pra ti</span></button>
+    <button class="tile grande" onclick="abrirAulaPraTi()"><img src="img/ic-comunidade.png" alt=""><span>Aula<br>pra ti</span></button>
   </div>
 
   <button class="banner-comunidade" onclick="window.open('https://kjansenbonatto.github.io/reset-novo-layout/comunidade.html','_blank')">
@@ -7584,6 +7584,77 @@ onAuthStateChanged(auth, async function(user){
     conferindoAcesso = false;
   }
 });
+</script>
+
+<div id="aula-pra-ti" style="display:none;position:fixed;inset:0;z-index:9999;background:#F4ECDF;overflow-y:auto;padding:24px 18px 40px;box-sizing:border-box;font-family:'Poppins',sans-serif;">
+  <div style="max-width:520px;margin:0 auto;">
+    <button onclick="fecharAulaPraTi()" style="background:transparent;border:1.5px solid rgba(73,94,61,.35);color:#495E3D;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:20px;">← Voltar</button>
+    <p style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#E8601C;font-weight:600;margin:0 0 8px;">Aula pra ti</p>
+    <h2 style="font-family:'Playfair Display',serif;font-size:30px;line-height:1.2;color:#231E18;margin:0 0 12px;">O que a tua emoção tá tentando te dizer</h2>
+    <p style="font-size:16px;line-height:1.6;color:rgba(35,30,24,.72);margin:0 0 20px;">Toda emoção revela uma necessidade que tá sendo suprida ou não. Nessa aula, tu aprende a identificar a necessidade por trás do que tu sente, pra saber qual ação tomar. 🧡</p>
+    <div style="position:relative;width:100%;padding-top:56.25%;border-radius:20px;overflow:hidden;background:#231E18;box-shadow:0 16px 40px rgba(35,30,24,.18);">
+      <div id="aula-player" style="position:absolute;inset:0;"></div>
+    </div>
+    <p id="aula-parte" style="font-size:14px;color:#495E3D;font-weight:600;margin:14px 0 0;text-align:center;">Parte 1 de 3</p>
+    <div style="background:#495E3D;border-radius:24px;padding:24px 22px;margin-top:28px;text-align:center;">
+      <p style="font-family:'Playfair Display',serif;font-size:24px;color:#F4ECDF;margin:0 0 8px;">Saber não é viver</p>
+      <p style="font-size:15px;line-height:1.6;color:rgba(244,236,223,.85);margin:0 0 18px;">Na Comunidade Emocionadas, tu pratica isso todo mês, com aula ao vivo e o aplicativo completo. A partir de R$ 39,90/mês.</p>
+      <a href="https://kjansenbonatto.github.io/reset-novo-layout/comunidade.html" target="_blank" rel="noopener" style="display:inline-block;background:#E8601C;color:#fff;text-decoration:none;border-radius:999px;padding:14px 28px;font-size:16px;font-weight:600;">Quero entrar 🧡</a>
+    </div>
+  </div>
+</div>
+<script>
+var aulaTrechos=[[8,435],[810,970],[2745,3380]];
+var aulaPlayer=null, aulaParte=0, aulaTimer=null, aulaApiPronta=false;
+function carregarApiAula(){
+  if(window.YT && window.YT.Player){ aulaApiPronta=true; return; }
+  if(document.getElementById('yt-api')) return;
+  var tag=document.createElement('script'); tag.id='yt-api'; tag.src='https://www.youtube.com/iframe_api';
+  document.head.appendChild(tag);
+}
+window.onYouTubeIframeAPIReady=function(){ aulaApiPronta=true; if(document.getElementById('aula-pra-ti').style.display==='block') criarPlayerAula(); };
+function criarPlayerAula(){
+  if(aulaPlayer || !window.YT || !window.YT.Player) return;
+  aulaPlayer=new YT.Player('aula-player',{
+    videoId:'Uq0dlQW_5qY',
+    playerVars:{rel:0,modestbranding:1,playsinline:1,start:aulaTrechos[0][0]},
+    events:{onReady:function(e){ tocarParteAula(0); }, onStateChange:function(e){ if(e.data===YT.PlayerState.ENDED) proximaParteAula(); }}
+  });
+}
+function tocarParteAula(i){
+  aulaParte=i;
+  document.getElementById('aula-parte').textContent='Parte '+(i+1)+' de 3';
+  if(!aulaPlayer) return;
+  aulaPlayer.seekTo(aulaTrechos[i][0],true);
+  aulaPlayer.playVideo();
+  clearInterval(aulaTimer);
+  aulaTimer=setInterval(function(){
+    if(!aulaPlayer || !aulaPlayer.getCurrentTime) return;
+    if(aulaPlayer.getCurrentTime()>=aulaTrechos[aulaParte][1]-0.4) proximaParteAula();
+  },500);
+}
+function proximaParteAula(){
+  clearInterval(aulaTimer);
+  if(aulaParte<aulaTrechos.length-1){ tocarParteAula(aulaParte+1); }
+  else{
+    document.getElementById('aula-parte').textContent='Aula concluída 🧡';
+    if(aulaPlayer && aulaPlayer.pauseVideo) aulaPlayer.pauseVideo();
+  }
+}
+function abrirAulaPraTi(){
+  document.getElementById('aula-pra-ti').style.display='block';
+  document.body.style.overflow='hidden';
+  carregarApiAula();
+  if(aulaApiPronta || (window.YT && window.YT.Player)){
+    if(aulaPlayer){ tocarParteAula(0); } else { criarPlayerAula(); }
+  }
+}
+function fecharAulaPraTi(){
+  clearInterval(aulaTimer);
+  if(aulaPlayer && aulaPlayer.pauseVideo) aulaPlayer.pauseVideo();
+  document.getElementById('aula-pra-ti').style.display='none';
+  document.body.style.overflow='';
+}
 </script>
 </body>
 </html>
