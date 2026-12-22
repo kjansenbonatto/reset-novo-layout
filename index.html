@@ -6927,14 +6927,14 @@ const RODA_TONS = {
   relac:     ['#A8A29A', '#7D766C', '#5C554D']
 };
 const RODA_NOMES_CURTOS = {
-  diversao: 'Diversão', felicidade: 'Felicidade', espiritualidade: 'Espiritualidade',
+  diversao: 'Diversão', felicidade: 'Felicidade', espiritualidade: 'Espiritual',
   saudeFisica: 'Saúde', intelectual: 'Intelectual', saudeEmocional: 'Emocional',
   contribuicaoSocial: 'Contribuição', recursosFinanceiros: 'Finanças', carreira: 'Carreira',
   amor: 'Amor', familia: 'Família', vidaSocial: 'Vida Social'
 };
 
 function desenharRodaBase(ctx, size, cx, cy, notas, startAngle) {
-  const R = size * 0.34;
+  const R = size * 0.315;
   const fatia = (Math.PI * 2) / 12;
   const claro = document.body.classList.contains('theme-light');
   ctx.clearRect(0, 0, size, size);
@@ -6979,7 +6979,7 @@ function desenharRodaBase(ctx, size, cx, cy, notas, startAngle) {
       }
     }
     // Rótulo externo, reto e legível
-    const rl = R + size * 0.075;
+    const rl = R + size * 0.055;
     const lx = cx + Math.cos(angMedio) * rl;
     const ly = cy + Math.sin(angMedio) * rl;
     ctx.save();
@@ -7004,6 +7004,12 @@ function desenharRoda(canvasId, notas) {
   const canvas = document.getElementById(canvasId);
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
+  const escala = Math.min(window.devicePixelRatio || 1, 3);
+  const cssSize = canvas.clientWidth || 360;
+  if (canvas.width !== Math.round(cssSize * escala)) {
+    canvas.width = Math.round(cssSize * escala);
+    canvas.height = Math.round(cssSize * escala);
+  }
   const size = canvas.width;
   desenharRodaBase(ctx, size, size / 2, size / 2, notas, -Math.PI / 2);
 }
