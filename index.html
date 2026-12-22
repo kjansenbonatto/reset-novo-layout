@@ -2445,12 +2445,12 @@ body.theme-aquarela .theme-toggle, body.theme-aquarela .settings-toggle { displa
   </script>
   <h2 class="landing-section">Conteúdos <em>gratuitos</em></h2>
   <div class="landing-grid g3">
-    <button class="tile grande" onclick="openExercises()"><img src="img/ic-reset.png" alt=""><span>Momento<br>de Reset</span></button>
-    <button class="tile grande" onclick="abrirEscritaDireto()"><img src="img/ic-tira.png" alt=""><span>Tira da<br>cabeça</span></button>
+    <button class="tile grande" onclick="abrirDesacelera()"><img src="img/ic-reset.png" alt=""><span>Desacelera</span></button>
+    <button class="tile grande" onclick="abrirEscritaDireto()"><img src="img/ic-tira.png" alt=""><span>Resetando</span></button>
     <button class="tile grande" onclick="alert('Aula pra ti: em breve 🧡')"><img src="img/ic-comunidade.png" alt=""><span>Aula<br>pra ti</span></button>
   </div>
 
-  <button class="banner-comunidade" onclick="openComunidade()">
+  <button class="banner-comunidade" onclick="window.open('https://brayanbonatto.github.io/Comunidade/','_blank')">
     <img src="img/ilu-comunidade.png" alt="">
     <span>
       <span class="bc-rotulo">Comunidade Emocionadas</span>
@@ -2460,7 +2460,7 @@ body.theme-aquarela .theme-toggle, body.theme-aquarela .settings-toggle { displa
     </span>
   </button>
 
-  <h2 class="landing-section">Conteúdos da <em>Comunidade</em></h2>
+  <h2 class="landing-section">Aulas da <em>Comunidade</em></h2>
   <div class="fileira-wrap">
     <div class="fileira-cards" id="fileira-comunidade">
       <button class="card-comunidade" onclick="startDiary()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-diario.png" alt=""><span>Meu Reset<br>Diário</span></button>
@@ -2487,8 +2487,8 @@ body.theme-aquarela .theme-toggle, body.theme-aquarela .settings-toggle { displa
 
   <nav class="bottom-nav">
     <button class="on" onclick="goToLanding()"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</button>
-    <button onclick="openExercises()"><svg viewBox="0 0 24 24"><path d="M12 21c-4-3-7-5-7-9 0-2 1.5-3.5 3.5-3.5S12 10 12 12c0-2 1.5-3.5 3.5-3.5S19 10 19 12c0 4-3 6-7 9z"/></svg>Prática</button>
-    <button onclick="openComunidade()"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.5-6 6-6s6 2.5 6 6M15 14.5c3 0 6 1.5 6 5.5"/></svg>Comunidade</button>
+    <button onclick="abrirPratica()"><svg viewBox="0 0 24 24"><path d="M12 21c-4-3-7-5-7-9 0-2 1.5-3.5 3.5-3.5S12 10 12 12c0-2 1.5-3.5 3.5-3.5S19 10 19 12c0 4-3 6-7 9z"/></svg>Prática</button>
+    <button onclick="openAulas()"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.5-6 6-6s6 2.5 6 6M15 14.5c3 0 6 1.5 6 5.5"/></svg>Comunidade</button>
     <button onclick="abrirConfiguracoes()"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></svg>Perfil</button>
   </nav>
 </div>
@@ -2577,11 +2577,20 @@ body.theme-aquarela .theme-toggle, body.theme-aquarela .settings-toggle { displa
 <!-- ══ EXERCISES LIST ══ -->
 <div class="screen" id="screen-exercises">
   <div class="exercises-header">
-    <h2 class="exercises-title">Momento de <em>reset</em></h2>
+    <h2 class="exercises-title"><em>Desacelera</em></h2>
     <button class="btn-week-back" onclick="closeExercises()">← Voltar</button>
   </div>
   <div style="width:100%;max-width:500px;">
     <p style="font-family:'Lora',serif;font-style:italic;font-size:15px;color:var(--text-secondary);line-height:1.6;margin-bottom:28px;">Escolha um exercício para pausar, respirar e se reconectar com o momento.</p>
+
+    <div class="exercise-card" id="card-meu-reset-diario" onclick="startDiary()" style="display:none">
+      <div class="exercise-card-icon" style="background:rgba(232,96,26,0.12);"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#495E3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1z"/><path d="M5 16h14"/></svg></div>
+      <div class="exercise-card-body">
+        <div class="exercise-card-title">Meu Reset Diário</div>
+        <div class="exercise-card-desc">Teu registro do dia: situação, emoção e ação de cuidado</div>
+      </div>
+      <div class="exercise-card-arrow">›</div>
+    </div>
 
     <div class="exercise-card" onclick="openExercise('breath')">
       <div class="exercise-card-icon" style="background:rgba(232,96,26,0.12);"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#495E3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v8M12 11c-2 0-5 1-5 5v2c0 1.5 1.5 2 3 1.5 1.5-.5 2-1.5 2-3M12 11c2 0 5 1 5 5v2c0 1.5-1.5 2-3 1.5-1.5-.5-2-1.5-2-3"/></svg></div>
@@ -2615,15 +2624,6 @@ body.theme-aquarela .theme-toggle, body.theme-aquarela .settings-toggle { displa
       <div class="exercise-card-body">
         <div class="exercise-card-title">Carta para o Futuro</div>
         <div class="exercise-card-desc">Escreva uma mensagem para você mesma — e leia quando estiver pronta</div>
-      </div>
-      <div class="exercise-card-arrow">›</div>
-    </div>
-
-    <div class="exercise-card" onclick="openExercise('escrita')">
-      <div class="exercise-card-icon" style="background:rgba(232,96,26,0.10);"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#495E3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></svg></div>
-      <div class="exercise-card-body">
-        <div class="exercise-card-title">Escrita Terapêutica</div>
-        <div class="exercise-card-desc">Coloque tudo para fora — sem filtros, sem julgamento</div>
       </div>
       <div class="exercise-card-arrow">›</div>
     </div>
@@ -5316,6 +5316,24 @@ function abrirWhatsApp() {
 }
 
 // ── TELA DE EXERCÍCIOS ────────────────────────────────
+
+function abrirPratica() {
+  document.querySelectorAll('#screen-exercises .exercise-card').forEach(function(c){ c.style.display=''; });
+  var diario=document.getElementById('card-meu-reset-diario');
+  if (diario) diario.style.display = sessionStorage.getItem('re-auth')==='ok' ? '' : 'none';
+  var titulo=document.querySelector('#screen-exercises .exercises-title');
+  if (titulo) titulo.innerHTML='<em>Prática</em>';
+  openExercises();
+}
+function abrirDesacelera() {
+  document.querySelectorAll('#screen-exercises .exercise-card').forEach(function(c){
+    var oc=c.getAttribute('onclick')||'';
+    c.style.display = (oc.indexOf("openExercise('escrita')")>-1 || c.id==='card-meu-reset-diario') ? 'none' : '';
+  });
+  var titulo=document.querySelector('#screen-exercises .exercises-title');
+  if (titulo) titulo.innerHTML='<em>Desacelera</em>';
+  openExercises();
+}
 function openExercises() {
   document.getElementById('screen-landing').classList.remove('active');
   document.getElementById('screen-exercises').classList.add('active');
@@ -6130,7 +6148,7 @@ const EXERCICIO_NOMES = {
   sensory: 'Reset na Ansiedade',
   cold:    'Reset nos Pensamentos',
   letter:  'Carta para o Futuro',
-  escrita: 'Escrita Terapêutica'
+  escrita: 'Resetando'
 };
 
 async function registrarUsoExercicio(tipo) {
@@ -7271,7 +7289,7 @@ function desenharRodaRotacionada(canvas, notas, angulo, solavanco) {
 //  ESCRITA TERAPÊUTICA
 // ════════════════════════════════════════════════════════
 function renderEscritaTerapeutica(c) {
-  document.getElementById('exercise-detail-title').textContent = 'Escrita Terapêutica';
+  document.getElementById('exercise-detail-title').textContent = 'Resetando';
   c.innerHTML = `
     <div style="width:100%;max-width:500px;">
 
@@ -7284,7 +7302,7 @@ function renderEscritaTerapeutica(c) {
         padding: 22px 22px 20px;
         margin-bottom: 20px;
       ">
-        <p style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--orange);font-family:'Poppins',sans-serif;font-weight:500;margin-bottom:12px;">Escrita Terapêutica</p>
+        <p style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--orange);font-family:'Poppins',sans-serif;font-weight:500;margin-bottom:12px;">Resetando</p>
         <p style="font-family:'Lora',serif;font-size:16px;font-weight:400;color:var(--text-primary);line-height:1.65;margin-bottom:10px;">
           Este é um espaço só seu — sem julgamento, sem regras, sem filtros.
         </p>
