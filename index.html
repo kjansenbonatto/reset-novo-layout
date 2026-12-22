@@ -2393,6 +2393,7 @@ body.theme-aquarela .theme-toggle, body.theme-aquarela .settings-toggle { displa
       <span>Li e concordo com a <a href="privacidade.html" target="_blank" rel="noopener" style="color:#E8601C;text-decoration:underline;">Política de Privacidade</a></span>
     </label>
     <button id="btn-acessar" disabled onclick="tentarAcesso()" style="opacity:0.35;width:100%;padding:18px;border-radius:20px;border:none;background:#E8601C;color:#ffffff;font-family:'Poppins',sans-serif;font-size:17px;font-weight:600;cursor:pointer;box-shadow:0 12px 28px rgba(232,96,28,0.35);transition:opacity 0.2s;" onmouseover="if(!this.disabled)this.style.opacity='0.88'" onmouseout="if(!this.disabled)this.style.opacity='1'">Entrar</button>
+    <button onclick="entrarVisitante()" style="width:100%;padding:16px;border-radius:20px;border:1.5px solid rgba(73,94,61,.35);background:transparent;color:#495E3D;font-family:Poppins,sans-serif;font-size:16px;font-weight:600;cursor:pointer;margin-top:12px;">Conhecer sem código</button>
     <p id="erro-msg" style="font-size:13px;color:#E8601C;margin:14px 0 0;min-height:18px;font-weight:400;text-align:center;"></p>
     <p class="aviso-apoio" style="font-size:11.5px;line-height:1.7;font-weight:300;color:rgba(35,30,24,0.55);margin:16px 0 0;text-align:center;">Este não é um app que substitui acompanhamento médico ou psicológico. Os registros não são acompanhados em tempo real. Em momento de crise, liga para o CVV no <a href="tel:188" style="color:#E8601C;text-decoration:underline;">188</a> ou para o SAMU no <a href="tel:192" style="color:#E8601C;text-decoration:underline;">192</a>.</p>
   </div>
@@ -2463,15 +2464,15 @@ body.theme-aquarela .theme-toggle, body.theme-aquarela .settings-toggle { displa
   <h2 class="landing-section">Aulas da <em>Comunidade</em></h2>
   <div class="fileira-wrap">
     <div class="fileira-cards" id="fileira-comunidade">
-      <button class="card-comunidade" onclick="startDiary()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-diario.png" alt=""><span>Meu Reset<br>Diário</span></button>
-      <button class="card-comunidade" id="btn-roda-landing" onclick="abrirRodaDaVida()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-roda.png" alt=""><span>Roda da<br>Vida</span></button>
-      <button class="card-comunidade" onclick="openAulas()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-comunidade.png" alt=""><span>Aulas ao vivo<br>e gravadas</span></button>
-      <button class="card-comunidade" onclick="startDiary()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-diario.png" alt=""><span>Meu Reset<br>Diário</span></button>
-      <button class="card-comunidade" onclick="abrirRodaDaVida()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-roda.png" alt=""><span>Roda da<br>Vida</span></button>
-      <button class="card-comunidade" onclick="openAulas()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-comunidade.png" alt=""><span>Aulas ao vivo<br>e gravadas</span></button>
-      <button class="card-comunidade" onclick="startDiary()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-diario.png" alt=""><span>Meu Reset<br>Diário</span></button>
-      <button class="card-comunidade" onclick="abrirRodaDaVida()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-roda.png" alt=""><span>Roda da<br>Vida</span></button>
-      <button class="card-comunidade" onclick="openAulas()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-comunidade.png" alt=""><span>Aulas ao vivo<br>e gravadas</span></button>
+      <button class="card-comunidade" onclick="if(!pedirCodigo())startDiary()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-diario.png" alt=""><span>Meu Reset<br>Diário</span></button>
+      <button class="card-comunidade" id="btn-roda-landing" onclick="if(!pedirCodigo())abrirRodaDaVida()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-roda.png" alt=""><span>Roda da<br>Vida</span></button>
+      <button class="card-comunidade" onclick="if(!pedirCodigo())openAulas()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-comunidade.png" alt=""><span>Aulas ao vivo<br>e gravadas</span></button>
+      <button class="card-comunidade" onclick="if(!pedirCodigo())startDiary()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-diario.png" alt=""><span>Meu Reset<br>Diário</span></button>
+      <button class="card-comunidade" onclick="if(!pedirCodigo())abrirRodaDaVida()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-roda.png" alt=""><span>Roda da<br>Vida</span></button>
+      <button class="card-comunidade" onclick="if(!pedirCodigo())openAulas()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-comunidade.png" alt=""><span>Aulas ao vivo<br>e gravadas</span></button>
+      <button class="card-comunidade" onclick="if(!pedirCodigo())startDiary()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-diario.png" alt=""><span>Meu Reset<br>Diário</span></button>
+      <button class="card-comunidade" onclick="if(!pedirCodigo())abrirRodaDaVida()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-roda.png" alt=""><span>Roda da<br>Vida</span></button>
+      <button class="card-comunidade" onclick="if(!pedirCodigo())openAulas()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-comunidade.png" alt=""><span>Aulas ao vivo<br>e gravadas</span></button>
     </div>
   </div>
   <div class="landing-links">
@@ -2488,7 +2489,7 @@ body.theme-aquarela .theme-toggle, body.theme-aquarela .settings-toggle { displa
   <nav class="bottom-nav">
     <button class="on" onclick="goToLanding()"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</button>
     <button onclick="abrirPratica()"><svg viewBox="0 0 24 24"><path d="M12 21c-4-3-7-5-7-9 0-2 1.5-3.5 3.5-3.5S12 10 12 12c0-2 1.5-3.5 3.5-3.5S19 10 19 12c0 4-3 6-7 9z"/></svg>Prática</button>
-    <button onclick="openAulas()"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.5-6 6-6s6 2.5 6 6M15 14.5c3 0 6 1.5 6 5.5"/></svg>Comunidade</button>
+    <button onclick="if(!pedirCodigo())openAulas()"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.5-6 6-6s6 2.5 6 6M15 14.5c3 0 6 1.5 6 5.5"/></svg>Comunidade</button>
     <button onclick="abrirConfiguracoes()"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></svg>Perfil</button>
   </nav>
 </div>
@@ -2583,7 +2584,7 @@ body.theme-aquarela .theme-toggle, body.theme-aquarela .settings-toggle { displa
   <div style="width:100%;max-width:500px;">
     <p style="font-family:'Lora',serif;font-style:italic;font-size:15px;color:var(--text-secondary);line-height:1.6;margin-bottom:28px;">Escolha um exercício para pausar, respirar e se reconectar com o momento.</p>
 
-    <div class="exercise-card" id="card-meu-reset-diario" onclick="startDiary()" style="display:none">
+    <div class="exercise-card" id="card-meu-reset-diario" onclick="if(!pedirCodigo())startDiary()" style="display:none">
       <div class="exercise-card-icon" style="background:rgba(232,96,26,0.12);"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#495E3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1z"/><path d="M5 16h14"/></svg></div>
       <div class="exercise-card-body">
         <div class="exercise-card-title">Meu Reset Diário</div>
@@ -7409,6 +7410,21 @@ function verificarBotaoRodaLanding() {
     if (trilho.scrollLeft >= terco) trilho.scrollLeft -= terco;
   }, 30);
 })();
+</script>
+<script>
+function entrarVisitante(){
+  sessionStorage.setItem('re-visitante','ok');
+  document.getElementById('screen-login').style.display='none';
+  var l=document.getElementById('screen-landing'); l.style.display='flex'; l.classList.add('active');
+  window.scrollTo(0,0);
+}
+function pedirCodigo(){
+  if(sessionStorage.getItem('re-auth')==='ok') return false;
+  document.getElementById('screen-landing').style.display='none';
+  document.getElementById('screen-login').style.display='flex';
+  window.scrollTo(0,0);
+  return true;
+}
 </script>
 </body>
 </html>
