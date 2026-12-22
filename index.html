@@ -4028,7 +4028,7 @@ function verificarRascunhoLanding() {
     if (!raw) return;
     const saved = JSON.parse(raw);
     if (!saved || !saved.step || saved.step === 0) return;
-    const btn = document.querySelector('.landing-btn');
+    const btn = document.querySelector('.landing-grid .tile, .landing-section');
     if (!btn) return;
     // evitar duplicar banner
     if (document.getElementById('draft-banner')) return;
@@ -4050,7 +4050,7 @@ function verificarRascunhoLanding() {
         <p style="font-size:11px;color:var(--text-secondary);font-family:'Poppins',sans-serif;font-weight:300;line-height:1.5">Você tinha um registro em andamento. Clique em "Continuar" para retomar.</p>
       </div>
     `;
-    btn.textContent = 'Continuar registro →';
+    
     btn.insertAdjacentElement('beforebegin', banner);
     const discardBtn = document.createElement('button');
     discardBtn.id = 'draft-discard';
@@ -4058,7 +4058,7 @@ function verificarRascunhoLanding() {
     discardBtn.textContent = 'Descartar e começar do zero';
     discardBtn.onclick = function() {
       clearStateCache();
-      btn.textContent = 'Começar meu registro →';
+      
       banner.remove();
       discardBtn.remove();
     };
