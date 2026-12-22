@@ -6732,7 +6732,7 @@ function renderAreasOrdenadasRoda(notas) {
   const menor = lista[0];
   cont.innerHTML = '<p style="font-family:\'Playfair Display\',serif;font-size:18px;margin-bottom:12px;">Da nota mais baixa pra mais alta</p>' +
     lista.map((item, i) => `
-      <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;margin-bottom:6px;border-radius:12px;background:${i === 0 ? 'rgba(232,96,28,0.10)' : 'var(--bg-card)'};border:1px solid ${i === 0 ? 'rgba(232,96,28,0.45)' : 'var(--border-subtle)'};">
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;margin-bottom:6px;border-radius:12px;background:var(--bg-card);border:1px solid var(--border-subtle);">
         <span style="width:16px;height:16px;border-radius:4px;background:${item.cor};flex-shrink:0;"></span>
         <span style="flex:1;font-size:15px;">${item.nome}</span>
         <strong style="font-size:17px;">${item.nota}</strong>
