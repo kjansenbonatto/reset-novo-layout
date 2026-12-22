@@ -2387,6 +2387,16 @@ body.theme-aquarela:not(.theme-light) input,
 body.theme-aquarela:not(.theme-light) textarea,
 body.theme-aquarela:not(.theme-light) select{background:#332A20 !important;color:#F4ECDF !important;border-color:rgba(244,236,223,.2) !important;}
 body.theme-aquarela:not(.theme-light) .screen{background:#1B1712 !important;}
+</style><style>
+/* Escuro: cartão do humor + laranja suave */
+body.theme-aquarela:not(.theme-light) #humor-card{background:#2A231B !important;border-color:rgba(217,122,61,.35) !important;}
+body.theme-aquarela:not(.theme-light) #humor-card p{color:#F4ECDF !important;}
+body.theme-aquarela:not(.theme-light) #humor-rapido button{background:#332A20 !important;color:#F4ECDF !important;border-color:rgba(244,236,223,.18) !important;}
+body.theme-aquarela:not(.theme-light) .landing-section em{background:linear-gradient(transparent 82%, rgba(217,122,61,.65) 82%, rgba(217,122,61,.65) 88%, transparent 88%);}
+body.theme-aquarela:not(.theme-light) .bottom-nav button.on{color:#D97A3D !important;}
+body.theme-aquarela:not(.theme-light) .tile,
+body.theme-aquarela:not(.theme-light) .card-comunidade{border-color:rgba(217,122,61,.22) !important;}
+body.theme-aquarela:not(.theme-light) .landing-tagline{color:#D97A3D !important;}
 </style></head>
 <body class="theme-aquarela">
 
@@ -2446,7 +2456,7 @@ body.theme-aquarela:not(.theme-light) .screen{background:#1B1712 !important;}
 
   <div class="letter-cards-section" id="landing-letters" style="display:none"></div>
 
-  <div style="width:100%;max-width:420px;background:#FFF9F1;border:1px solid rgba(73,94,61,.16);border-radius:24px;padding:16px 18px;margin:4px 0 22px;box-shadow:0 6px 20px rgba(120,80,40,.07);">
+  <div id="humor-card" style="width:100%;max-width:420px;background:#FFF9F1;border:1px solid rgba(73,94,61,.16);border-radius:24px;padding:16px 18px;margin:4px 0 22px;box-shadow:0 6px 20px rgba(120,80,40,.07);">
     <p style="font-family:'Poppins',sans-serif;font-size:16px;color:#231E18;margin:0 0 12px;"><span style="color:#E8601C;">✦</span> Como tu tá se sentindo hoje?</p>
     <div id="humor-rapido" style="display:flex;justify-content:space-between;gap:6px;"></div>
     <p id="humor-rapido-msg" style="font-family:'Poppins',sans-serif;font-size:13px;color:rgba(35,30,24,.62);margin:10px 0 0;min-height:16px;"></p>
