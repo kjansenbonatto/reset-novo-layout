@@ -2417,7 +2417,32 @@ body.theme-aquarela .theme-toggle, body.theme-aquarela .settings-toggle { displa
 
   <div class="letter-cards-section" id="landing-letters" style="display:none"></div>
 
-  <button onclick="startDiary()" style="width:100%;max-width:420px;display:flex;align-items:center;gap:12px;background:#FFF9F1;border:1px solid rgba(73,94,61,.16);border-radius:999px;padding:14px 18px;margin:4px 0 22px;cursor:pointer;font-family:'Poppins',sans-serif;font-size:16px;color:#231E18;text-align:left;box-shadow:0 6px 20px rgba(120,80,40,.07);"><span style="color:#E8601C;font-size:18px;">✦</span><span style="flex:1;">Como tu tá se sentindo hoje?</span><span style="color:#E8601C;">›</span></button>
+  <div style="width:100%;max-width:420px;background:#FFF9F1;border:1px solid rgba(73,94,61,.16);border-radius:24px;padding:16px 18px;margin:4px 0 22px;box-shadow:0 6px 20px rgba(120,80,40,.07);">
+    <p style="font-family:'Poppins',sans-serif;font-size:16px;color:#231E18;margin:0 0 12px;"><span style="color:#E8601C;">✦</span> Como tu tá se sentindo hoje?</p>
+    <div id="humor-rapido" style="display:flex;justify-content:space-between;gap:6px;"></div>
+    <p id="humor-rapido-msg" style="font-family:'Poppins',sans-serif;font-size:13px;color:rgba(35,30,24,.62);margin:10px 0 0;min-height:16px;"></p>
+  </div>
+  <script>
+  (function(){
+    var opcoes=[['😞','Muito difícil'],['🙁','Baixo'],['😐','Estável'],['🙂','Bem'],['😄','Muito bem']];
+    var hoje=new Date().toISOString().slice(0,10);
+    var salvo=null; try{salvo=JSON.parse(localStorage.getItem('re-humor-rapido')||'null');}catch(_){}
+    var cont=document.getElementById('humor-rapido'); var msg=document.getElementById('humor-rapido-msg');
+    function desenhar(escolhido){
+      cont.innerHTML=opcoes.map(function(o,i){
+        var ativo=escolhido===i;
+        return '<button onclick="escolherHumorRapido('+i+')" style="flex:1;background:'+(ativo?'rgba(232,96,28,.14)':'transparent')+';border:1.5px solid '+(ativo?'#E8601C':'rgba(73,94,61,.18)')+';border-radius:16px;padding:8px 2px;cursor:pointer;font-family:Poppins,sans-serif;">'+
+        '<span style="font-size:26px;display:block;">'+o[0]+'</span><span style="font-size:10.5px;color:#231E18;">'+o[1]+'</span></button>';
+      }).join('');
+    }
+    window.escolherHumorRapido=function(i){
+      try{localStorage.setItem('re-humor-rapido',JSON.stringify({dia:hoje,valor:i}));}catch(_){}
+      desenhar(i); msg.textContent='Anotado pra hoje: '+opcoes[i][1].toLowerCase()+'. Tu pode trocar quando quiser.';
+    };
+    if(salvo&&salvo.dia===hoje){desenhar(salvo.valor);msg.textContent='Anotado pra hoje: '+opcoes[salvo.valor][1].toLowerCase()+'. Tu pode trocar quando quiser.';}
+    else desenhar(-1);
+  })();
+  </script>
   <h2 class="landing-section">Conteúdos <em>gratuitos</em></h2>
   <div class="landing-grid">
     <button class="tile grande" onclick="openExercises()"><img src="img/ic-reset.png" alt=""><span>Momento<br>de Reset</span></button>
