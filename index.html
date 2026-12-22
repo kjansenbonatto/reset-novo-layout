@@ -6934,7 +6934,7 @@ const RODA_NOMES_CURTOS = {
 };
 
 function desenharRodaBase(ctx, size, cx, cy, notas, startAngle) {
-  const R = size * 0.285;
+  const R = size * 0.32;
   const fatia = (Math.PI * 2) / 12;
   const claro = document.body.classList.contains('theme-light');
   ctx.clearRect(0, 0, size, size);
@@ -6979,7 +6979,7 @@ function desenharRodaBase(ctx, size, cx, cy, notas, startAngle) {
       }
     }
     // Rótulo externo, reto e legível
-    const rl = R + size * 0.055;
+    const rl = R + size * 0.045;
     const lx = cx + Math.cos(angMedio) * rl;
     const ly = cy + Math.sin(angMedio) * rl;
     ctx.save();
