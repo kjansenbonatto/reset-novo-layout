@@ -7590,8 +7590,8 @@ onAuthStateChanged(auth, async function(user){
   <div style="max-width:520px;margin:0 auto;">
     <button onclick="fecharAulaPraTi()" style="background:transparent;border:1.5px solid rgba(73,94,61,.35);color:#495E3D;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:20px;">← Voltar</button>
     <p style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#E8601C;font-weight:600;margin:0 0 8px;">Aula pra ti</p>
-    <h2 style="font-family:'Playfair Display',serif;font-size:30px;line-height:1.2;color:#231E18;margin:0 0 12px;">O que a tua emoção tá tentando te dizer</h2>
-    <p style="font-size:16px;line-height:1.6;color:rgba(35,30,24,.72);margin:0 0 20px;">Toda emoção revela uma necessidade que tá sendo suprida ou não. Nessa aula, tu aprende a identificar a necessidade por trás do que tu sente, pra saber qual ação tomar. 🧡</p>
+    <h2 style="font-family:'Playfair Display',serif;font-size:30px;line-height:1.2;color:#231E18;margin:0 0 12px;">Eu disse sim. Mas eu queria ter dito não</h2>
+    <p style="font-size:16px;line-height:1.6;color:rgba(35,30,24,.72);margin:0 0 20px;">Tu resolve antes mesmo de pedirem, diz sim querendo dizer não e termina o dia sobrecarregada? Nessa aula, tu entende por que isso acontece — e faz um exercício pra começar a mudar. 🧡</p>
     <div style="position:relative;width:100%;padding-top:56.25%;border-radius:20px;overflow:hidden;background:#231E18;box-shadow:0 16px 40px rgba(35,30,24,.18);">
       <div id="aula-player" style="position:absolute;inset:0;"></div>
     </div>
@@ -7604,7 +7604,7 @@ onAuthStateChanged(auth, async function(user){
   </div>
 </div>
 <script>
-var aulaTrechos=[[8,648],[810,970],[2745,3380]];
+var aulaTrechos=[[40,410],[710,1040],[1350,1680]];
 var aulaPlayer=null, aulaParte=0, aulaTimer=null, aulaApiPronta=false;
 function carregarApiAula(){
   if(window.YT && window.YT.Player){ aulaApiPronta=true; return; }
@@ -7616,7 +7616,7 @@ window.onYouTubeIframeAPIReady=function(){ aulaApiPronta=true; if(document.getEl
 function criarPlayerAula(){
   if(aulaPlayer || !window.YT || !window.YT.Player) return;
   aulaPlayer=new YT.Player('aula-player',{
-    videoId:'Uq0dlQW_5qY',
+    videoId:'Zp0boi4l4nY',
     playerVars:{rel:0,modestbranding:1,playsinline:1,start:aulaTrechos[0][0]},
     events:{onReady:function(e){ tocarParteAula(0); }, onStateChange:function(e){ if(e.data===YT.PlayerState.ENDED) proximaParteAula(); }}
   });
