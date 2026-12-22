@@ -6934,7 +6934,7 @@ const RODA_NOMES_CURTOS = {
 };
 
 function desenharRodaBase(ctx, size, cx, cy, notas, startAngle) {
-  const R = size * 0.315;
+  const R = size * 0.285;
   const fatia = (Math.PI * 2) / 12;
   const claro = document.body.classList.contains('theme-light');
   ctx.clearRect(0, 0, size, size);
@@ -6983,11 +6983,14 @@ function desenharRodaBase(ctx, size, cx, cy, notas, startAngle) {
     const lx = cx + Math.cos(angMedio) * rl;
     const ly = cy + Math.sin(angMedio) * rl;
     ctx.save();
-    ctx.font = `600 ${Math.max(9, Math.round(size * 0.034))}px 'Poppins', sans-serif`;
+    ctx.font = `600 ${Math.max(9, Math.round(size * 0.031))}px 'Poppins', sans-serif`;
     ctx.fillStyle = claro ? '#231E18' : 'rgba(255,255,255,0.92)';
-    ctx.textAlign = Math.cos(angMedio) > 0.35 ? 'left' : (Math.cos(angMedio) < -0.35 ? 'right' : 'center');
+    ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(RODA_NOMES_CURTOS[area.id] || area.nome, lx, ly);
+    const rotulo = RODA_NOMES_CURTOS[area.id] || area.nome;
+    const meiaLargura = ctx.measureText(rotulo).width / 2;
+    const lxSeguro = Math.max(meiaLargura + 2, Math.min(size - meiaLargura - 2, lx));
+    ctx.fillText(rotulo, lxSeguro, ly);
     ctx.restore();
   });
   // Centro limpo, sem texto
