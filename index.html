@@ -2321,6 +2321,22 @@ body.theme-aquarela .theme-toggle, body.theme-aquarela .settings-toggle { displa
 .bottom-nav button.on { color:var(--orange); }
 .bottom-nav svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
 #screen-landing .landing-footer { margin-top:6px; opacity:.5; }
+/* Prévia: gratuitos, banner comunidade e fileira que rola */
+.tile.grande { padding:18px 10px 16px; font-size:15px; border-radius:24px; }
+.tile.grande img { width:110px; height:100px; }
+.banner-comunidade { width:100%; max-width:420px; border:none; cursor:pointer; text-align:left; border-radius:24px; padding:20px; margin-bottom:26px; background:linear-gradient(135deg,#495E3D,#5d7450); color:#F4ECDF; display:flex; gap:14px; align-items:center; box-shadow:0 12px 28px rgba(73,94,61,.28); font-family:'Poppins',sans-serif; }
+.banner-comunidade img { width:86px; height:86px; object-fit:contain; flex-shrink:0; }
+.banner-comunidade .bc-rotulo { font-size:10.5px; letter-spacing:2px; text-transform:uppercase; color:#f2c9a8; margin-bottom:4px; }
+.banner-comunidade .bc-titulo { font-family:'Playfair Display',serif; font-size:23px; line-height:1.15; margin-bottom:6px; }
+.banner-comunidade .bc-texto { font-size:12.5px; line-height:1.5; opacity:.92; margin-bottom:10px; }
+.banner-comunidade .bc-botao { display:inline-block; background:#E8601C; color:#fff; border-radius:999px; padding:8px 16px; font-size:12.5px; font-weight:500; }
+.fileira-wrap { width:100%; max-width:420px; overflow:hidden; margin-bottom:24px; -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); }
+.fileira-cards { display:flex; gap:12px; overflow-x:auto; scrollbar-width:none; padding:4px 2px 10px; }
+.fileira-cards::-webkit-scrollbar { display:none; }
+.card-comunidade { position:relative; flex:0 0 150px; border:1px solid rgba(73,94,61,.12); background:#F7EBDA; border-radius:22px; padding:16px 10px 14px; display:flex; flex-direction:column; align-items:center; gap:8px; font-family:'Poppins',sans-serif; font-size:13px; line-height:1.3; color:#231E18; cursor:pointer; box-shadow:0 6px 20px rgba(120,80,40,.07); }
+.card-comunidade img { width:84px; height:78px; object-fit:contain; }
+.card-comunidade .lock { position:absolute; top:10px; right:10px; width:16px; height:16px; fill:none; stroke:#8a7a62; stroke-width:1.6; stroke-linecap:round; }
+
 </style>
 <!-- NOVO: SDK de notificações push do OneSignal -->
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
@@ -2389,7 +2405,6 @@ body.theme-aquarela .theme-toggle, body.theme-aquarela .settings-toggle { displa
   <h1 class="landing-title">Reset Emocional</h1>
   <p class="landing-tagline">Inteligência emocional na prática</p>
   <div class="landing-hero"><img src="img/hero.png" alt=""></div>
-  <button class="landing-btn" onclick="startDiary()">Começar meu registro <span class="arrow-circle">→</span></button>
 
   <div class="landing-banner-horario" id="landing-banner-horario" style="display:none">
     <span class="landing-banner-horario-texto" id="landing-banner-horario-texto">Ainda não escolheu seu horário de cuidado? Escolher agora</span>
@@ -2398,21 +2413,38 @@ body.theme-aquarela .theme-toggle, body.theme-aquarela .settings-toggle { displa
 
   <div class="letter-cards-section" id="landing-letters" style="display:none"></div>
 
-  <h2 class="landing-section">Gratuito <em>pra ti</em></h2>
+  <h2 class="landing-section">Conteúdos <em>gratuitos</em></h2>
   <div class="landing-grid">
-    <button class="tile" onclick="openExercises()"><img src="img/ic-reset.png" alt=""><span>Momento<br>de Reset</span></button>
-    <button class="tile" onclick="abrirEscritaDireto()"><img src="img/ic-tira.png" alt=""><span>Tira da<br>cabeça</span></button>
+    <button class="tile grande" onclick="openExercises()"><img src="img/ic-reset.png" alt=""><span>Momento<br>de Reset</span></button>
+    <button class="tile grande" onclick="abrirEscritaDireto()"><img src="img/ic-tira.png" alt=""><span>Tira da<br>cabeça</span></button>
   </div>
 
-  <h2 class="landing-section">Comunidade <em>Emocionadas</em></h2>
-  <div class="landing-grid g3">
-    <button class="tile alt" onclick="startDiary()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-diario.png" alt=""><span>Meu Reset<br>Diário</span></button>
-    <button class="tile alt" id="btn-roda-landing" onclick="abrirRodaDaVida()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-roda.png" alt=""><span>Roda da<br>Vida</span></button>
-    <button class="tile alt" onclick="openAulas()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-comunidade.png" alt=""><span>Aulas ao vivo<br>e gravadas</span></button>
+  <button class="banner-comunidade" onclick="openComunidade()">
+    <img src="img/ilu-comunidade.png" alt="">
+    <span>
+      <span class="bc-rotulo">Comunidade Emocionadas</span>
+      <span class="bc-titulo" style="display:block">Saber não é viver</span>
+      <span class="bc-texto" style="display:block">Seis meses pra entender quem tu vira nas tuas relações, com aula ao vivo todo mês e o aplicativo completo. A partir de R$ 39,90/mês.</span>
+      <span class="bc-botao">Quero entrar 🧡</span>
+    </span>
+  </button>
+
+  <h2 class="landing-section">Conteúdos da <em>Comunidade</em></h2>
+  <div class="fileira-wrap">
+    <div class="fileira-cards" id="fileira-comunidade">
+      <button class="card-comunidade" onclick="startDiary()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-diario.png" alt=""><span>Meu Reset<br>Diário</span></button>
+      <button class="card-comunidade" id="btn-roda-landing" onclick="abrirRodaDaVida()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-roda.png" alt=""><span>Roda da<br>Vida</span></button>
+      <button class="card-comunidade" onclick="openAulas()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-comunidade.png" alt=""><span>Aulas ao vivo<br>e gravadas</span></button>
+      <button class="card-comunidade" onclick="startDiary()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-diario.png" alt=""><span>Meu Reset<br>Diário</span></button>
+      <button class="card-comunidade" onclick="abrirRodaDaVida()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-roda.png" alt=""><span>Roda da<br>Vida</span></button>
+      <button class="card-comunidade" onclick="openAulas()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-comunidade.png" alt=""><span>Aulas ao vivo<br>e gravadas</span></button>
+      <button class="card-comunidade" onclick="startDiary()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-diario.png" alt=""><span>Meu Reset<br>Diário</span></button>
+      <button class="card-comunidade" onclick="abrirRodaDaVida()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-roda.png" alt=""><span>Roda da<br>Vida</span></button>
+      <button class="card-comunidade" onclick="openAulas()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-comunidade.png" alt=""><span>Aulas ao vivo<br>e gravadas</span></button>
+    </div>
   </div>
   <div class="landing-links">
     <button onclick="openWeek()">Ver minha semana</button>
-    <button onclick="openComunidade()">Entrar no grupo</button>
   </div>
 
   <div class="landing-divider" id="landing-cal-divider" style="display:none"><span>✦</span></div>
@@ -7308,6 +7340,26 @@ function verificarBotaoRodaLanding() {
   // O botão já está visível — a lógica de roda ativa é tratada em abrirRodaDaVida()
   // Esta função existe para extensões futuras.
 }
+</script>
+<script>
+// Fileira da comunidade: rola sozinha em loop, pausa ao tocar
+(function () {
+  var trilho = document.getElementById('fileira-comunidade');
+  if (!trilho) return;
+  var pausado = false, retomar = null;
+  function pausar() { pausado = true; clearTimeout(retomar); }
+  function agendar() { clearTimeout(retomar); retomar = setTimeout(function(){ pausado = false; }, 2500); }
+  ['touchstart','mousedown','wheel'].forEach(function(ev){ trilho.addEventListener(ev, pausar, {passive:true}); });
+  ['touchend','mouseup','mouseleave'].forEach(function(ev){ trilho.addEventListener(ev, agendar, {passive:true}); });
+  setInterval(function () {
+    if (pausado || document.hidden) return;
+    var tela = document.getElementById('screen-landing');
+    if (!tela || !tela.classList.contains('active')) return;
+    trilho.scrollLeft += 0.7;
+    var terco = trilho.scrollWidth / 3;
+    if (trilho.scrollLeft >= terco) trilho.scrollLeft -= terco;
+  }, 30);
+})();
 </script>
 </body>
 </html>
