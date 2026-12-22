@@ -2377,23 +2377,13 @@ body.theme-aquarela .theme-toggle, body.theme-aquarela .settings-toggle { displa
   </div>
   <div style="position:relative;z-index:1;width:100%;max-width:400px;background:#FFF9F1;border-radius:32px;padding:34px 26px 28px;box-shadow:0 24px 60px rgba(0,0,0,0.35);box-sizing:border-box;">
     <h1 style="font-family:'Playfair Display',serif;font-size:32px;font-weight:500;line-height:1.15;text-align:center;margin:0 0 8px;color:#231E18;">Seja bem-vinda</h1>
-    <p style="font-size:14px;color:rgba(35,30,24,0.62);line-height:1.6;text-align:center;font-weight:300;margin:0 0 26px;">Coloca aqui o código de acesso que tu recebeu.</p>
-    <label for="campo-senha" style="display:block;font-size:14px;font-weight:500;margin-bottom:8px;color:#231E18;">Código de acesso</label>
-    <div style="position:relative;margin-bottom:18px;">
-      <input id="campo-senha" type="password" placeholder="Teu código de acesso" autocomplete="current-password"
-        style="width:100%;box-sizing:border-box;padding:18px 84px 18px 20px;border-radius:20px;border:1.5px solid rgba(73,94,61,0.25);background:#F8F0E4;font-family:'Poppins',sans-serif;font-size:17px;color:#231E18;outline:none;transition:border 0.2s;"
-        onkeydown="if(event.key==='Enter') tentarAcesso()"
-        onfocus="this.style.border='1.5px solid #E8601C'"
-        onblur="this.style.border='1.5px solid rgba(73,94,61,0.25)'"
-      />
-      <span onclick="toggleSenha()" id="olho" title="Mostrar ou ocultar" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:13px;font-weight:500;color:#495E3D;background:rgba(73,94,61,0.12);padding:8px 14px;border-radius:999px;user-select:none;">Ver</span>
-    </div>
+    <p style="font-size:14px;color:rgba(35,30,24,0.62);line-height:1.6;text-align:center;font-weight:300;margin:0 0 26px;">Entra com a tua conta Google. Se tu já faz parte da comunidade, o aplicativo completo destranca sozinho.</p>
     <label style="display:flex;align-items:flex-start;gap:10px;text-align:left;font-size:13px;line-height:1.6;color:rgba(35,30,24,0.62);font-weight:300;margin-bottom:20px;cursor:pointer;">
       <input id="aceite-privacidade" type="checkbox" autocomplete="off" onchange="atualizarBotaoAcesso()" style="width:20px;height:20px;margin:1px 0 0;flex:0 0 auto;accent-color:#E8601C;cursor:pointer;">
       <span>Li e concordo com a <a href="privacidade.html" target="_blank" rel="noopener" style="color:#E8601C;text-decoration:underline;">Política de Privacidade</a></span>
     </label>
-    <button id="btn-acessar" disabled onclick="tentarAcesso()" style="opacity:0.35;width:100%;padding:18px;border-radius:20px;border:none;background:#E8601C;color:#ffffff;font-family:'Poppins',sans-serif;font-size:17px;font-weight:600;cursor:pointer;box-shadow:0 12px 28px rgba(232,96,28,0.35);transition:opacity 0.2s;" onmouseover="if(!this.disabled)this.style.opacity='0.88'" onmouseout="if(!this.disabled)this.style.opacity='1'">Entrar</button>
-    <button onclick="entrarVisitante()" style="width:100%;padding:16px;border-radius:20px;border:1.5px solid rgba(73,94,61,.35);background:transparent;color:#495E3D;font-family:Poppins,sans-serif;font-size:16px;font-weight:600;cursor:pointer;margin-top:12px;">Conhecer sem código</button>
+    <button id="btn-google" disabled onclick="entrarComGoogle()" style="opacity:0.35;width:100%;padding:18px;border-radius:20px;border:none;background:#E8601C;color:#ffffff;font-family:'Poppins',sans-serif;font-size:17px;font-weight:600;cursor:not-allowed;box-shadow:0 12px 28px rgba(232,96,28,0.35);transition:opacity 0.2s;display:flex;align-items:center;justify-content:center;gap:12px;"><span style="background:#fff;color:#231E18;width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex:0 0 auto;">G</span>Entrar com Google</button>
+    <button id="btn-conhecer" disabled onclick="entrarVisitante()" style="opacity:0.35;width:100%;padding:16px;border-radius:20px;border:1.5px solid rgba(73,94,61,.35);background:transparent;color:#495E3D;font-family:Poppins,sans-serif;font-size:16px;font-weight:600;cursor:not-allowed;margin-top:12px;">Conhecer sem entrar</button>
     <p id="erro-msg" style="font-size:13px;color:#E8601C;margin:14px 0 0;min-height:18px;font-weight:400;text-align:center;"></p>
     <p class="aviso-apoio" style="font-size:11.5px;line-height:1.7;font-weight:300;color:rgba(35,30,24,0.55);margin:16px 0 0;text-align:center;">Este não é um app que substitui acompanhamento médico ou psicológico. Os registros não são acompanhados em tempo real. Em momento de crise, liga para o CVV no <a href="tel:188" style="color:#E8601C;text-decoration:underline;">188</a> ou para o SAMU no <a href="tel:192" style="color:#E8601C;text-decoration:underline;">192</a>.</p>
   </div>
@@ -2863,11 +2853,15 @@ function esconderLogin() {
 // Só libera o botão de entrada depois do aceite da política de privacidade
 function atualizarBotaoAcesso() {
   const aceite = document.getElementById('aceite-privacidade');
-  const btn    = document.getElementById('btn-acessar');
-  if (!aceite || !btn) return;
-  btn.disabled = !aceite.checked;
-  btn.style.opacity = aceite.checked ? '1' : '0.35';
-  btn.style.cursor  = aceite.checked ? 'pointer' : 'not-allowed';
+  if (!aceite) return;
+  try { localStorage.setItem('re-aceite-privacidade', aceite.checked ? '1' : '0'); } catch(_) {}
+  ['btn-google','btn-conhecer'].forEach(function(id){
+    const btn = document.getElementById(id);
+    if (!btn) return;
+    btn.disabled = !aceite.checked;
+    btn.style.opacity = aceite.checked ? '1' : '0.35';
+    btn.style.cursor  = aceite.checked ? 'pointer' : 'not-allowed';
+  });
 }
 
 async function tentarAcesso() {
@@ -3009,8 +3003,9 @@ async function conferirSessaoSalva(token) {
 }
 
 async function sairDaConta() {
-  if (!confirm('Sair da conta neste aparelho? Para voltar, vai precisar do código de acesso.')) return;
+  if (!confirm('Sair da conta neste aparelho? Para voltar, é só entrar com o Google de novo.')) return;
   try { if (window.OneSignal && OneSignal.logout) await Promise.race([OneSignal.logout(), new Promise(r => setTimeout(r, 2000))]); } catch(_) {}
+  try { if (window.sairFirebase) await Promise.race([window.sairFirebase(), new Promise(r => setTimeout(r, 3000))]); } catch(_) {}
   clearStateCache(); // apaga o rascunho, que pode ter texto pessoal
   apagarSessao();
   location.reload();
@@ -3071,7 +3066,7 @@ document.addEventListener('DOMContentLoaded', async function() {
   verificarRascunhoLanding();
   vincularOneSignal(token);
   verificarOnboarding();
-  if (!ehTokenTeste(token)) conferirSessaoSalva(token);
+  if (!ehTokenTeste(token) && sessionStorage.getItem('re-google') !== 'ok') conferirSessaoSalva(token);
 });
 
 // ── BOAS-VINDAS POR PERÍODO DO DIA ────────────────────
@@ -7412,19 +7407,182 @@ function verificarBotaoRodaLanding() {
 })();
 </script>
 <script>
-function entrarVisitante(){
-  sessionStorage.setItem('re-visitante','ok');
+// ── ENTRADA: VISITANTE, CONVITE E CADEADOS ──
+function atualizarCadeados(){
+  var completo = sessionStorage.getItem('re-auth')==='ok';
+  document.querySelectorAll('.card-comunidade .lock, .tile .lock').forEach(function(el){
+    el.style.display = completo ? 'none' : '';
+  });
+}
+function mostrarLanding(){
   document.getElementById('screen-login').style.display='none';
-  var l=document.getElementById('screen-landing'); l.style.display='flex'; l.classList.add('active');
+  var l=document.getElementById('screen-landing');
+  l.style.display=''; l.classList.add('active');
+  atualizarCadeados();
   window.scrollTo(0,0);
 }
+function entrarVisitante(){
+  var aceite=document.getElementById('aceite-privacidade');
+  if(aceite && !aceite.checked){
+    var erro=document.getElementById('erro-msg');
+    if(erro) erro.textContent='Marca que tu leu e concorda com a Política de Privacidade.';
+    return;
+  }
+  sessionStorage.setItem('re-visitante','ok');
+  mostrarLanding();
+}
+function fecharConvite(){
+  var m=document.getElementById('convite-comunidade');
+  if(m) m.style.display='none';
+}
+// Nome antigo mantido (usado nos cards): sem acesso completo, mostra o convite
 function pedirCodigo(){
   if(sessionStorage.getItem('re-auth')==='ok') return false;
-  document.getElementById('screen-landing').style.display='none';
-  document.getElementById('screen-login').style.display='flex';
-  window.scrollTo(0,0);
+  var logada = sessionStorage.getItem('re-google')==='ok';
+  var txt=document.getElementById('convite-texto');
+  if(txt) txt.textContent = logada
+    ? 'Tu já entrou com o Google, mas essa parte é de quem faz parte da Comunidade Emocionadas: Meu Reset Diário, Roda da Vida e as aulas, com aula ao vivo todo mês e o aplicativo completo. A partir de R$ 39,90/mês.'
+    : 'Meu Reset Diário, Roda da Vida e as aulas fazem parte da Comunidade Emocionadas, com aula ao vivo todo mês e o aplicativo completo. A partir de R$ 39,90/mês. Se tu já faz parte, entra com o Google que destranca sozinho.';
+  var bg=document.getElementById('convite-google');
+  if(bg) bg.style.display = logada ? 'none' : '';
+  var m=document.getElementById('convite-comunidade');
+  if(m) m.style.display='flex';
   return true;
 }
+// Chamado pelo Firebase depois de conferir o acesso no Firestore
+window.entrarNoAppGoogle = function(completo){
+  fecharConvite();
+  mostrarLanding();
+  try { mostrarBoasVindas(); } catch(_){}
+  try { verificarRascunhoLanding(); } catch(_){}
+};
+// Stubs ate o modulo do Firebase carregar (ele sobrescreve os dois)
+window.entrarComGoogle = function(){
+  var erro=document.getElementById('erro-msg');
+  if(erro) erro.textContent='Carregando o login… tenta de novo em um instante.';
+};
+window.sairFirebase = function(){ return Promise.resolve(); };
+// Restaura o aceite da privacidade e o estado dos cadeados
+(function(){
+  try {
+    if(localStorage.getItem('re-aceite-privacidade')==='1'){
+      var aceite=document.getElementById('aceite-privacidade');
+      if(aceite){ aceite.checked=true; atualizarBotaoAcesso(); }
+    }
+  } catch(_){}
+  atualizarCadeados();
+})();
+</script>
+
+<!-- Convite comunidade (parte trancada) -->
+<div id="convite-comunidade" style="display:none;position:fixed;inset:0;z-index:999;background:rgba(35,30,24,.55);align-items:center;justify-content:center;padding:22px;">
+  <div style="background:#FFF9F1;border-radius:28px;padding:30px 24px 24px;max-width:380px;width:100%;text-align:center;font-family:'Poppins',sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.35);">
+    <p style="font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#E8601C;font-weight:600;margin:0 0 10px;">Comunidade Emocionadas</p>
+    <h2 style="font-family:'Playfair Display',serif;font-size:26px;font-weight:500;line-height:1.2;color:#231E18;margin:0 0 12px;">Essa parte é da comunidade 🧡</h2>
+    <p id="convite-texto" style="font-size:14px;line-height:1.65;color:rgba(35,30,24,.68);font-weight:300;margin:0 0 22px;">Meu Reset Diário, Roda da Vida e as aulas fazem parte da Comunidade Emocionadas, com aula ao vivo todo mês e o aplicativo completo. A partir de R$ 39,90/mês.</p>
+    <button onclick="window.open('https://kjansenbonatto.github.io/reset-novo-layout/comunidade.html','_blank')" style="width:100%;padding:16px;border-radius:18px;border:none;background:#E8601C;color:#fff;font-family:'Poppins',sans-serif;font-size:16px;font-weight:600;cursor:pointer;">Quero conhecer a comunidade</button>
+    <button id="convite-google" onclick="fecharConvite();entrarComGoogle();" style="width:100%;padding:14px;border-radius:18px;border:1.5px solid rgba(73,94,61,.35);background:transparent;color:#495E3D;font-family:'Poppins',sans-serif;font-size:15px;font-weight:600;cursor:pointer;margin-top:10px;">Já faço parte · Entrar com Google</button>
+    <button onclick="fecharConvite()" style="background:none;border:none;color:rgba(35,30,24,.55);font-family:'Poppins',sans-serif;font-size:14px;cursor:pointer;margin-top:14px;padding:6px;">Agora não</button>
+  </div>
+</div>
+
+<script type="module">
+// ── LOGIN COM GOOGLE (FIREBASE) ──
+// Projeto reset-emocional · Authentication (Google) + Firestore (colecao acessos)
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut }
+  from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, doc, getDoc }
+  from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDcT6uIfghqAlOxrtxEvb9_cXdicWdJW3o",
+  authDomain: "reset-emocional.firebaseapp.com",
+  projectId: "reset-emocional",
+  storageBucket: "reset-emocional.firebasestorage.app",
+  messagingSenderId: "241488598368",
+  appId: "1:241488598368:web:10e8fc2c70e8accfd1ba05"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const provider = new GoogleAuthProvider();
+
+function mostrarErroLogin(msg){
+  const erro = document.getElementById('erro-msg');
+  if (erro) erro.textContent = msg;
+  const login = document.getElementById('screen-login');
+  if (login && login.style.display !== 'flex') {
+    document.querySelectorAll('.screen.active').forEach(el => el.classList.remove('active'));
+    login.style.display = 'flex';
+  }
+}
+
+window.entrarComGoogle = async function(){
+  const aceite = document.getElementById('aceite-privacidade');
+  if (aceite && !aceite.checked) {
+    mostrarErroLogin('Marca que tu leu e concorda com a Política de Privacidade.');
+    return;
+  }
+  const btn = document.getElementById('btn-google');
+  const textoOriginal = btn ? btn.innerHTML : '';
+  if (btn) { btn.disabled = true; btn.style.opacity = '0.6'; btn.textContent = 'Abrindo o Google…'; }
+  try {
+    await signInWithPopup(auth, provider);
+    // onAuthStateChanged cuida de conferir o acesso e entrar
+  } catch (e) {
+    const codigo = (e && e.code) || '';
+    if (codigo === 'auth/popup-blocked' || codigo === 'auth/operation-not-supported-in-this-environment') {
+      try { await signInWithRedirect(auth, provider); return; } catch(_) {}
+    }
+    if (btn) { btn.disabled = false; btn.style.opacity = '1'; btn.innerHTML = textoOriginal; }
+    if (codigo !== 'auth/popup-closed-by-user' && codigo !== 'auth/cancelled-popup-request') {
+      mostrarErroLogin('Não consegui entrar com o Google. Tenta de novo.');
+    }
+  }
+};
+
+window.sairFirebase = function(){ return signOut(auth); };
+
+getRedirectResult(auth).catch(function(){});
+
+let conferindoAcesso = false;
+onAuthStateChanged(auth, async function(user){
+  if (!user) return; // sem login: tela de entrada / visitante, como ja esta
+  if (conferindoAcesso) return;
+  conferindoAcesso = true;
+  try {
+    const email = user.email || '';
+    sessionStorage.setItem('re-google', 'ok');
+    if (email) sessionStorage.setItem('re-email', email);
+    if (user.displayName) sessionStorage.setItem('re-nome', user.displayName);
+    let completo = false;
+    if (email) {
+      try {
+        const snap = await getDoc(doc(db, 'acessos', email));
+        completo = snap.exists();
+      } catch(_) { completo = false; }
+    }
+    if (completo) {
+      sessionStorage.setItem('re-auth', 'ok');
+      sessionStorage.removeItem('re-visitante');
+    } else {
+      sessionStorage.removeItem('re-auth');
+      sessionStorage.setItem('re-visitante', 'ok');
+    }
+    // So entra sozinha se estiver na tela de entrada (abertura ou pos-login)
+    const login = document.getElementById('screen-login');
+    const naEntrada = login && login.style.display === 'flex';
+    const nenhumaTela = !document.querySelector('.screen.active');
+    if (naEntrada || nenhumaTela) {
+      window.entrarNoAppGoogle(completo);
+    } else if (typeof atualizarCadeados === 'function') {
+      atualizarCadeados();
+    }
+  } finally {
+    conferindoAcesso = false;
+  }
+});
 </script>
 </body>
 </html>
