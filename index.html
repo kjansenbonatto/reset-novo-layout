@@ -7595,6 +7595,11 @@ onAuthStateChanged(auth, async function(user){
     <div style="position:relative;width:100%;padding-top:75%;border-radius:20px;overflow:hidden;background:#231E18;box-shadow:0 16px 40px rgba(35,30,24,.18);">
       <div id="aula-player" style="position:absolute;inset:0;"></div>
     </div>
+    <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;">
+      <button onclick="velocidadeAula(1,this)" class="vel-aula" style="border:1.5px solid #495E3D;background:#495E3D;color:#F4ECDF;border-radius:999px;padding:8px 18px;font-size:15px;font-weight:600;cursor:pointer;">1x</button>
+      <button onclick="velocidadeAula(1.5,this)" class="vel-aula" style="border:1.5px solid rgba(73,94,61,.35);background:transparent;color:#495E3D;border-radius:999px;padding:8px 18px;font-size:15px;font-weight:600;cursor:pointer;">1,5x</button>
+      <button onclick="velocidadeAula(2,this)" class="vel-aula" style="border:1.5px solid rgba(73,94,61,.35);background:transparent;color:#495E3D;border-radius:999px;padding:8px 18px;font-size:15px;font-weight:600;cursor:pointer;">2x</button>
+    </div>
     <p id="aula-parte" style="font-size:14px;color:#495E3D;font-weight:600;margin:14px 0 0;text-align:center;">Parte 1 de 3</p>
     <div style="background:#495E3D;border-radius:24px;padding:24px 22px;margin-top:28px;text-align:center;">
       <p style="font-family:'Playfair Display',serif;font-size:24px;color:#F4ECDF;margin:0 0 8px;">Saber não é viver</p>
@@ -7648,6 +7653,11 @@ function abrirAulaPraTi(){
   if(aulaApiPronta || (window.YT && window.YT.Player)){
     if(aulaPlayer){ tocarParteAula(0); } else { criarPlayerAula(); }
   }
+}
+function velocidadeAula(v,btn){
+  if(aulaPlayer && aulaPlayer.setPlaybackRate) aulaPlayer.setPlaybackRate(v);
+  document.querySelectorAll('.vel-aula').forEach(function(b){ b.style.background='transparent'; b.style.color='#495E3D'; b.style.borderColor='rgba(73,94,61,.35)'; });
+  btn.style.background='#495E3D'; btn.style.color='#F4ECDF'; btn.style.borderColor='#495E3D';
 }
 function fecharAulaPraTi(){
   clearInterval(aulaTimer);
