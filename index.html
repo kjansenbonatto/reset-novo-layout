@@ -6918,119 +6918,94 @@ function desenharTextoEmArco(ctx, texto, cx, cy, raio, anguloMedio, corTexto, fo
   desenharTextoAoLongoDoRaio(ctx, texto, cx, cy, raio * 0.88, raio * 1.12, anguloMedio, corTexto, fontSize);
 }
 
-function desenharRoda(canvasId, notas) {
-  const canvas = document.getElementById(canvasId);
-  if (!canvas) return;
-  const ctx  = canvas.getContext('2d');
-  const size = canvas.width;
-  const cx   = size / 2;
-  const cy   = size / 2;
-  const R    = size * 0.44; // raio máximo (nota 10)
-  const Rext = size * 0.495; // raio externo para nomes dos pilares
-  const fatia = (Math.PI * 2) / 12; // 30° em radianos
-  const startAngle = -Math.PI / 2;  // começa no topo
 
+// Tons por pilar (3 áreas) e nomes curtos pros rótulos externos
+const RODA_TONS = {
+  qualidade: ['#6B8260', '#495E3D', '#35482D'],
+  pessoal:   ['#D9C7A7', '#C2A878', '#A68B5B'],
+  prof:      ['#F08A4B', '#E8601C', '#C24E14'],
+  relac:     ['#A8A29A', '#7D766C', '#5C554D']
+};
+const RODA_NOMES_CURTOS = {
+  diversao: 'Diversão', felicidade: 'Felicidade', espiritualidade: 'Espiritualidade',
+  saudeFisica: 'Saúde', intelectual: 'Intelectual', saudeEmocional: 'Emocional',
+  contribuicaoSocial: 'Contribuição', recursosFinanceiros: 'Finanças', carreira: 'Carreira',
+  amor: 'Amor', familia: 'Família', vidaSocial: 'Vida Social'
+};
+
+function desenharRodaBase(ctx, size, cx, cy, notas, startAngle) {
+  const R = size * 0.34;
+  const fatia = (Math.PI * 2) / 12;
+  const claro = document.body.classList.contains('theme-light');
   ctx.clearRect(0, 0, size, size);
-
-  // Círculos de referência (notas 2,4,6,8,10)
-  ctx.save();
-  for (let n = 2; n <= 10; n += 2) {
+  // Anéis de referência
+  for (let n = 10; n >= 2; n -= 2) {
     ctx.beginPath();
-    ctx.arc(cx, cy, R * (n/10), 0, Math.PI*2);
-    ctx.strokeStyle = 'rgba(128,128,128,0.12)';
+    ctx.arc(cx, cy, R * (n / 10), 0, Math.PI * 2);
+    ctx.fillStyle = claro ? 'rgba(255,255,255,0.45)' : 'rgba(255,255,255,0.05)';
+    ctx.fill();
+    ctx.strokeStyle = claro ? 'rgba(35,30,24,0.16)' : 'rgba(255,255,255,0.14)';
     ctx.lineWidth = 1;
     ctx.stroke();
   }
-  ctx.restore();
-
-  // Linhas divisórias entre fatias (finas entre áreas, grossas entre pilares)
-  ctx.save();
-  for (let i = 0; i < 12; i++) {
-    const ang = startAngle + i * fatia;
-    const isPilarBorder = i % 3 === 0; // a cada 3 fatias começa um pilar
-    ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.lineTo(cx + Math.cos(ang) * R, cy + Math.sin(ang) * R);
-    ctx.strokeStyle = isPilarBorder ? 'rgba(180,180,180,0.35)' : 'rgba(128,128,128,0.15)';
-    ctx.lineWidth = isPilarBorder ? 2 : 1;
-    ctx.stroke();
-  }
-  ctx.restore();
-
-  // Fatias preenchidas
+  // Fatias com tons por área e nota dentro
   RODA_ORDEM_FATIAS.forEach((ref, i) => {
     const pilar = RODA_PILARES[ref.pilarIdx];
-    const area  = pilar.areas[ref.areaIdx];
-    const nota  = (notas[area.id] !== undefined ? notas[area.id] : 0);
-    const raio  = R * (nota / 10);
-
-    if (raio < 1) return; // nota 0 → não desenha
-
-    const ang0 = startAngle + i * fatia;
-    const ang1 = ang0 + fatia;
-
-    ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.arc(cx, cy, raio, ang0, ang1);
-    ctx.closePath();
-    ctx.fillStyle = hexToRGBA(pilar.cor, 0.75);
-    ctx.fill();
-    ctx.strokeStyle = pilar.cor;
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-  });
-
-  // Borda externa do círculo
-  ctx.beginPath();
-  ctx.arc(cx, cy, R, 0, Math.PI*2);
-  ctx.strokeStyle = 'rgba(128,128,128,0.2)';
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-
-  // Rótulos das áreas — texto ao longo do raio, do centro para a borda
-  const labelFontSize = Math.max(7, Math.round(size * 0.027));
-  RODA_ORDEM_FATIAS.forEach((ref, i) => {
-    const pilar = RODA_PILARES[ref.pilarIdx];
-    const area  = pilar.areas[ref.areaIdx];
-    const nota  = (notas[area.id] !== undefined ? notas[area.id] : 0);
-
+    const area = pilar.areas[ref.areaIdx];
+    const nota = (notas[area.id] !== undefined ? notas[area.id] : 0);
     const ang0 = startAngle + i * fatia;
     const ang1 = ang0 + fatia;
     const angMedio = (ang0 + ang1) / 2;
-
-    // O rótulo ocupa a faixa do meio da fatia até a borda do círculo
-    // Início: levemente além da fatia preenchida (ou mínimo R*0.18)
-    // Fim: borda interna da zona dos pilares
-    const raioFatia = R * Math.max(0.18, nota / 10);
-    const raioInicio = raioFatia + R * 0.06;
-    const raioFim    = R * 0.95;
-
-    // Só desenha se houver espaço suficiente
-    if (raioFim - raioInicio < R * 0.12) return;
-
-    const claro = document.body.classList.contains('theme-light');
-    const corLabel = claro
-      ? (nota >= 5 ? 'rgba(35,30,24,0.8)' : 'rgba(35,30,24,0.6)')
-      : (nota >= 5 ? 'rgba(255,255,255,0.85)' : 'rgba(200,200,200,0.75)');
-
-    desenharTextoAoLongoDoRaio(ctx, area.nome, cx, cy, raioInicio, raioFim, angMedio, corLabel, labelFontSize);
+    if (nota > 0) {
+      const raio = R * (nota / 10);
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, raio, ang0, ang1);
+      ctx.closePath();
+      ctx.fillStyle = RODA_TONS[pilar.id][ref.areaIdx];
+      ctx.fill();
+      ctx.strokeStyle = claro ? '#F4ECDF' : 'rgba(0,0,0,0.35)';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+      if (nota >= 3) {
+        const rn = raio - size * 0.035;
+        ctx.save();
+        ctx.font = `700 ${Math.max(10, Math.round(size * 0.038))}px 'Poppins', sans-serif`;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(nota), cx + Math.cos(angMedio) * rn, cy + Math.sin(angMedio) * rn);
+        ctx.restore();
+      }
+    }
+    // Rótulo externo, reto e legível
+    const rl = R + size * 0.075;
+    const lx = cx + Math.cos(angMedio) * rl;
+    const ly = cy + Math.sin(angMedio) * rl;
+    ctx.save();
+    ctx.font = `600 ${Math.max(9, Math.round(size * 0.034))}px 'Poppins', sans-serif`;
+    ctx.fillStyle = claro ? '#231E18' : 'rgba(255,255,255,0.92)';
+    ctx.textAlign = Math.cos(angMedio) > 0.35 ? 'left' : (Math.cos(angMedio) < -0.35 ? 'right' : 'center');
+    ctx.textBaseline = 'middle';
+    ctx.fillText(RODA_NOMES_CURTOS[area.id] || area.nome, lx, ly);
+    ctx.restore();
   });
-
-  // Nomes dos pilares em arco externo (um por quadrante)
-  const pilarFontSize = Math.max(7, Math.round(size * 0.031));
-  // Cada pilar ocupa 3 fatias → ângulo médio do pilar = startAngle + (pilarIdx * 3 + 1.5) * fatia
-  // Ordem: qualidade(0–2), pessoal(3–5), prof(6–8), relac(9–11)
-  RODA_PILARES.forEach((pilar, pi) => {
-    const fatiaInicio = pi * 3;
-    const angMedioPilar = startAngle + (fatiaInicio + 1.5) * fatia;
-    desenharTextoEmArco(ctx, pilar.nome.toUpperCase(), cx, cy, Rext, angMedioPilar, pilar.cor, pilarFontSize);
-  });
-
-  // Ponto central
+  // Centro limpo, sem texto
   ctx.beginPath();
-  ctx.arc(cx, cy, 4, 0, Math.PI*2);
-  ctx.fillStyle = 'rgba(128,128,128,0.4)';
+  ctx.arc(cx, cy, size * 0.055, 0, Math.PI * 2);
+  ctx.fillStyle = claro ? '#F4ECDF' : '#231E18';
   ctx.fill();
+  ctx.strokeStyle = claro ? 'rgba(35,30,24,0.35)' : 'rgba(255,255,255,0.35)';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+}
+
+function desenharRoda(canvasId, notas) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const size = canvas.width;
+  desenharRodaBase(ctx, size, size / 2, size / 2, notas, -Math.PI / 2);
 }
 
 function hexToRGBA(hex, alpha) {
@@ -7097,92 +7072,12 @@ function girarRoda(canvasId, notas) {
 
 function desenharRodaRotacionada(canvas, notas, angulo, solavanco) {
   solavanco = solavanco || 0;
-  const ctx  = canvas.getContext('2d');
+  const ctx = canvas.getContext('2d');
   const size = canvas.width;
-  const cx   = size / 2;
-  const cy   = size / 2 + solavanco;
-  const R    = size * 0.44;
-  const fatia = (Math.PI * 2) / 12;
-  const startAngle = -Math.PI / 2 + angulo;
-
-  ctx.clearRect(0, 0, size, size);
-
-  // Círculos de referência
-  ctx.save();
-  for (let n = 2; n <= 10; n += 2) {
-    ctx.beginPath();
-    ctx.arc(cx, cy, R * (n/10), 0, Math.PI*2);
-    ctx.strokeStyle = 'rgba(128,128,128,0.10)';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-  }
-  ctx.restore();
-
-  // Linhas divisórias (grossas nos pilares)
-  ctx.save();
-  for (let i = 0; i < 12; i++) {
-    const ang = startAngle + i * fatia;
-    const isPilarBorder = i % 3 === 0;
-    ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.lineTo(cx + Math.cos(ang) * R, cy + Math.sin(ang) * R);
-    ctx.strokeStyle = isPilarBorder ? 'rgba(180,180,180,0.30)' : 'rgba(128,128,128,0.13)';
-    ctx.lineWidth = isPilarBorder ? 2 : 1;
-    ctx.stroke();
-  }
-  ctx.restore();
-
-  // Fatias
-  RODA_ORDEM_FATIAS.forEach((ref, i) => {
-    const pilar = RODA_PILARES[ref.pilarIdx];
-    const area  = pilar.areas[ref.areaIdx];
-    const nota  = (notas[area.id] !== undefined ? notas[area.id] : 0);
-    const raio  = R * (nota / 10);
-    if (raio < 1) return;
-
-    const ang0 = startAngle + i * fatia;
-    const ang1 = ang0 + fatia;
-    ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.arc(cx, cy, raio, ang0, ang1);
-    ctx.closePath();
-    ctx.fillStyle = hexToRGBA(pilar.cor, 0.75);
-    ctx.fill();
-    ctx.strokeStyle = pilar.cor;
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-  });
-
-  // Rótulos das áreas durante rotação — mais apagados, mesma lógica radial
-  const labelFontSize = Math.max(7, Math.round(size * 0.026));
-  RODA_ORDEM_FATIAS.forEach((ref, i) => {
-    const pilar = RODA_PILARES[ref.pilarIdx];
-    const area  = pilar.areas[ref.areaIdx];
-    const nota  = (notas[area.id] !== undefined ? notas[area.id] : 0);
-    const ang0  = startAngle + i * fatia;
-    const ang1  = ang0 + fatia;
-    const angMedio = (ang0 + ang1) / 2;
-    const raioFatia  = R * Math.max(0.18, nota / 10);
-    const raioInicio = raioFatia + R * 0.06;
-    const raioFim    = R * 0.95;
-    if (raioFim - raioInicio < R * 0.12) return;
-    const corLabel = nota >= 5 ? 'rgba(255,255,255,0.65)' : 'rgba(190,190,190,0.55)';
-    desenharTextoAoLongoDoRaio(ctx, area.nome, cx, cy, raioInicio, raioFim, angMedio, corLabel, labelFontSize);
-  });
-
-  ctx.beginPath();
-  ctx.arc(cx, cy, R, 0, Math.PI*2);
-  ctx.strokeStyle = 'rgba(128,128,128,0.18)';
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-
-  ctx.beginPath();
-  ctx.arc(cx, cy, 4, 0, Math.PI*2);
-  ctx.fillStyle = 'rgba(128,128,128,0.4)';
-  ctx.fill();
+  desenharRodaBase(ctx, size, size / 2, size / 2 + solavanco, notas, -Math.PI / 2 + angulo);
 }
 
-// ════════════════════════════════════════════════════════
+// ═
 //  ESCRITA TERAPÊUTICA
 // ════════════════════════════════════════════════════════
 function renderEscritaTerapeutica(c) {
