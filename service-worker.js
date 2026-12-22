@@ -23,7 +23,7 @@
 importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
  
 // Mude esta versão a cada deploy para forçar atualização automática
-const CACHE_NAME = 'reset-emocional-v13';
+const CACHE_NAME = 'reset-emocional-v14';
 const ASSETS = [
   './',
   './index.html',

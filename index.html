@@ -2613,25 +2613,8 @@ body.theme-aquarela .theme-toggle, body.theme-aquarela .settings-toggle { displa
     <canvas id="canvas-roda-resultado" width="360" height="360"></canvas>
   </div>
 
-  <!-- Legenda -->
-  <div class="roda-legenda">
-    <div class="roda-legenda-item">
-      <div class="roda-legenda-cor" style="background:var(--roda-qualidade)"></div>
-      <span>Qualidade de Vida</span>
-    </div>
-    <div class="roda-legenda-item">
-      <div class="roda-legenda-cor" style="background:var(--roda-pessoal);border:1px solid var(--border-input)"></div>
-      <span>Pessoal</span>
-    </div>
-    <div class="roda-legenda-item">
-      <div class="roda-legenda-cor" style="background:var(--roda-relac)"></div>
-      <span>Relacionamentos</span>
-    </div>
-    <div class="roda-legenda-item">
-      <div class="roda-legenda-cor" style="background:var(--roda-prof)"></div>
-      <span>Profissional</span>
-    </div>
-  </div>
+  <!-- Áreas da nota mais baixa pra mais alta -->
+  <div id="roda-areas-ordenadas" style="width:100%;max-width:500px;margin-bottom:24px;"></div>
 
   <!-- Confirmação (só aparece antes de salvar) -->
   <div id="roda-confirmar" style="display:none;width:100%;max-width:500px;margin:4px 0 16px;text-align:center;">
@@ -2648,15 +2631,9 @@ body.theme-aquarela .theme-toggle, body.theme-aquarela .settings-toggle { displa
   <div class="roda-aviso-dias" id="roda-aviso-dias" style="display:none"></div>
   <button class="landing-btn-week" id="btn-corrigir-roda" style="display:none;margin-bottom:16px;width:100%;max-width:500px;" onclick="corrigirRoda()">✏️ Preciso Corrigir Minha Roda da Vida</button>
 
-  <!-- Incentivo integração -->
-  <div class="roda-reset-incentivo">
-    🌿 <strong>Lembre-se:</strong> a ação que você vai escolher para melhorar sua área de foco deve ser coerente com o que você está praticando no seu Método Reset — seja no caderno físico ou aqui no app. Cada registro que você faz é um passo para a sua roda ficar mais redonda.
-  </div>
-
   <!-- Compromisso -->
   <div class="roda-compromisso-box" id="roda-compromisso-box">
-    <p class="roda-compromisso-titulo">Agora, escolha uma área com a nota mais baixa. Usando o Método Reset, você deve escolher uma ação. Essa é a ação que você decidiu fazer para melhorar sua Roda da Vida:</p>
-    <p class="roda-compromisso-sub">Escreva aqui o seu compromisso com você mesma.</p>
+    <p class="roda-compromisso-titulo" id="roda-compromisso-titulo"></p>
     <div id="roda-compromisso-conteudo"></div>
   </div>
 </div>
@@ -6716,6 +6693,8 @@ function mostrarResultadoRoda(rodaObj, diasPassados) {
   // Desenha a roda
   setTimeout(() => desenharRoda('canvas-roda-resultado', notas), 80);
 
+  renderAreasOrdenadasRoda(notas);
+
   // Compromisso
   const compTexto = rodaObj ? decodificarCarta(rodaObj.compromisso || '') : '';
   renderCompromissoRoda(compTexto);
@@ -6739,6 +6718,29 @@ function corrigirRoda() {
   document.getElementById('screen-roda-resultado').classList.remove('active');
   renderPilarRoda();
   document.getElementById('screen-roda-pilar').classList.add('active');
+}
+
+
+function renderAreasOrdenadasRoda(notas) {
+  const cont = document.getElementById('roda-areas-ordenadas');
+  if (!cont) return;
+  const lista = [];
+  RODA_PILARES.forEach(pilar => pilar.areas.forEach((area, idx) => {
+    lista.push({ nome: area.nome, nota: (notas[area.id] !== undefined ? notas[area.id] : 0), cor: RODA_TONS[pilar.id][idx] });
+  }));
+  lista.sort((a, b) => a.nota - b.nota);
+  const menor = lista[0];
+  cont.innerHTML = '<p style="font-family:\'Playfair Display\',serif;font-size:18px;margin-bottom:12px;">Da nota mais baixa pra mais alta</p>' +
+    lista.map((item, i) => `
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;margin-bottom:6px;border-radius:12px;background:${i === 0 ? 'rgba(232,96,28,0.10)' : 'var(--bg-card)'};border:1px solid ${i === 0 ? 'rgba(232,96,28,0.45)' : 'var(--border-subtle)'};">
+        <span style="width:16px;height:16px;border-radius:4px;background:${item.cor};flex-shrink:0;"></span>
+        <span style="flex:1;font-size:15px;">${item.nome}</span>
+        <strong style="font-size:17px;">${item.nota}</strong>
+      </div>`).join('');
+  const titulo = document.getElementById('roda-compromisso-titulo');
+  if (titulo && menor) {
+    titulo.textContent = `A nota mais baixa foi ${menor.nome}, com ${menor.nota}. O que tu quer fazer pra melhorar? Escreve aqui o teu compromisso contigo mesma.`;
+  }
 }
 
 // ── COMPROMISSO ──────────────────────────────────────
