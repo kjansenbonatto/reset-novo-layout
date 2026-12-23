@@ -2478,14 +2478,14 @@ body.theme-aquarela:not(.theme-light) #aula-parte{color:#D97A3D !important;}
   <div class="letter-cards-section" id="landing-letters" style="display:none"></div>
 
   <div id="humor-card" style="width:100%;max-width:420px;border:1px solid rgba(73,94,61,.16);border-radius:24px;padding:16px 18px;margin:4px 0 22px;box-shadow:0 6px 20px rgba(120,80,40,.07);">
-    <p style="font-family:'Poppins',sans-serif;font-size:16px;color:#231E18;margin:0 0 12px;"><span style="color:#E8601C;">✦</span> Como tu tá se sentindo hoje?</p>
+    <p id="humor-titulo" onclick="alternarHumor()" style="font-family:'Poppins',sans-serif;font-size:16px;color:#231E18;margin:0 0 12px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;"><span><span style="color:#E8601C;">✦</span> Como tu tá se sentindo hoje?</span><span id="humor-seta" style="color:#E8601C;font-size:14px;">▾</span></p><div id="humor-corpo">
     <div id="humor-rapido" style="display:flex;justify-content:space-between;gap:6px;"></div>
-    <p id="humor-rapido-msg" style="font-family:'Poppins',sans-serif;font-size:13px;color:rgba(35,30,24,.62);margin:10px 0 0;min-height:16px;"></p>
+    <p id="humor-rapido-msg" style="font-family:'Poppins',sans-serif;font-size:13px;color:rgba(35,30,24,.62);margin:10px 0 0;min-height:16px;"></p></div>
   </div>
   <script>
   (function(){
     var opcoes=[['😞','Muito difícil'],['🙁','Baixo'],['😐','Estável'],['🙂','Bem'],['😄','Muito bem']];
-    var hoje=new Date().toISOString().slice(0,10);
+    var _d=new Date(); var hoje=_d.getFullYear()+'-'+String(_d.getMonth()+1).padStart(2,'0')+'-'+String(_d.getDate()).padStart(2,'0');
     var salvo=null; try{salvo=JSON.parse(localStorage.getItem('re-humor-rapido')||'null');}catch(_){}
     var cont=document.getElementById('humor-rapido'); var msg=document.getElementById('humor-rapido-msg');
     function desenhar(escolhido){
@@ -2495,11 +2495,15 @@ body.theme-aquarela:not(.theme-light) #aula-parte{color:#D97A3D !important;}
         '<span style="font-size:26px;display:block;">'+o[0]+'</span><span style="font-size:10.5px;color:#231E18;">'+o[1]+'</span></button>';
       }).join('');
     }
+    function aviso(i){return i>=2?'Não esquece de registrar, porque tu vai querer lembrar. 🧡':'Registra e organiza. Inteligência emocional é na prática. 🧡';}
+    function mostrar(i){desenhar(i);msg.textContent='Anotado pra hoje: '+opcoes[i][1].toLowerCase()+'. '+aviso(i);}
+    var corpo=document.getElementById('humor-corpo'); var seta=document.getElementById('humor-seta');
+    window.alternarHumor=function(){var aberto=corpo.style.display!=='none';corpo.style.display=aberto?'none':'';seta.textContent=aberto?'▸':'▾';};
     window.escolherHumorRapido=function(i){
       try{localStorage.setItem('re-humor-rapido',JSON.stringify({dia:hoje,valor:i}));}catch(_){}
-      desenhar(i); msg.textContent='Anotado pra hoje: '+opcoes[i][1].toLowerCase()+'. Tu pode trocar quando quiser.';
+      mostrar(i);
     };
-    if(salvo&&salvo.dia===hoje){desenhar(salvo.valor);msg.textContent='Anotado pra hoje: '+opcoes[salvo.valor][1].toLowerCase()+'. Tu pode trocar quando quiser.';}
+    if(salvo&&salvo.dia===hoje){mostrar(salvo.valor);corpo.style.display='none';seta.textContent='▸';}
     else desenhar(-1);
   })();
   </script>
@@ -7677,6 +7681,167 @@ function fecharAulaPraTi(){
   document.getElementById('aula-pra-ti').style.display='none';
   document.body.style.overflow='';
 }
+</script>
+
+<script>
+// ── BOTÃO VOLTAR DO TELEFONE ──────────────────────────
+// Histórico interno: cada tela/etapa vira uma entrada no
+// histórico do navegador. O voltar do aparelho (popstate)
+// retorna só uma página/ação anterior, sem sair do app.
+// Na tela inicial (base da pilha), o voltar sai normalmente.
+// Os botões "← Voltar" de cima continuam como estão: quando
+// eles levam de volta a uma tela já empilhada, a pilha só
+// desempilha (history.go), sem duplicar entradas.
+(function(){
+  var pilha = [];        // [{tela, sub, chave}]
+  var pos = -1;          // posição atual na pilha
+  var aplicando = false; // restaurando via popstate: não sincronizar
+  var sincronizando = false; // history.go nosso: ignorar o popstate
+  var timer = null;
+
+  var renderOriginal = render;
+  var renderPilarOriginal = renderPilarRoda;
+  var renderExerciseOriginal = renderExercise;
+
+  function visivel(id){
+    var el = document.getElementById(id);
+    return !!(el && el.style.display && el.style.display !== 'none');
+  }
+
+  // Onde a usuária está agora (tela + etapa interna)
+  function entradaAtual(){
+    if (visivel('aula-pra-ti')) return { tela:'overlay-aula', sub:'' };
+    if (visivel('convite-comunidade')) return { tela:'overlay-convite', sub:'' };
+    if (visivel('screen-login')) return { tela:'screen-login', sub:'' };
+    var ativa = document.querySelector('.screen.active');
+    if (!ativa) return null;
+    var sub = '';
+    try {
+      if (ativa.id === 'screen-diary') sub = String(state.step);
+      else if (ativa.id === 'screen-roda-pilar') sub = String(rodaPilarAtual);
+      else if (ativa.id === 'screen-exercise-detail') sub = String(currentExercise) + ':' + String(exerciseStep);
+    } catch(_){}
+    return { tela: ativa.id, sub: sub };
+  }
+
+  function chave(e){ return e.tela + '|' + e.sub; }
+
+  function agendarSync(){
+    if (aplicando) return;
+    clearTimeout(timer);
+    timer = setTimeout(sincronizar, 0);
+  }
+
+  function sincronizar(){
+    if (aplicando) return;
+    var e = entradaAtual();
+    if (!e) return;
+    e.chave = chave(e);
+
+    // Primeira tela (login ou inicial): vira a base, sem empilhar
+    if (pos < 0) {
+      pilha = [e]; pos = 0;
+      try { history.replaceState({ reNav: 0 }, '', location.href); } catch(_){}
+      return;
+    }
+    if (pilha[pos] && pilha[pos].chave === e.chave) return;
+
+    // Voltou pra uma tela já empilhada (botão de cima, Início,
+    // fechar modal/aula, etapa anterior do diário/roda):
+    // desempilha até ela em vez de criar entrada nova.
+    var destino = -1;
+    if (pos > 0 && pilha[pos-1].chave === e.chave) {
+      destino = pos - 1;
+    } else if (e.tela === 'screen-landing' || e.tela === 'screen-login' ||
+               (pilha[pos] && pilha[pos].tela === e.tela)) {
+      for (var i = pos - 1; i >= 0; i--) {
+        if (pilha[i].chave === e.chave) { destino = i; break; }
+      }
+    }
+    if (destino >= 0) {
+      var voltar = pos - destino;
+      pilha.length = destino + 1;
+      pos = destino;
+      sincronizando = true;
+      try { history.go(-voltar); } catch(_){ sincronizando = false; }
+      return;
+    }
+
+    // Tela/etapa nova: empilha
+    pilha.length = pos + 1;
+    pilha.push(e);
+    pos++;
+    try { history.pushState({ reNav: pos }, '', location.href); } catch(_){}
+  }
+
+  // Restaura a tela/etapa de uma entrada da pilha
+  function aplicar(e){
+    aplicando = true;
+    try {
+      if (e.tela !== 'overlay-aula' && visivel('aula-pra-ti')) fecharAulaPraTi();
+      if (e.tela !== 'overlay-convite' && visivel('convite-comunidade')) fecharConvite();
+
+      if (e.tela === 'overlay-aula') {
+        document.getElementById('aula-pra-ti').style.display = 'block';
+        document.body.style.overflow = 'hidden';
+        return;
+      }
+      if (e.tela === 'overlay-convite') {
+        document.getElementById('convite-comunidade').style.display = 'flex';
+        return;
+      }
+      if (e.tela === 'screen-login') { mostrarLogin(); return; }
+
+      esconderLogin();
+      document.querySelectorAll('.screen.active').forEach(function(el){ el.classList.remove('active'); });
+      var alvo = document.getElementById(e.tela);
+      if (alvo) alvo.classList.add('active');
+
+      if (e.tela === 'screen-diary') {
+        state.step = parseFloat(e.sub);
+        renderOriginal();
+      } else if (e.tela === 'screen-roda-pilar') {
+        rodaPilarAtual = parseInt(e.sub, 10) || 0;
+        renderPilarOriginal();
+      } else if (e.tela === 'screen-exercise-detail') {
+        var partes = String(e.sub).split(':');
+        currentExercise = partes[0];
+        exerciseStep = parseInt(partes[1], 10) || 0;
+        stopBreathAnimation(); stopTimer();
+        renderExerciseOriginal(currentExercise);
+      }
+      window.scrollTo(0, 0);
+    } catch(err){ console.error('voltar: erro ao restaurar tela', err); }
+    finally { aplicando = false; }
+  }
+
+  window.addEventListener('popstate', function(ev){
+    if (sincronizando) { sincronizando = false; return; }
+    var destino = (ev.state && typeof ev.state.reNav === 'number') ? ev.state.reNav : pos - 1;
+    if (destino < 0 || destino >= pilha.length) return; // fora do app: deixa sair
+    pos = destino;
+    aplicar(pilha[pos]);
+  });
+
+  // Etapas internas que não trocam de tela
+  render = function(){ var r = renderOriginal.apply(this, arguments); agendarSync(); return r; };
+  renderPilarRoda = function(){ var r = renderPilarOriginal.apply(this, arguments); agendarSync(); return r; };
+  renderExercise = function(){ var r = renderExerciseOriginal.apply(this, arguments); agendarSync(); return r; };
+  var renderSensoryStepOriginal = renderSensoryStep;
+  renderSensoryStep = function(){ var r = renderSensoryStepOriginal.apply(this, arguments); agendarSync(); return r; };
+
+  // Trocas de tela (classe active) e overlays/login (display)
+  var obs = new MutationObserver(agendarSync);
+  document.querySelectorAll('.screen').forEach(function(el){
+    obs.observe(el, { attributes: true, attributeFilter: ['class'] });
+  });
+  ['screen-login','convite-comunidade','aula-pra-ti'].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) obs.observe(el, { attributes: true, attributeFilter: ['style'] });
+  });
+
+  agendarSync();
+})();
 </script>
 </body>
 </html>
