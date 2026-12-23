@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <!-- PWA -->
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#E8601A">
+<meta name="theme-color" content="#E8601C">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Reset Emocional">
@@ -2397,7 +2397,28 @@ body.theme-aquarela:not(.theme-light) .bottom-nav button.on{color:#D97A3D !impor
 body.theme-aquarela:not(.theme-light) .tile,
 body.theme-aquarela:not(.theme-light) .card-comunidade{border-color:rgba(217,122,61,.22) !important;}
 body.theme-aquarela:not(.theme-light) .landing-tagline{color:#D97A3D !important;}
-</style><style>#humor-card{background:#FFF9F1;}body.theme-aquarela:not(.theme-light) #humor-card{background:#2A231B !important;}</style><style>body.theme-aquarela:not(.theme-light) #humor-rapido button,body.theme-aquarela:not(.theme-light) #humor-rapido button *{color:#F4ECDF !important;}</style></head>
+</style><style>#humor-card{background:#FFF9F1;}body.theme-aquarela:not(.theme-light) #humor-card{background:#2A231B !important;}</style><style>body.theme-aquarela:not(.theme-light) #humor-rapido button,body.theme-aquarela:not(.theme-light) #humor-rapido button *{color:#F4ECDF !important;}</style><style>
+/* Entrada, convite e Aula pra ti acompanham o tema */
+body.theme-aquarela.theme-light #screen-login{background:linear-gradient(160deg,#EFE6D2 0%,#F4ECDF 70%) !important;}
+body.theme-aquarela.theme-light #screen-login>div:nth-child(3) p:first-child{color:#E8601C !important;}
+body.theme-aquarela.theme-light #screen-login>div:nth-child(3) p:last-child{color:#231E18 !important;}
+body.theme-aquarela.theme-light #screen-login>p{color:rgba(35,30,24,.6) !important;}
+body.theme-aquarela:not(.theme-light) #login-card{background:#2A231B !important;}
+body.theme-aquarela:not(.theme-light) #login-card h1{color:#F4ECDF !important;}
+body.theme-aquarela:not(.theme-light) #login-card p,
+body.theme-aquarela:not(.theme-light) #login-card label{color:rgba(244,236,223,.72) !important;}
+body.theme-aquarela:not(.theme-light) #btn-conhecer{color:#A9C29A !important;border-color:rgba(169,194,154,.45) !important;}
+body.theme-aquarela:not(.theme-light) #convite-card{background:#2A231B !important;}
+body.theme-aquarela:not(.theme-light) #convite-card h2{color:#F4ECDF !important;}
+body.theme-aquarela:not(.theme-light) #convite-card p{color:rgba(244,236,223,.72) !important;}
+body.theme-aquarela:not(.theme-light) #convite-google{color:#A9C29A !important;border-color:rgba(169,194,154,.45) !important;}
+body.theme-aquarela:not(.theme-light) #convite-card button:last-child{color:rgba(244,236,223,.6) !important;}
+body.theme-aquarela:not(.theme-light) #aula-pra-ti{background:#1B1712 !important;}
+body.theme-aquarela:not(.theme-light) #aula-pra-ti h2{color:#F4ECDF !important;}
+body.theme-aquarela:not(.theme-light) #aula-pra-ti p{color:rgba(244,236,223,.75) !important;}
+body.theme-aquarela:not(.theme-light) #aula-pra-ti>div>button:first-child{color:#A9C29A !important;border-color:rgba(169,194,154,.45) !important;}
+body.theme-aquarela:not(.theme-light) #aula-parte{color:#D97A3D !important;}
+</style></head>
 <body class="theme-aquarela">
 
 <!-- Círculos decorativos de fundo (todas as telas) -->
@@ -2423,7 +2444,7 @@ body.theme-aquarela:not(.theme-light) .landing-tagline{color:#D97A3D !important;
     <p style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#F0A36B;font-weight:500;margin:0 0 8px;">Reset Emocional</p>
     <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:17px;color:#F4ECDF;margin:0;">Inteligência emocional na prática 🧡</p>
   </div>
-  <div style="position:relative;z-index:1;width:100%;max-width:400px;background:#FFF9F1;border-radius:32px;padding:34px 26px 28px;box-shadow:0 24px 60px rgba(0,0,0,0.35);box-sizing:border-box;">
+  <div id="login-card" style="position:relative;z-index:1;width:100%;max-width:400px;background:#FFF9F1;border-radius:32px;padding:34px 26px 28px;box-shadow:0 24px 60px rgba(0,0,0,0.35);box-sizing:border-box;">
     <h1 style="font-family:'Playfair Display',serif;font-size:32px;font-weight:500;line-height:1.15;text-align:center;margin:0 0 8px;color:#231E18;">Seja bem-vinda</h1>
     <p style="font-size:14px;color:rgba(35,30,24,0.62);line-height:1.6;text-align:center;font-weight:300;margin:0 0 26px;">Entra com a tua conta Google. Se tu já faz parte da comunidade, o aplicativo completo destranca sozinho.</p>
     <label style="display:flex;align-items:flex-start;gap:10px;text-align:left;font-size:13px;line-height:1.6;color:rgba(35,30,24,0.62);font-weight:300;margin-bottom:20px;cursor:pointer;">
@@ -2513,8 +2534,8 @@ body.theme-aquarela:not(.theme-light) .landing-tagline{color:#D97A3D !important;
       <button class="card-comunidade" onclick="if(!pedirCodigo())openAulas()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-comunidade.png" alt=""><span>Aulas ao vivo<br>e gravadas</span></button>
     </div>
   </div>
-  <div class="landing-links">
-    <button onclick="openWeek()">Ver minha semana</button>
+  <div class="landing-links" id="landing-links-semana">
+    <button onclick="if(!pedirCodigo())openWeek()">Ver minha semana</button>
   </div>
 
   <div class="landing-divider" id="landing-cal-divider" style="display:none"><span>✦</span></div>
@@ -2546,7 +2567,7 @@ body.theme-aquarela:not(.theme-light) .landing-tagline{color:#D97A3D !important;
   <h1 class="onboarding-title">Escolha o seu melhor horário</h1>
   <p class="onboarding-text">Pra esse processo funcionar, ele precisa de um espacinho na sua rotina. Escolha um horário em que você consiga parar por alguns minutos, com calma, só pra você.</p>
 
-  <div class="ios-warning-box" id="onboarding-ios-warning" style="display:none">📲 Você está no iPhone — pra receber a notificação, primeiro adicione esse app à tela de início (toque em Compartilhar → Adicionar à Tela de Início).</div>
+  <div class="ios-warning-box" id="onboarding-ios-warning" style="display:none">📲 Tu tá no iPhone — pra receber a notificação, primeiro adicione esse app à tela de início (toque em Compartilhar → Adicionar à Tela de Início).</div>
 
   <div class="time-picker-wrap">
     <div class="time-picker-highlight"></div>
@@ -2581,7 +2602,7 @@ body.theme-aquarela:not(.theme-light) .landing-tagline{color:#D97A3D !important;
 
   <div class="config-section">
     <p class="config-label">Lembrete diário</p>
-    <div class="ios-warning-box" id="config-ios-warning" style="display:none">📲 Você está no iPhone — pra receber a notificação, primeiro adicione esse app à tela de início (toque em Compartilhar → Adicionar à Tela de Início).</div>
+    <div class="ios-warning-box" id="config-ios-warning" style="display:none">📲 Tu tá no iPhone — pra receber a notificação, primeiro adicione esse app à tela de início (toque em Compartilhar → Adicionar à Tela de Início).</div>
     <div class="perm-status-box" id="config-perm-status" style="display:none"></div>
     <p class="onboarding-text" style="max-width:none;margin-bottom:20px;">Escolha o horário em que quer ser lembrada de fazer seu registro.</p>
     <div class="time-picker-wrap">
@@ -2599,7 +2620,7 @@ body.theme-aquarela:not(.theme-light) .landing-tagline{color:#D97A3D !important;
     <p style="font-size:13px;margin:0 0 16px;"><a href="privacidade.html" target="_blank" rel="noopener" style="color:#E8601A;">Política de Privacidade</a></p>
     <button class="landing-btn" style="width:100%;max-width:500px;" onclick="sairDaConta()">Sair da conta</button>
     <p style="font-size:13px;margin:18px 0 0;text-align:center;"><a href="#" onclick="pedirExclusao();return false;" style="color:var(--text-secondary);text-decoration:underline;">Pedir exclusão dos meus dados</a></p>
-    <p style="font-size:11px;margin:6px 0 0;text-align:center;color:var(--text-secondary);font-weight:300;line-height:1.6;">Abre um e-mail para kjansenbonatto@gmail.com. É só enviar.</p>
+    <p style="font-size:11px;margin:6px 0 0;text-align:center;color:var(--text-secondary);font-weight:300;line-height:1.6;">Abre um e-mail para eukamilabonatto@gmail.com. É só enviar.</p>
     <p class="aviso-apoio" style="font-family:'Poppins',sans-serif;font-size:11px;line-height:1.7;font-weight:300;color:var(--text-secondary);margin:20px 0 0;text-align:center;">Este não é um app que substitui acompanhamento médico ou psicológico. Os registros não são acompanhados em tempo real. Em momento de crise, liga para o CVV no <a href="tel:188" style="color:#E8601A;text-decoration:underline;">188</a> ou para o SAMU no <a href="tel:192" style="color:#E8601A;text-decoration:underline;">192</a>.</p>
   </div>
 </div>
@@ -2662,7 +2683,7 @@ body.theme-aquarela:not(.theme-light) .landing-tagline{color:#D97A3D !important;
       <div class="exercise-card-icon" style="background:rgba(74,94,66,0.12);"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#495E3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 8l9 6 9-6"/></svg></div>
       <div class="exercise-card-body">
         <div class="exercise-card-title">Carta para o Futuro</div>
-        <div class="exercise-card-desc">Escreva uma mensagem para você mesma — e leia quando estiver pronta</div>
+        <div class="exercise-card-desc">Escreve uma mensagem pra ti mesma — e lê quando estiver pronta</div>
       </div>
       <div class="exercise-card-arrow">›</div>
     </div>
@@ -2694,11 +2715,11 @@ body.theme-aquarela:not(.theme-light) .landing-tagline{color:#D97A3D !important;
       A Roda da Vida te ajuda a ver quais as áreas da tua vida precisam de mais atenção, e quais estão indo bem.<br><br>
       <strong>Nossa vida gira em torno de 4 Pilares:</strong> Pessoal, Profissional, Relacionamentos e Qualidade de Vida.<br><br>
       Para cada pilar haverão <strong>3 áreas de referência</strong>.<br><br>
-      Para cada área, você deve dar uma nota de <strong>0 a 10</strong>, sendo que 0 significa que não tem como piorar, e 10 que não tem como melhorar.<br><br>
-      Depois de preenchido, você verá que uma roda vai se formar. Porém, essa roda não está redonda. <strong>Escolha apenas uma área para melhorar para os próximos 15 dias.</strong><br><br>
-      Escolha uma ação, coloque em prática junto com o uso do seu Método Reset — seja no caderno físico ou no app. Após 15 dias, refaça sua roda, e repita o processo.
+      Pra cada área, dá uma nota de <strong>0 a 10</strong>: 0 é quando não tem como piorar, 10 é quando não tem como melhorar.<br><br>
+      Depois de preencher, uma roda se forma — e ela não vem redonda. Observa as tuas notas com calma e escolhe o que faz sentido pra ti agora, sem pressa de resolver tudo de uma vez.<br><br>
+      A partir daí, escolhe uma ação prática e coloca em prática junto com o teu Método Reset, no caderno físico ou no app. Depois de um tempo, refaz a tua roda e observa o que mudou.
     </p>
-    <button class="landing-btn" style="width:100%;max-width:500px;" onclick="irParaFraseRoda()">Preencha sua Roda da Vida →</button>
+    <button class="landing-btn" style="width:100%;max-width:500px;" onclick="irParaFraseRoda()">Preenche a tua Roda da Vida →</button>
   </div>
 </div>
 
@@ -2912,58 +2933,6 @@ function atualizarBotaoAcesso() {
   });
 }
 
-async function tentarAcesso() {
-  const senha = document.getElementById("campo-senha").value.trim();
-  const btn   = document.getElementById("btn-acessar");
-  const erro  = document.getElementById("erro-msg");
-  const campo = document.getElementById("campo-senha");
-
-  const aceite = document.getElementById("aceite-privacidade");
-  if (aceite && !aceite.checked) { // vale também para a tecla Enter
-    erro.textContent = "Marque que você leu e concorda com a Política de Privacidade.";
-    return;
-  }
-  if (!senha) return;
-  erro.textContent = "";
-  btn.textContent = "Verificando…";
-  btn.disabled = true;
-
-  try {
-    const res  = await fetch(APPS_SCRIPT_URL, {
-      method: "POST",
-      body: JSON.stringify({ acao: "validarToken", token: senha })
-    });
-    const json = await res.json();
-
-    if (json.ok === true) {
-      sessionStorage.setItem("re-auth", "ok");
-      sessionStorage.setItem("re-token", senha);
-      preencherSessao(json);
-      esconderLogin();
-      document.getElementById('screen-landing').classList.add('active');
-      mostrarBoasVindas();
-      verificarRascunhoLanding();
-      vincularOneSignal(senha);
-      verificarOnboarding();
-    } else if (json.expirado === true) {
-      // NOVO v10.6: token de teste expirado
-      mostrarTesteExpirado();
-      btn.textContent = "Acessar";
-      btn.disabled = false;
-    } else {
-      erro.textContent = "Senha incorreta. Verifique e tente novamente.";
-      campo.style.border = "1.5px solid #E8601A";
-      btn.textContent = "Acessar";
-      btn.disabled = false;
-      setTimeout(() => { erro.textContent = ""; campo.style.border = "1.5px solid var(--border-input)"; }, 3000);
-    }
-  } catch(err) {
-    erro.textContent = "Erro de conexão. Tente novamente.";
-    btn.textContent = "Acessar";
-    btn.disabled = false;
-  }
-}
-
 // NOVO v10.6: exibe a mensagem de período de teste encerrado na tela de login
 function mostrarTesteExpirado() {
   const erro  = document.getElementById("erro-msg");
@@ -3013,7 +2982,7 @@ function pedirExclusao() {
   const nome = sessionStorage.getItem('re-nome') || '';
   const assunto = 'Excluir meus dados - Reset Emocional';
   const corpo = 'Olá, quero pedir a exclusão dos meus dados do Reset Emocional.\n\nNome: ' + nome;
-  window.location.href = 'mailto:kjansenbonatto@gmail.com?subject=' + encodeURIComponent(assunto) + '&body=' + encodeURIComponent(corpo);
+  window.location.href = 'mailto:eukamilabonatto@gmail.com?subject=' + encodeURIComponent(assunto) + '&body=' + encodeURIComponent(corpo);
 }
 
 function preencherSessao(json) {
@@ -3059,12 +3028,6 @@ async function sairDaConta() {
   location.reload();
 }
 
-function toggleSenha() {
-  const campo = document.getElementById("campo-senha");
-  const olho  = document.getElementById("olho");
-  if (campo.type === "password") { campo.type = "text"; olho.textContent = "Ocultar"; }
-  else { campo.type = "password"; olho.textContent = "Ver"; }
-}
 
 // NOVO v10.6: detecta token de teste (teste123 a teste223) no lado do cliente
 function ehTokenTeste(token) {
@@ -3126,9 +3089,9 @@ function mostrarBoasVindas() {
 
   const h = new Date().getHours();
   let saudacao, complemento;
-  if (h >= 5 && h < 12)       { saudacao = 'Bom dia';   complemento = 'Que bom começar o dia com você aqui.'; }
+  if (h >= 5 && h < 12)       { saudacao = 'Bom dia';   complemento = 'Que bom começar o dia contigo aqui.'; }
   else if (h >= 12 && h < 18) { saudacao = 'Boa tarde'; complemento = 'Que bom te ver por aqui.'; }
-  else                        { saudacao = 'Boa noite'; complemento = 'Que bom que você veio.'; }
+  else                        { saudacao = 'Boa noite'; complemento = 'Que bom que tu veio.'; }
 
   el.innerHTML = primeiroNome
     ? `${saudacao}, <strong>${primeiroNome}</strong>. ${complemento}`
@@ -5916,7 +5879,7 @@ function renderLetterRead(carta) {
       <div class="letter-read-text">${textoDecod}</div>
     </div>
     <div class="letter-read-actions">
-      <button class="btn-calma" onclick="guardarCarta('${carta.id}')">💚 Guardar para reler sempre</button>
+      <button class="btn-calma" onclick="guardarCarta('${carta.id}')">🧡 Guardar para reler sempre</button>
       <button class="btn-ajuda" style="border-color:var(--text-tertiary);color:var(--text-tertiary);margin-top:8px" onclick="apagarCarta('${carta.id}')">🗑 Já li, pode apagar</button>
     </div>
   `;
@@ -5976,7 +5939,7 @@ function renderLetter(c) {
         <button class="letter-goal-btn" onclick="selectCartaMeta(60, this)">60<br><span style="font-size:10px;opacity:0.6">registros</span></button>
       </div>
       <button class="btn-calma" id="letter-save-btn" style="opacity:0.4;cursor:not-allowed;margin-bottom:10px" disabled onclick="salvarCarta()">
-        💚 Guardar minha carta
+        🧡 Guardar minha carta
       </button>
       <button class="btn-ajuda" onclick="abrirWhatsApp()">💬 Preciso de mais ajuda</button>
     </div>
@@ -6029,7 +5992,7 @@ async function salvarCarta() {
         </div>`;
     }
   } catch(e) {
-    if (btn) { btn.disabled = false; btn.textContent = '💚 Guardar minha carta'; }
+    if (btn) { btn.disabled = false; btn.textContent = '🧡 Guardar minha carta'; }
   }
 }
 
@@ -6047,12 +6010,10 @@ oneSignalReady(async function(OneSignal) {
   try {
     await OneSignal.init({
       appId: ONESIGNAL_APP_ID,
-      // CORRIGIDO: o caminho do service worker precisa incluir a subpasta
-      // "projeto_reset/" — sem isso, o OneSignal tentava buscar o arquivo
-      // na raiz do domínio (kjansenbonatto.github.io/service-worker.js),
-      // que não existe, e a inicialização falhava silenciosamente.
-      serviceWorkerPath: "projeto_reset/service-worker.js",
-      serviceWorkerParam: { scope: "/projeto_reset/" }
+      // Caminho relativo a este layout: o service-worker.js fica na
+      // mesma pasta do index.html (ele importa o SDK do OneSignal).
+      serviceWorkerPath: "service-worker.js",
+      serviceWorkerParam: { scope: new URL("./", window.location.href).pathname }
     });
   } catch(e) { console.error('Erro ao iniciar OneSignal:', e); }
 });
@@ -7012,7 +6973,7 @@ function editarCompromissoRoda(textoAtual) {
       placeholder="Ex: Vou dedicar 20 minutos por dia para caminhar e usar meu Método Reset para registrar como me sinto depois."
     >${textoAtual}</textarea>
     <div style="display:flex;gap:10px;">
-      <button class="btn-editar-compromisso" onclick="salvarCompromissoRoda()">💚 Salvar compromisso</button>
+      <button class="btn-editar-compromisso" onclick="salvarCompromissoRoda()">🧡 Salvar compromisso</button>
       <button class="btn-editar-compromisso" style="border-color:var(--border-input);color:var(--text-tertiary)" onclick="renderCompromissoRoda('${textoAtual.replace(/'/g,"\\'")}')">Cancelar</button>
     </div>
   `;
@@ -7409,7 +7370,7 @@ function baixarEscritaTerapeutica() {
     return;
   }
   const agora = new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' });
-  const conteudo = `Escrita Terapêutica\n${agora}\n\n${texto}`;
+  const conteudo = `Resetando\n${agora}\n\n${texto}`;
   const blob = new Blob([conteudo], { type: 'text/plain;charset=utf-8' });
   const url  = URL.createObjectURL(blob);
   const a    = document.createElement('a');
@@ -7461,6 +7422,8 @@ function atualizarCadeados(){
   document.querySelectorAll('.card-comunidade .lock, .tile .lock').forEach(function(el){
     el.style.display = completo ? 'none' : '';
   });
+  var semana = document.getElementById('landing-links-semana');
+  if (semana) semana.style.display = completo ? '' : 'none';
 }
 function mostrarLanding(){
   document.getElementById('screen-login').style.display='none';
@@ -7524,7 +7487,7 @@ window.sairFirebase = function(){ return Promise.resolve(); };
 
 <!-- Convite comunidade (parte trancada) -->
 <div id="convite-comunidade" style="display:none;position:fixed;inset:0;z-index:999;background:rgba(35,30,24,.55);align-items:center;justify-content:center;padding:22px;">
-  <div style="background:#FFF9F1;border-radius:28px;padding:30px 24px 24px;max-width:380px;width:100%;text-align:center;font-family:'Poppins',sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.35);">
+  <div id="convite-card" style="background:#FFF9F1;border-radius:28px;padding:30px 24px 24px;max-width:380px;width:100%;text-align:center;font-family:'Poppins',sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.35);">
     <p style="font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#E8601C;font-weight:600;margin:0 0 10px;">Comunidade Emocionadas</p>
     <h2 style="font-family:'Playfair Display',serif;font-size:26px;font-weight:500;line-height:1.2;color:#231E18;margin:0 0 12px;">Essa parte é da comunidade 🧡</h2>
     <p id="convite-texto" style="font-size:14px;line-height:1.65;color:rgba(35,30,24,.68);font-weight:300;margin:0 0 22px;">Meu Reset Diário, Roda da Vida e as aulas fazem parte da Comunidade Emocionadas, com aula ao vivo todo mês e o aplicativo completo. A partir de R$ 39,90/mês.</p>
@@ -7603,13 +7566,14 @@ onAuthStateChanged(auth, async function(user){
     const email = user.email || '';
     sessionStorage.setItem('re-google', 'ok');
     if (email) sessionStorage.setItem('re-email', email);
+    if (email && typeof vincularOneSignal === 'function') vincularOneSignal(email);
     if (user.displayName) sessionStorage.setItem('re-nome', user.displayName);
     if (email) { try { await setDoc(doc(db, 'interessadas', email), { nome: user.displayName || '', email: email, ultimoAcesso: serverTimestamp() }, { merge: true }); } catch(_) {} }
     let completo = false;
     if (email) {
       try {
         const snap = await getDoc(doc(db, 'acessos', email));
-        completo = snap.exists();
+        completo = snap.exists() && snap.data().ativo !== false;
       } catch(_) { completo = false; }
     }
     if (completo) {

@@ -2,10 +2,10 @@
   "name": "Reset Emocional",
   "short_name": "Reset Emocional",
   "description": "Ferramenta de diário emocional por Kamila Bonatto",
-  "start_url": "/projeto_reset/",
+  "start_url": "./",
   "display": "standalone",
-  "background_color": "#111111",
-  "theme_color": "#E8601A",
+  "background_color": "#F4ECDF",
+  "theme_color": "#E8601C",
   "orientation": "portrait",
   "icons": [
     {
