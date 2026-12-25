@@ -3297,15 +3297,15 @@ function mostrarBoasVindas() {
 // ── EMOÇÕES ───────────────────────────────────────────
 const EMOTIONS_CHALLENGING = [
   { name: "Tristeza",  icon: "🌧️", need: "Conexões", refine: { question: "O que ou quem perdi e ainda não acolhi?", reflection: "A tristeza sempre aponta para algo que importava. Vale entender o que exatamente.", options: [{ label: "Sinto falta de alguém ou de conexão", need: "Conexões" }, { label: "Me sinto diminuída ou invisível", need: "Valor" }] } },
-  { name: "Medo",      icon: "🫧", need: "Segurança", refine: { question: "O que estou evitando encarar?", reflection: "Às vezes o medo vem de fora, outras vezes o corpo já está no limite e não aguenta mais.", options: [{ label: "Algo externo me ameaça", need: "Segurança" }, { label: "Meu corpo e energia estão no limite", need: "Corpo" }] } },
+  { name: "Medo",      icon: "😰", need: "Segurança", refine: { question: "O que estou evitando encarar?", reflection: "Às vezes o medo vem de fora, outras vezes o corpo já está no limite e não aguenta mais.", options: [{ label: "Algo externo me ameaça", need: "Segurança" }, { label: "Meu corpo e energia estão no limite", need: "Corpo" }] } },
   { name: "Nojo",      icon: "🍂", need: "Valor" },
   { name: "Raiva",     icon: "🔥", need: "Segurança", refine: { question: "O que foi desrespeitado em mim?", reflection: "Nomear isso com precisão ajuda a entender o que realmente precisa ser cuidado.", options: [{ label: "Minha segurança ou rotina foi abalada", need: "Segurança" }, { label: "Não fui respeitada ou reconhecida", need: "Valor" }] } },
   { name: "Surpresa",  icon: "⚡", need: "Segurança" },
   { name: "Ansiedade", icon: "🌀", need: "Segurança" },
-  { name: "Inveja",    icon: "🪞", need: "Valor" },
+  { name: "Inveja",    icon: "👀", need: "Valor" },
   { name: "Vergonha",  icon: "🌿", need: "Valor" },
   { name: "Culpa",     icon: "🌫️", need: "Valor", refine: { question: "O que essa culpa está pedindo de você?", reflection: "A culpa aparece quando sentimos que algo importante foi ferido. Vale entender o que exatamente.", options: [{ label: "Quero reparar algo com alguém", need: "Conexões" }, { label: "Preciso me perdoar e seguir em frente", need: "Valor" }] } },
-  { name: "Tédio (sem vontade de nada, tudo parece igual)", icon: "🪨", need: "Corpo" }
+  { name: "Tédio (sem vontade de nada, tudo parece igual)", icon: "😴", need: "Corpo" }
 ];
 
 const EMOTIONS_POSITIVE = [
@@ -4439,8 +4439,10 @@ function renderEmotion(c) {
     </button>
   `).join('');
 
+  const ferramenta = state.emoFerramenta ? `<div style="background:rgba(232,96,28,.10);border:1.5px solid rgba(232,96,28,.35);border-radius:16px;padding:14px 16px;margin-bottom:16px;font-family:'Poppins',sans-serif;font-size:13.5px;line-height:1.6;color:var(--text-primary)">🧡 Tu veio da ferramenta “O que tu tá sentindo?”: disseste <strong>${state.emoFerramenta.palavra.toLowerCase()}</strong> e fez sentido <strong>${state.emoFerramenta.emocao.toLowerCase()}</strong>.${state.emotion ? ' Já deixei <strong>'+state.emotion.split(' (')[0].toLowerCase()+'</strong> marcado pra ti — pode trocar na lista se quiser.' : ' Essa emoção não tá na lista, então escolhe a que chega mais perto — a tua palavra fica guardada no registro.'}</div>` : '';
   c.innerHTML = `
     ${dot(3)}
+    ${ferramenta}
     <h2 class="card-title">Se eu tivesse que dar um nome a isso…</h2>
     <p class="card-sub">Eu estou me sentindo:</p>
     <div class="emotion-grid">${grid}</div>
@@ -5095,6 +5097,7 @@ function finish() {
     bodyText: state.bodyText,
     celebrateText: state.celebrateText,
     gratidoes: [...gratidoes],
+    emoFerramenta: state.emoFerramenta || null,
     rating: null,
     registroId
   };
@@ -8153,8 +8156,16 @@ function confirmarEmocao(){
   renderEmocoes(); window.scrollTo(0,0);
 }
 function guardarEmocaoNoDiario(){
+  var d = EMOCOES[emoPalavra] || {};
+  var mapa = {"Cansada":"Tristeza","Me cobrando":"Culpa","Me comparando":"Inveja","Pesada":"Tristeza","Cabeça que não para":"Ansiedade","Vazia":"Tristeza","Culpada":"Culpa","Ansiosa":"Ansiedade"};
   document.getElementById('screen-emocoes').classList.remove('active');
   startDiary();
+  var marcada = mapa[emoPalavra] || null;
+  if (emoPalavra === 'Cansada' && emoResposta === 'Sono / corpo') marcada = 'Tédio (sem vontade de nada, tudo parece igual)';
+  if (emoPalavra === 'Me cobrando' && emoResposta === 'Dos outros') marcada = 'Vergonha';
+  state = { step: 3, mode: 'challenging', emotion: marcada, refinedNeed: null, eventText: '', bodyText: '', celebrateText: '', action: null, customAction: '', diagRespostas: {}, diagVariantes: {}, diagNeed: null, chosenNeed: null, pastEntry: null, _shortcutOpen: false, gratidoes: ['', '', ''], emoFerramenta: { palavra: emoPalavra, resposta: emoResposta, emocao: d.emo || '' } };
+  render();
+  window.scrollTo(0,0);
 }
 function renderEmocoes(){
   var corpo = document.getElementById('emo-corpo');
