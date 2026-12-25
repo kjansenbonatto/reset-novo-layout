@@ -2990,14 +2990,85 @@ function pedirExclusao() {
   window.location.href = 'mailto:eukamilabonatto@gmail.com?subject=' + encodeURIComponent(assunto) + '&body=' + encodeURIComponent(corpo);
 }
 
+// ── HORÁRIO DO LEMBRETE SALVO NO APARELHO ────────────
+// CORRIGIDO (layout novo): a escolha do horário só vivia na
+// sessionStorage e nunca era gravada de forma durável — quem entra
+// com o Google nem tem o código antigo que salvava na planilha.
+// Resultado: o app oferecia a notificação a cada entrada. Agora a
+// escolha fica na localStorage, ligada à pessoa (e-mail do Google
+// quando logada; código antigo quando for esse o login).
+function chavesLembrete() {
+  const chaves = [];
+  const email = (sessionStorage.getItem('re-email') || '').trim().toLowerCase();
+  const token = sessionStorage.getItem('re-token') || '';
+  if (email) chaves.push('re-lembrete:' + email);
+  if (token) chaves.push('re-lembrete:token:' + token);
+  return chaves;
+}
+
+function salvarLembreteLocal(horario, visto) {
+  if (horarioValido(horario)) sessionStorage.setItem('re-horario-lembrete', String(horario).trim());
+  if (visto) sessionStorage.setItem('re-onboarding-visto', '1');
+  try {
+    const dados = JSON.stringify({
+      horario: sessionStorage.getItem('re-horario-lembrete') || '',
+      visto: sessionStorage.getItem('re-onboarding-visto') === '1'
+    });
+    chavesLembrete().forEach(k => localStorage.setItem(k, dados));
+  } catch(_) {}
+  salvarSessao(); // mantém a cópia do login antigo em dia, se houver
+}
+
+function restaurarLembreteLocal() {
+  try {
+    for (const k of chavesLembrete()) {
+      const dados = JSON.parse(localStorage.getItem(k) || 'null');
+      if (!dados) continue;
+      if (horarioValido(dados.horario)) sessionStorage.setItem('re-horario-lembrete', String(dados.horario).trim());
+      if (dados.visto) sessionStorage.setItem('re-onboarding-visto', '1');
+      return true;
+    }
+  } catch(_) {}
+  return false;
+}
+
+// Chamado pelo login com o Google (módulo do Firebase) depois de
+// conferir o acesso: restaura a escolha salva e atualiza a tarja,
+// sem oferecer a notificação de novo pra quem já escolheu.
+window.aplicarLembreteSalvoGoogle = function(completo) {
+  const banner = document.getElementById('landing-banner-horario');
+  if (!completo) { if (banner) banner.style.display = 'none'; return; }
+  restaurarLembreteLocal();
+  if (sessionStorage.getItem('re-onboarding-visto') === '1') {
+    // Já escolheu/pulou: fecha qualquer tela de onboarding que a
+    // sessão antiga possa ter aberto e volta pra tela inicial
+    const intro = document.getElementById('screen-onboarding-intro');
+    const telaHorario = document.getElementById('screen-onboarding-horario');
+    const estavaNoOnboarding =
+      (intro && intro.classList.contains('active')) ||
+      (telaHorario && telaHorario.classList.contains('active'));
+    if (intro) intro.classList.remove('active');
+    if (telaHorario) telaHorario.classList.remove('active');
+    if (estavaNoOnboarding) document.getElementById('screen-landing').classList.add('active');
+  }
+  if (typeof verificarOnboarding === 'function') verificarOnboarding();
+};
+
 function preencherSessao(json) {
   if (json.nome) sessionStorage.setItem('re-nome', json.nome);
   else sessionStorage.removeItem('re-nome');
-  sessionStorage.setItem('re-onboarding-visto', json.onboardingVisto ? '1' : '0');
+  // CORRIGIDO (layout novo): o servidor não apaga a escolha já feita
+  // neste aparelho. Valor vazio de lá não desfaz horário/onboarding
+  // que a pessoa já escolheu aqui.
+  restaurarLembreteLocal();
+  const vistoLocal = sessionStorage.getItem('re-onboarding-visto') === '1';
+  const horarioLocal = sessionStorage.getItem('re-horario-lembrete') || '';
+  sessionStorage.setItem('re-onboarding-visto', (json.onboardingVisto || vistoLocal) ? '1' : '0');
   // CORRIGIDO v10.1: só guarda se vier no formato HH:MM
   sessionStorage.setItem('re-horario-lembrete',
-    horarioValido(json.horarioLembrete) ? String(json.horarioLembrete).trim() : '');
-  salvarSessao();
+    horarioValido(json.horarioLembrete) ? String(json.horarioLembrete).trim() : horarioLocal);
+  salvarLembreteLocal(sessionStorage.getItem('re-horario-lembrete') || '',
+                     sessionStorage.getItem('re-onboarding-visto') === '1');
 }
 
 // Confere em segundo plano se o código salvo ainda vale
@@ -3081,6 +3152,7 @@ document.addEventListener('DOMContentLoaded', async function() {
   mostrarBoasVindas();
   verificarRascunhoLanding();
   vincularOneSignal(token);
+  restaurarLembreteLocal(); // horário já escolhido não é oferecido de novo
   verificarOnboarding();
   if (!ehTokenTeste(token) && sessionStorage.getItem('re-google') !== 'ok') conferirSessaoSalva(token);
 });
@@ -6299,15 +6371,16 @@ async function confirmarHorarioOnboarding() {
   // NOVO v10.2: o horário é salvo ANTES de pedir a permissão. Ele vale
   // por si só — se a pessoa negar o aviso e liberar depois, o lembrete
   // já está configurado e passa a funcionar sozinho.
-  try {
-    await fetch(APPS_SCRIPT_URL, {
-      method: 'POST',
-      body: JSON.stringify({ acao: 'salvarHorarioLembrete', token, horario })
-    });
-  } catch(e) {}
+  if (token) {
+    try {
+      await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify({ acao: 'salvarHorarioLembrete', token, horario })
+      });
+    } catch(e) {}
+  }
 
-  sessionStorage.setItem('re-onboarding-visto', '1');
-  sessionStorage.setItem('re-horario-lembrete', horario);
+  salvarLembreteLocal(horario, true);
 
   // NOVO v10.2: agora o resultado do pedido é lido e mostrado
   const estado = await pedirPermissaoNotificacao();
@@ -6333,14 +6406,16 @@ async function confirmarHorarioOnboarding() {
 
 async function pularOnboarding() {
   const token = sessionStorage.getItem('re-token');
-  try {
-    await fetch(APPS_SCRIPT_URL, {
-      method: 'POST',
-      body: JSON.stringify({ acao: 'salvarOnboardingVisto', token })
-    });
-  } catch(e) {}
+  if (token) {
+    try {
+      await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify({ acao: 'salvarOnboardingVisto', token })
+      });
+    } catch(e) {}
+  }
 
-  sessionStorage.setItem('re-onboarding-visto', '1');
+  salvarLembreteLocal(sessionStorage.getItem('re-horario-lembrete') || '', true);
   voltarParaLandingAposOnboarding();
 }
 
@@ -6519,12 +6594,13 @@ async function salvarHorarioConfig() {
   if (btn) { btn.disabled = true; btn.textContent = 'Salvando...'; }
 
   try {
-    await fetch(APPS_SCRIPT_URL, {
-      method: 'POST',
-      body: JSON.stringify({ acao: 'salvarHorarioLembrete', token, horario })
-    });
-    sessionStorage.setItem('re-horario-lembrete', horario);
-    sessionStorage.setItem('re-onboarding-visto', '1');
+    if (token) {
+      await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify({ acao: 'salvarHorarioLembrete', token, horario })
+      });
+    }
+    salvarLembreteLocal(horario, true);
     if (status) status.textContent = 'Horário atualizado. Vale a partir de amanhã.';
   } catch(e) {
     if (status) status.textContent = 'Não deu pra salvar agora, tenta de novo.';
@@ -7548,6 +7624,7 @@ window.entrarNoAppGoogle = function(completo){
   mostrarLanding();
   try { mostrarBoasVindas(); } catch(_){}
   try { verificarRascunhoLanding(); } catch(_){}
+  try { if (window.aplicarLembreteSalvoGoogle) window.aplicarLembreteSalvoGoogle(completo); } catch(_){}
 };
 // Stubs ate o modulo do Firebase carregar (ele sobrescreve os dois)
 window.entrarComGoogle = function(){
@@ -7671,8 +7748,9 @@ onAuthStateChanged(auth, async function(user){
     const nenhumaTela = !document.querySelector('.screen.active');
     if (naEntrada || nenhumaTela) {
       window.entrarNoAppGoogle(completo);
-    } else if (typeof atualizarCadeados === 'function') {
-      atualizarCadeados();
+    } else {
+      if (typeof atualizarCadeados === 'function') atualizarCadeados();
+      try { if (window.aplicarLembreteSalvoGoogle) window.aplicarLembreteSalvoGoogle(completo); } catch(_) {}
     }
   } finally {
     conferindoAcesso = false;
