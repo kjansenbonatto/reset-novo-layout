@@ -2420,9 +2420,12 @@ body.theme-aquarela:not(.theme-light) #aula-pra-ti>div>button:first-child{color:
 body.theme-aquarela:not(.theme-light) #aula-parte{color:#D97A3D !important;}
 </style><style>
 /* Teste Quem tu vira nas tuas relações? (gratuito, 25/12/2026) */
-.card-teste-relacoes{width:100%;max-width:420px;box-sizing:border-box;text-align:left;border:1px solid rgba(232,96,28,.35);background:linear-gradient(135deg,#FFF9F1,#F7EBDA);border-radius:24px;padding:18px 20px;margin:-8px 0 24px;cursor:pointer;font-family:'Poppins',sans-serif;color:#231E18;box-shadow:0 8px 24px rgba(120,80,40,.09);}
+.gratuitos-titulo{font-family:'Playfair Display',serif;font-size:24px;font-weight:500;text-align:center;color:#231E18;margin:4px 0 14px;}
+.gratuitos-titulo em{color:#E8601C;}
+.gratuitos-grade{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:420px;box-sizing:border-box;margin:0 auto 24px;}
+.card-teste-relacoes{width:100%;min-width:0;box-sizing:border-box;text-align:left;border:1px solid rgba(232,96,28,.35);background:linear-gradient(135deg,#FFF9F1,#F7EBDA);border-radius:18px;padding:16px;margin:0;cursor:pointer;font-family:'Poppins',sans-serif;color:#231E18;box-shadow:0 8px 24px rgba(120,80,40,.09);}
 .card-teste-relacoes .ctr-rotulo{display:block;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:#E8601C;font-weight:600;margin-bottom:5px;}
-.card-teste-relacoes .ctr-titulo{display:block;font-family:'Playfair Display',serif;font-size:23px;line-height:1.2;margin-bottom:5px;}
+.card-teste-relacoes .ctr-titulo{display:block;font-family:'Playfair Display',serif;font-size:19px;overflow-wrap:break-word;line-height:1.2;margin-bottom:5px;}
 .card-teste-relacoes .ctr-texto{display:block;font-size:13px;line-height:1.55;color:rgba(35,30,24,.66);}
 #screen-teste-relacoes{flex-direction:column;align-items:center;padding:28px 22px 60px;min-height:100vh;box-sizing:border-box;background:#F4ECDF;}
 .teste-wrap{width:100%;max-width:500px;box-sizing:border-box;}
@@ -2444,6 +2447,7 @@ body.theme-aquarela:not(.theme-light) #aula-parte{color:#D97A3D !important;}
 .teste-convite p{font-size:14.5px;line-height:1.65;margin:0 0 18px;opacity:.95;}
 .teste-convite a{display:inline-block;background:#E8601C;color:#fff;text-decoration:none;border-radius:999px;padding:13px 22px;font-size:15px;font-weight:600;}
 .teste-refazer{display:block;width:100%;background:none;border:1.4px solid rgba(73,94,61,.35);color:#495E3D;border-radius:999px;padding:13px 18px;font-family:'Poppins',sans-serif;font-size:14.5px;font-weight:600;cursor:pointer;}
+body.theme-aquarela:not(.theme-light) .gratuitos-titulo{color:#F4ECDF !important;}
 body.theme-aquarela:not(.theme-light) .card-teste-relacoes{background:#2A231B !important;color:#F4ECDF !important;border-color:rgba(217,122,61,.4) !important;}
 body.theme-aquarela:not(.theme-light) .card-teste-relacoes .ctr-texto{color:rgba(244,236,223,.7) !important;}
 body.theme-aquarela:not(.theme-light) #screen-teste-relacoes{background:#1B1712 !important;}
@@ -2455,9 +2459,9 @@ body.theme-aquarela:not(.theme-light) .teste-aviso,body.theme-aquarela:not(.them
 body.theme-aquarela:not(.theme-light) .teste-voltar,body.theme-aquarela:not(.theme-light) .teste-refazer{color:#A9C29A !important;border-color:rgba(169,194,154,.45) !important;}
 </style><style>
 /* Ferramenta O que tu tá sentindo? (gratuita, 25/12/2026) */
-.card-emocoes{width:100%;max-width:420px;box-sizing:border-box;text-align:left;border:1px solid rgba(73,94,61,.35);background:linear-gradient(135deg,#495E3D,#5d7450);border-radius:24px;padding:18px 20px;margin:-8px 0 24px;cursor:pointer;font-family:'Poppins',sans-serif;color:#F4ECDF;box-shadow:0 8px 24px rgba(73,94,61,.22);}
+.card-emocoes{width:100%;min-width:0;box-sizing:border-box;text-align:left;border:1px solid rgba(73,94,61,.35);background:linear-gradient(135deg,#495E3D,#5d7450);border-radius:18px;padding:16px;margin:0;cursor:pointer;font-family:'Poppins',sans-serif;color:#F4ECDF;box-shadow:0 8px 24px rgba(73,94,61,.22);}
 .card-emocoes .ce-rotulo{display:block;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:#f2c9a8;font-weight:600;margin-bottom:5px;}
-.card-emocoes .ce-titulo{display:block;font-family:'Playfair Display',serif;font-size:23px;line-height:1.2;margin-bottom:5px;}
+.card-emocoes .ce-titulo{display:block;font-family:'Playfair Display',serif;font-size:19px;overflow-wrap:break-word;line-height:1.2;margin-bottom:5px;}
 .card-emocoes .ce-titulo em{color:#F0A36B;}
 .card-emocoes .ce-texto{display:block;font-size:13px;line-height:1.55;color:rgba(244,236,223,.85);}
 #screen-emocoes{flex-direction:column;align-items:center;padding:28px 22px 60px;min-height:100vh;box-sizing:border-box;background:#F4ECDF;overflow-x:hidden;}
@@ -2590,17 +2594,19 @@ body.theme-aquarela:not(.theme-light) .emo-rodape{color:rgba(244,236,223,.5) !im
     <button class="tile grande" onclick="abrirEscritaDireto()"><img src="img/ic-tira.png" alt=""><span>Resetando</span></button>
     <button class="tile grande" onclick="abrirAulaPraTi()"><img src="img/ic-comunidade.png" alt=""><span>Aula<br>pra ti</span></button>
   </div>
-  <button class="card-teste-relacoes" onclick="abrirTesteRelacoes()">
-    <span class="ctr-rotulo">Teste gratuito 🧡</span>
-    <span class="ctr-titulo">Quem tu vira nas tuas relações?</span>
-    <span class="ctr-texto">6 cenas do dia a dia pra tu te reconhecer. Leva poucos minutos.</span>
-  </button>
-
-  <button class="card-emocoes" onclick="abrirEmocoes()">
-    <span class="ce-rotulo">Ferramenta gratuita 🧡</span>
-    <span class="ce-titulo">O que tu tá <em>sentindo</em>?</span>
-    <span class="ce-texto">Quando tu só sabe dizer “tô cansada” ou “tô assim”, aqui tu coloca em palavras.</span>
-  </button>
+  <h2 class="gratuitos-titulo">Começa por aqui, é <em>gratuito</em> 🧡</h2>
+  <div class="gratuitos-grade">
+    <button class="card-teste-relacoes" onclick="abrirTesteRelacoes()">
+      <span class="ctr-rotulo">Teste gratuito 🧡</span>
+      <span class="ctr-titulo">Quem tu vira nas tuas relações?</span>
+      <span class="ctr-texto">6 cenas do dia a dia</span>
+    </button>
+    <button class="card-emocoes" onclick="abrirEmocoes()">
+      <span class="ce-rotulo">Ferramenta gratuita 🧡</span>
+      <span class="ce-titulo">O que tu tá <em>sentindo</em>?</span>
+      <span class="ce-texto">Coloca em palavras</span>
+    </button>
+  </div>
 
   <button class="banner-comunidade" onclick="window.open('https://kjansenbonatto.github.io/reset-novo-layout/comunidade.html','_blank')">
     <img src="img/ilu-comunidade.png" alt="">
@@ -4439,7 +4445,7 @@ function renderEmotion(c) {
     </button>
   `).join('');
 
-  const ferramenta = state.emoFerramenta ? `<div style="background:rgba(232,96,28,.10);border:1.5px solid rgba(232,96,28,.35);border-radius:16px;padding:14px 16px;margin-bottom:16px;font-family:'Poppins',sans-serif;font-size:13.5px;line-height:1.6;color:var(--text-primary)">🧡 Tu veio da ferramenta “O que tu tá sentindo?”: disseste <strong>${state.emoFerramenta.palavra.toLowerCase()}</strong> e fez sentido <strong>${state.emoFerramenta.emocao.toLowerCase()}</strong>.${state.emotion ? ' Já deixei <strong>'+state.emotion.split(' (')[0].toLowerCase()+'</strong> marcado pra ti — pode trocar na lista se quiser.' : ' Essa emoção não tá na lista, então escolhe a que chega mais perto — a tua palavra fica guardada no registro.'}</div>` : '';
+  const ferramenta = state.emoFerramenta ? `<div style="background:rgba(232,96,28,.10);border:1.5px solid rgba(232,96,28,.35);border-radius:16px;padding:14px 16px;margin-bottom:16px;font-family:'Poppins',sans-serif;font-size:13.5px;line-height:1.6;color:var(--text-primary)">🧡 Tu veio da ferramenta “O que tu tá sentindo?”: disseste <strong>${state.emoFerramenta.palavra.toLowerCase()}</strong> e fez sentido <strong>${state.emoFerramenta.emocao.toLowerCase()}</strong>.${state.emotion ? ' Já deixei <strong>'+state.emotion.split(' (')[0].toLowerCase()+'</strong> marcado pra ti — pode trocar na lista se quiser.' : ' Essa emoção não tá na lista, então escolhe a que chega mais perto — a tua palavra fica guardada no registro.'}${state.emoFerramenta.necessidade ? ' A tua necessidade, <strong>'+state.emoFerramenta.necessidade.toLowerCase()+'</strong>, também já tá marcada — tu confere e pode trocar na próxima tela.' : ''}</div>` : '';
   c.innerHTML = `
     ${dot(3)}
     ${ferramenta}
@@ -4464,7 +4470,9 @@ function selectEmotion(name) {
 }
 
 function advanceFromEmotion() {
-  // Novo step 3.6: pergunta se a pessoa já sabe a necessidade
+  // Novo step 3.6: pergunta se a pessoa já sabe a necessidade.
+  // Vindo da ferramenta, a necessidade já vem marcada e a lista abre pra trocar.
+  if (state.chosenNeed) state._shortcutOpen = true;
   state.step = 3.6;
   render();
 }
@@ -8117,12 +8125,21 @@ var EMOCOES = {
 "Não sei":{q:"Onde tu sente mais no corpo?",opts:["Peito apertado","Cabeça pesada","Ombros tensos","Vontade de chorar"],emo:"Confusão",def:"Confusão é uma mistura de sentimentos, sem saber ao certo o que tu sente. O primeiro passo é descobrir quais emoções estão presentes.",fonte:"Emocionário",perg:"Se fosse dar um nome, qual palavra chega mais perto?"}
 };
 var EMO_CORES = ["#E8601C","#495E3D","#C98A4B","#7A8B6F","#B5541E","#5C6B4C","#D97A3D","#8C6A4A"];
-var emoEtapa = 0; // 0 palavras, 1 pergunta, 2 resultado, 3 registrado
+var emoEtapa = 0; // 0 palavras, 1 pergunta, 2 resultado, 3 necessidade, 4 registrado
 var emoPalavra = '';
 var emoResposta = '';
+var emoNecessidade = '';
+var emoNecessidadeRotulo = '';
+var EMO_NECESSIDADES = [
+  { rotulo: 'Descansar / cuidar do corpo', necessidade: 'Corpo' },
+  { rotulo: 'Me sentir segura / ter chão', necessidade: 'Segurança' },
+  { rotulo: 'Conversar / me sentir acompanhada', necessidade: 'Conexões' },
+  { rotulo: 'Me sentir suficiente / respeitada', necessidade: 'Valor' },
+  { rotulo: 'Me reencontrar / ter sentido', necessidade: 'Crescimento' }
+];
 
 function abrirEmocoes(){
-  emoEtapa = 0; emoPalavra = ''; emoResposta = '';
+  emoEtapa = 0; emoPalavra = ''; emoResposta = ''; emoNecessidade = ''; emoNecessidadeRotulo = '';
   document.querySelectorAll('.screen.active').forEach(function(el){ el.classList.remove('active'); });
   document.getElementById('screen-emocoes').classList.add('active');
   renderEmocoes();
@@ -8146,13 +8163,23 @@ function responderEmocao(resposta){
   renderEmocoes(); window.scrollTo(0,0);
 }
 function confirmarEmocao(){
+  emoEtapa = 3;
+  renderEmocoes(); window.scrollTo(0,0);
+}
+function escolherNecessidadeEmocao(necessidade, rotulo){
+  emoNecessidade = necessidade;
+  emoNecessidadeRotulo = rotulo;
   var d = EMOCOES[emoPalavra];
   try {
     var lista = JSON.parse(localStorage.getItem('re-emocoes-registros') || '[]');
-    lista.push({ palavra: emoPalavra, resposta: emoResposta, emocao: d.emo, quando: new Date().toISOString() });
+    lista.push({ palavra: emoPalavra, resposta: emoResposta, emocao: d.emo, necessidade: emoNecessidade, quando: new Date().toISOString() });
     localStorage.setItem('re-emocoes-registros', JSON.stringify(lista));
   } catch(_){}
-  emoEtapa = 3;
+  emoEtapa = 4;
+  renderEmocoes(); window.scrollTo(0,0);
+}
+function reiniciarEmocoes(){
+  emoEtapa = 0; emoPalavra = ''; emoResposta = ''; emoNecessidade = ''; emoNecessidadeRotulo = '';
   renderEmocoes(); window.scrollTo(0,0);
 }
 function guardarEmocaoNoDiario(){
@@ -8163,7 +8190,7 @@ function guardarEmocaoNoDiario(){
   var marcada = mapa[emoPalavra] || null;
   if (emoPalavra === 'Cansada' && emoResposta === 'Sono / corpo') marcada = 'Tédio (sem vontade de nada, tudo parece igual)';
   if (emoPalavra === 'Me cobrando' && emoResposta === 'Dos outros') marcada = 'Vergonha';
-  state = { step: 3, mode: 'challenging', emotion: marcada, refinedNeed: null, eventText: '', bodyText: '', celebrateText: '', action: null, customAction: '', diagRespostas: {}, diagVariantes: {}, diagNeed: null, chosenNeed: null, pastEntry: null, _shortcutOpen: false, gratidoes: ['', '', ''], emoFerramenta: { palavra: emoPalavra, resposta: emoResposta, emocao: d.emo || '' } };
+  state = { step: 3, mode: 'challenging', emotion: marcada, refinedNeed: null, eventText: '', bodyText: '', celebrateText: '', action: null, customAction: '', diagRespostas: {}, diagVariantes: {}, diagNeed: null, chosenNeed: emoNecessidade || null, pastEntry: null, _shortcutOpen: !!emoNecessidade, gratidoes: ['', '', ''], emoFerramenta: { palavra: emoPalavra, resposta: emoResposta, emocao: d.emo || '', necessidade: emoNecessidade || '', necessidadeRotulo: emoNecessidadeRotulo || '' } };
   render();
   window.scrollTo(0,0);
 }
@@ -8198,8 +8225,16 @@ function renderEmocoes(){
       '<div class="emo-pergunta"><strong>' + d2.perg + '</strong><span>Aqui tu guarda a resposta no teu registro.</span></div>' +
       '<div class="emo-acoes">' +
         '<button class="emo-sim" onclick="confirmarEmocao()">Faz sentido 🧡</button>' +
-        '<button class="emo-nao" onclick="emoEtapa=0;renderEmocoes();window.scrollTo(0,0)">Não é isso</button>' +
+        '<button class="emo-nao" onclick="reiniciarEmocoes()">Não é isso</button>' +
       '</div>';
+  } else if (emoEtapa === 3) {
+    corpo.innerHTML =
+      '<p class="emo-rotulo-topo">E agora...</p>' +
+      '<h2 class="emo-titulo" style="font-size:25px">O que tu tá precisando agora?</h2>' +
+      '<p class="emo-sub">Toca no que mais parece contigo neste momento.</p>' +
+      EMO_NECESSIDADES.map(function(n){
+        return '<button class="emo-opcao" onclick="escolherNecessidadeEmocao(\'' + n.necessidade + '\',\'' + n.rotulo + '\')">' + n.rotulo + '</button>';
+      }).join('');
   } else {
     var completo = false;
     try { completo = sessionStorage.getItem('re-auth') === 'ok'; } catch(_){}
@@ -8210,8 +8245,9 @@ function renderEmocoes(){
       '<h2 class="emo-titulo">Registrado 🧡</h2>' +
       '<div class="emo-divisor"></div>' +
       '<p class="emo-sub">Nomear o que tu sente já muda tua relação com a emoção.<br>— Daniel Goleman</p>' +
+      (emoNecessidade ? '<div class="emo-pergunta"><strong>Guardado: ' + EMOCOES[emoPalavra].emo + ' · ' + emoNecessidadeRotulo + '</strong><span>Emoção e necessidade já vão marcadas pro teu registro.</span></div>' : '') +
       extra +
-      '<div class="emo-acoes" style="margin-top:16px"><button class="emo-nao" onclick="emoEtapa=0;renderEmocoes();window.scrollTo(0,0)">Começar de novo</button></div>';
+      '<div class="emo-acoes" style="margin-top:16px"><button class="emo-nao" onclick="reiniciarEmocoes()">Começar de novo</button></div>';
   }
   if (window.__reAgendarSync) window.__reAgendarSync();
 }
