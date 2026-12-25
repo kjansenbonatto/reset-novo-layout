@@ -2453,6 +2453,48 @@ body.theme-aquarela:not(.theme-light) .teste-opcao{background:#2A231B !important
 body.theme-aquarela:not(.theme-light) .teste-frase{background:#2A231B !important;color:#A9C29A !important;}
 body.theme-aquarela:not(.theme-light) .teste-aviso,body.theme-aquarela:not(.theme-light) .teste-progresso-texto{color:rgba(244,236,223,.6) !important;}
 body.theme-aquarela:not(.theme-light) .teste-voltar,body.theme-aquarela:not(.theme-light) .teste-refazer{color:#A9C29A !important;border-color:rgba(169,194,154,.45) !important;}
+</style><style>
+/* Ferramenta O que tu tá sentindo? (gratuita, 25/12/2026) */
+.card-emocoes{width:100%;max-width:420px;box-sizing:border-box;text-align:left;border:1px solid rgba(73,94,61,.35);background:linear-gradient(135deg,#495E3D,#5d7450);border-radius:24px;padding:18px 20px;margin:-8px 0 24px;cursor:pointer;font-family:'Poppins',sans-serif;color:#F4ECDF;box-shadow:0 8px 24px rgba(73,94,61,.22);}
+.card-emocoes .ce-rotulo{display:block;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:#f2c9a8;font-weight:600;margin-bottom:5px;}
+.card-emocoes .ce-titulo{display:block;font-family:'Playfair Display',serif;font-size:23px;line-height:1.2;margin-bottom:5px;}
+.card-emocoes .ce-titulo em{color:#F0A36B;}
+.card-emocoes .ce-texto{display:block;font-size:13px;line-height:1.55;color:rgba(244,236,223,.85);}
+#screen-emocoes{flex-direction:column;align-items:center;padding:28px 22px 60px;min-height:100vh;box-sizing:border-box;background:#F4ECDF;overflow-x:hidden;}
+.emo-wrap{width:100%;max-width:500px;box-sizing:border-box;}
+.emo-topo{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;}
+.emo-voltar{background:none;border:1.4px solid rgba(73,94,61,.35);color:#495E3D;border-radius:999px;padding:9px 16px;font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;cursor:pointer;}
+.emo-rotulo-topo{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#E8601C;font-weight:600;font-family:'Poppins',sans-serif;text-align:center;}
+.emo-titulo{font-family:'Playfair Display',serif;font-size:30px;line-height:1.2;font-weight:500;color:#231E18;margin:10px 0 6px;text-align:center;}
+.emo-titulo em{color:#E8601C;}
+.emo-divisor{width:44px;height:3px;background:#E8601C;border-radius:2px;margin:0 auto 12px;}
+.emo-sub{font-size:14.5px;line-height:1.6;color:rgba(35,30,24,.66);margin:0 0 18px;font-family:'Poppins',sans-serif;text-align:center;}
+.emo-grade{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.emo-palavra{padding:15px 10px;border-radius:14px;border:none;border-top:4px solid #E8601C;background:#FFF9F1;color:#231E18;font-family:'Playfair Display',serif;font-size:16.5px;cursor:pointer;box-shadow:0 2px 8px rgba(35,30,24,.08);box-sizing:border-box;min-width:0;overflow-wrap:break-word;}
+.emo-opcao{display:block;width:100%;box-sizing:border-box;text-align:center;background:#FFF9F1;border:1.5px solid rgba(73,94,61,.18);border-radius:16px;padding:16px;margin:0 0 10px;cursor:pointer;font-family:'Poppins',sans-serif;font-size:15.5px;color:#231E18;box-shadow:0 5px 18px rgba(120,80,40,.06);}
+.emo-opcao:active{border-color:#E8601C;background:rgba(232,96,28,.08);}
+.emo-resultado{background:#495E3D;color:#F4ECDF;border-radius:18px;padding:20px;margin:0 0 12px;box-shadow:0 12px 28px rgba(73,94,61,.25);}
+.emo-resultado p{margin:0;line-height:1.65;font-size:15.5px;font-family:'Poppins',sans-serif;}
+.emo-resultado .emo-fonte{margin-top:10px;font-size:12px;opacity:.8;}
+.emo-pergunta{background:#FFF9F1;border-radius:16px;padding:16px;margin:0 0 16px;font-family:'Poppins',sans-serif;box-shadow:0 5px 18px rgba(120,80,40,.06);}
+.emo-pergunta strong{font-family:'Playfair Display',serif;font-size:18px;font-weight:500;color:#231E18;}
+.emo-pergunta span{display:block;margin-top:6px;font-size:13px;color:rgba(35,30,24,.58);line-height:1.55;}
+.emo-acoes{display:flex;gap:10px;flex-wrap:wrap;}
+.emo-sim{flex:1;min-width:140px;padding:15px;border-radius:999px;border:none;background:#E8601C;color:#fff;font-family:'Poppins',sans-serif;font-size:15.5px;font-weight:600;cursor:pointer;}
+.emo-nao{flex:1;min-width:140px;padding:15px;border-radius:999px;border:1.4px solid rgba(73,94,61,.4);background:transparent;color:#231E18;font-family:'Poppins',sans-serif;font-size:15.5px;font-weight:600;cursor:pointer;}
+.emo-convite{background:#FFF9F1;border:1px solid rgba(232,96,28,.3);border-radius:18px;padding:18px;margin:16px 0 0;font-family:'Poppins',sans-serif;}
+.emo-convite p{margin:0 0 12px;font-size:14px;line-height:1.65;color:rgba(35,30,24,.72);}
+.emo-convite a,.emo-convite button{display:inline-block;background:#E8601C;color:#fff;text-decoration:none;border:none;border-radius:999px;padding:12px 20px;font-size:14.5px;font-weight:600;font-family:'Poppins',sans-serif;cursor:pointer;}
+.emo-rodape{text-align:center;color:rgba(35,30,24,.5);font-size:12px;font-family:'Poppins',sans-serif;margin:18px 0 0;}
+body.theme-aquarela:not(.theme-light) #screen-emocoes{background:#1B1712 !important;}
+body.theme-aquarela:not(.theme-light) .emo-titulo{color:#F4ECDF !important;}
+body.theme-aquarela:not(.theme-light) .emo-sub{color:rgba(244,236,223,.72) !important;}
+body.theme-aquarela:not(.theme-light) .emo-palavra,body.theme-aquarela:not(.theme-light) .emo-opcao,body.theme-aquarela:not(.theme-light) .emo-pergunta,body.theme-aquarela:not(.theme-light) .emo-convite{background:#2A231B !important;color:#F4ECDF !important;border-color:rgba(244,236,223,.16) !important;}
+body.theme-aquarela:not(.theme-light) .emo-pergunta strong{color:#F4ECDF !important;}
+body.theme-aquarela:not(.theme-light) .emo-pergunta span,body.theme-aquarela:not(.theme-light) .emo-convite p{color:rgba(244,236,223,.72) !important;}
+body.theme-aquarela:not(.theme-light) .emo-voltar{color:#A9C29A !important;border-color:rgba(169,194,154,.45) !important;}
+body.theme-aquarela:not(.theme-light) .emo-nao{color:#F4ECDF !important;border-color:rgba(244,236,223,.35) !important;}
+body.theme-aquarela:not(.theme-light) .emo-rodape{color:rgba(244,236,223,.5) !important;}
 </style></head>
 <body class="theme-aquarela">
 
@@ -2554,6 +2596,12 @@ body.theme-aquarela:not(.theme-light) .teste-voltar,body.theme-aquarela:not(.the
     <span class="ctr-texto">6 cenas do dia a dia pra tu te reconhecer. Leva poucos minutos.</span>
   </button>
 
+  <button class="card-emocoes" onclick="abrirEmocoes()">
+    <span class="ce-rotulo">Ferramenta gratuita 🧡</span>
+    <span class="ce-titulo">O que tu tá <em>sentindo</em>?</span>
+    <span class="ce-texto">Quando tu só sabe dizer “tô cansada” ou “tô assim”, aqui tu coloca em palavras.</span>
+  </button>
+
   <button class="banner-comunidade" onclick="window.open('https://kjansenbonatto.github.io/reset-novo-layout/comunidade.html','_blank')">
     <img src="img/ilu-comunidade.png" alt="">
     <span>
@@ -2606,6 +2654,19 @@ body.theme-aquarela:not(.theme-light) .teste-voltar,body.theme-aquarela:not(.the
     </div>
     <div class="teste-barra"><div id="teste-barra-fill" style="width:0%"></div></div>
     <div id="teste-corpo"></div>
+  </div>
+</div>
+
+<!-- ══ FERRAMENTA · O QUE TU TÁ SENTINDO? (gratuita) ══ -->
+<div class="screen" id="screen-emocoes">
+  <div class="emo-wrap">
+    <div class="emo-topo">
+      <button class="emo-voltar" onclick="voltarEmocoes()">← Voltar</button>
+      <span class="emo-rotulo-topo">Inteligência emocional<br>na prática</span>
+      <span style="width:86px"></span>
+    </div>
+    <div id="emo-corpo"></div>
+    <p class="emo-rodape">@eukamilabonatto</p>
   </div>
 </div>
 
@@ -8029,6 +8090,122 @@ function renderTesteRelacoes(){
 }
 </script>
 
+
+<script>
+// ── FERRAMENTA · O QUE TU TÁ SENTINDO? ───────────────
+// Gratuita, sem login. Pergunta contexto antes de
+// interpretar, sem supor causa. Definições aprovadas
+// pela Kamila em 25/12/2026 (Emocionário, Goleman, roda).
+// Registro só no aparelho.
+var EMOCOES = {
+"Cansada":{q:"É mais sono e corpo, ou vontade de sumir de tudo?",opts:["Sono / corpo","Vontade de sumir","Os dois"],emo:"Tristeza ou tédio/desânimo",def:"Tristeza é uma queda de energia e de ânimo. Tédio mistura aborrecimento e cansaço, quando o que tu faz não te satisfaz.",fonte:"Emocionário",perg:"O que tu tá precisando agora?"},
+"Esgotada":{q:"Tu sente que pode contar com alguém nisso?",opts:["Posso contar","Não posso contar com ninguém","Não sei"],emo:"Desalento ou desamparo",def:"Desalento é a falta de ânimo ao perceber o cansaço e que a meta tá longe. Desamparo é achar que não pode contar com ninguém.",fonte:"Emocionário",perg:"Qual é o menor passo possível hoje?"},
+"Frustrada":{q:"O que pesou mais?",opts:["Não saiu como eu esperava","Alguém decidiu por mim","Não consegui fazer"],emo:"Frustração",def:"Frustração é o mal-estar quando algo que tu desejava não acontece ou não sai como tu esperava. Pode vir de limites teus, de decisão de outra pessoa ou de condições de fora.",fonte:"Emocionário",perg:"O que tá nas tuas mãos agora?"},
+"Me cobrando":{q:"A cobrança vem mais de ti ou dos outros?",opts:["De mim","Dos outros","Dos dois"],emo:"Culpa ou vergonha",def:"Culpa é acreditar que tu fez algo ruim. Vergonha envolve o medo do julgamento dos outros.",fonte:"Emocionário",perg:"Isso é um fato ou uma cobrança?"},
+"Precisando de aprovação":{q:"De quem tu tá esperando aprovação?",opts:["De alguém específico","De todo mundo","Não sei"],emo:"Insegurança",def:"Insegurança é a falta de confiança — em ti ou nos outros. Ela gera defesas e faz a gente buscar confirmação fora.",fonte:"Emocionário",perg:"O que tu faria se não precisasse de aprovação?"},
+"Me comparando":{q:"Tu te compara e sente o quê?",opts:["Que tô atrás","Que não sou suficiente","Raiva de mim"],emo:"Inveja ou tristeza",def:"Inveja é a raiva por outra pessoa ter o que tu deseja, junto com a dor de não ter. Comparação também pode virar tristeza.",fonte:"Roda das emoções",perg:"O que tu tem construído, no teu tempo?"},
+"Pesada":{q:"O peso é mais no corpo ou na cabeça?",opts:["No corpo","Na cabeça","Nos dois"],emo:"Tensão ou tristeza",def:"Tensão nasce diante de situações que a gente considera ameaçadoras ou de conflito. Tristeza é queda de energia e ânimo.",fonte:"Emocionário",perg:"O que tu pode soltar hoje, nem que seja um pouco?"},
+"Cabeça que não para":{q:"Tu tá repassando o que passou ou imaginando o que vem?",opts:["Repassando","Imaginando","Os dois"],emo:"Ansiedade / medo",def:"A ansiedade fica na família do medo: preocupação com o que ainda não aconteceu.",fonte:"Goleman",perg:"O que é fato hoje, e o que é imaginação?"},
+"Vazia":{q:"Esse vazio vem com tristeza ou com nada, sem sentir?",opts:["Com tristeza","Sem sentir nada","Não sei"],emo:"Tristeza ou apatia",def:"Apatia é falta de interesse e de emoção. Tristeza é queda de energia e ânimo, comum em perda ou decepção.",fonte:"Emocionário",perg:"O que costumava te fazer bem?"},
+"Não dou conta":{q:"É muita coisa ao mesmo tempo, ou uma coisa só que pesa?",opts:["Muita coisa","Uma coisa só","Não sei"],emo:"Desalento ou tensão",def:"Desalento é a falta de ânimo ao perceber o cansaço e que a meta não vai ser tão fácil.",fonte:"Emocionário",perg:"Qual é a única coisa de agora?"},
+"Culpada":{q:"Tu sabe que fez algo errado, ou só acha que fez?",opts:["Sei que errei","Só acho","Não sei"],emo:"Culpa ou remorso",def:"Culpa é acreditar que tu fez algo ruim — termômetro da consciência. Remorso é quando tu sabe que errou.",fonte:"Emocionário",perg:"Isso é um fato ou uma cobrança tua contigo?"},
+"Ansiosa":{q:"Isso já aconteceu ou tu tá imaginando o que pode acontecer?",opts:["Já aconteceu","Tô imaginando","Os dois"],emo:"Medo / ansiedade",def:"A ansiedade fica na família do medo: preocupação com o que ainda não aconteceu, medo de que algo ruim aconteça.",fonte:"Goleman",perg:"O que é fato hoje, e o que é imaginação?"},
+"Tô assim":{q:"Onde tu sente mais no corpo?",opts:["Peito apertado","Cabeça pesada","Ombros tensos","Vontade de chorar"],emo:"Confusão",def:"Confusão é uma mistura de sentimentos, sem saber ao certo o que tu sente. O primeiro passo é descobrir quais emoções estão presentes.",fonte:"Emocionário",perg:"Se fosse dar um nome, qual palavra chega mais perto?"},
+"Não sei":{q:"Onde tu sente mais no corpo?",opts:["Peito apertado","Cabeça pesada","Ombros tensos","Vontade de chorar"],emo:"Confusão",def:"Confusão é uma mistura de sentimentos, sem saber ao certo o que tu sente. O primeiro passo é descobrir quais emoções estão presentes.",fonte:"Emocionário",perg:"Se fosse dar um nome, qual palavra chega mais perto?"}
+};
+var EMO_CORES = ["#E8601C","#495E3D","#C98A4B","#7A8B6F","#B5541E","#5C6B4C","#D97A3D","#8C6A4A"];
+var emoEtapa = 0; // 0 palavras, 1 pergunta, 2 resultado, 3 registrado
+var emoPalavra = '';
+var emoResposta = '';
+
+function abrirEmocoes(){
+  emoEtapa = 0; emoPalavra = ''; emoResposta = '';
+  document.querySelectorAll('.screen.active').forEach(function(el){ el.classList.remove('active'); });
+  document.getElementById('screen-emocoes').classList.add('active');
+  renderEmocoes();
+  window.scrollTo(0,0);
+}
+function fecharEmocoes(){
+  document.getElementById('screen-emocoes').classList.remove('active');
+  document.getElementById('screen-landing').classList.add('active');
+  window.scrollTo(0,0);
+}
+function voltarEmocoes(){
+  if (emoEtapa > 0) { emoEtapa--; renderEmocoes(); window.scrollTo(0,0); }
+  else fecharEmocoes();
+}
+function escolherPalavraEmocao(palavra){
+  emoPalavra = palavra; emoEtapa = 1;
+  renderEmocoes(); window.scrollTo(0,0);
+}
+function responderEmocao(resposta){
+  emoResposta = resposta; emoEtapa = 2;
+  renderEmocoes(); window.scrollTo(0,0);
+}
+function confirmarEmocao(){
+  var d = EMOCOES[emoPalavra];
+  try {
+    var lista = JSON.parse(localStorage.getItem('re-emocoes-registros') || '[]');
+    lista.push({ palavra: emoPalavra, resposta: emoResposta, emocao: d.emo, quando: new Date().toISOString() });
+    localStorage.setItem('re-emocoes-registros', JSON.stringify(lista));
+  } catch(_){}
+  emoEtapa = 3;
+  renderEmocoes(); window.scrollTo(0,0);
+}
+function guardarEmocaoNoDiario(){
+  document.getElementById('screen-emocoes').classList.remove('active');
+  startDiary();
+}
+function renderEmocoes(){
+  var corpo = document.getElementById('emo-corpo');
+  if (!corpo) return;
+  if (emoEtapa === 0) {
+    var palavras = Object.keys(EMOCOES);
+    corpo.innerHTML =
+      '<h2 class="emo-titulo">O que tu tá <em>sentindo</em>?</h2>' +
+      '<div class="emo-divisor"></div>' +
+      '<p class="emo-sub">Toca na palavra que tu usa. Sem certo ou errado.</p>' +
+      '<div class="emo-grade">' + palavras.map(function(w, i){
+        return '<button class="emo-palavra" style="border-top-color:' + EMO_CORES[i % EMO_CORES.length] + '" onclick="escolherPalavraEmocao(\'' + w + '\')">' + w + '</button>';
+      }).join('') + '</div>';
+  } else if (emoEtapa === 1) {
+    var d1 = EMOCOES[emoPalavra];
+    corpo.innerHTML =
+      '<p class="emo-rotulo-topo">Tu disse: ' + emoPalavra.toLowerCase() + '</p>' +
+      '<h2 class="emo-titulo" style="font-size:25px">' + d1.q + '</h2>' +
+      '<p class="emo-sub">Antes de nomear, me conta um pouco mais.</p>' +
+      d1.opts.map(function(o){
+        return '<button class="emo-opcao" onclick="responderEmocao(\'' + o + '\')">' + o + '</button>';
+      }).join('');
+  } else if (emoEtapa === 2) {
+    var d2 = EMOCOES[emoPalavra];
+    corpo.innerHTML =
+      '<p class="emo-rotulo-topo">Pode ser...</p>' +
+      '<h2 class="emo-titulo">' + d2.emo + '</h2>' +
+      '<p class="emo-sub">Pelo que tu respondeu. Faz sentido pra ti?</p>' +
+      '<div class="emo-resultado"><p>' + d2.def + '</p><p class="emo-fonte">Fonte: ' + d2.fonte + '</p></div>' +
+      '<div class="emo-pergunta"><strong>' + d2.perg + '</strong><span>Aqui tu guarda a resposta no teu registro.</span></div>' +
+      '<div class="emo-acoes">' +
+        '<button class="emo-sim" onclick="confirmarEmocao()">Faz sentido 🧡</button>' +
+        '<button class="emo-nao" onclick="emoEtapa=0;renderEmocoes();window.scrollTo(0,0)">Não é isso</button>' +
+      '</div>';
+  } else {
+    var completo = false;
+    try { completo = sessionStorage.getItem('re-auth') === 'ok'; } catch(_){}
+    var extra = completo
+      ? '<div class="emo-convite"><p>Quer guardar isso no teu Meu Reset Diário, junto com os teus outros registros?</p><button onclick="guardarEmocaoNoDiario()">Guardar no Meu Reset Diário</button></div>'
+      : '<div class="emo-convite"><p>Na Comunidade Emocionadas tu guarda esses registros no Meu Reset Diário e acompanha o que se repete em ti, com aula ao vivo todo mês e o aplicativo completo. A partir de R$ 39,90/mês.</p><a href="https://kjansenbonatto.github.io/reset-novo-layout/entrar.html" target="_blank" rel="noopener">Quero entrar na comunidade</a></div>';
+    corpo.innerHTML =
+      '<h2 class="emo-titulo">Registrado 🧡</h2>' +
+      '<div class="emo-divisor"></div>' +
+      '<p class="emo-sub">Nomear o que tu sente já muda tua relação com a emoção.<br>— Daniel Goleman</p>' +
+      extra +
+      '<div class="emo-acoes" style="margin-top:16px"><button class="emo-nao" onclick="emoEtapa=0;renderEmocoes();window.scrollTo(0,0)">Começar de novo</button></div>';
+  }
+  if (window.__reAgendarSync) window.__reAgendarSync();
+}
+</script>
+
 <script>
 // ── BOTÃO VOLTAR DO TELEFONE ──────────────────────────
 // Histórico interno: cada tela/etapa vira uma entrada no
@@ -8067,6 +8244,7 @@ function renderTesteRelacoes(){
       else if (ativa.id === 'screen-roda-pilar') sub = String(rodaPilarAtual);
       else if (ativa.id === 'screen-exercise-detail') sub = String(currentExercise) + ':' + String(exerciseStep);
       else if (ativa.id === 'screen-teste-relacoes') sub = String(testeEtapa);
+      else if (ativa.id === 'screen-emocoes') sub = String(emoEtapa) + ':' + emoPalavra;
     } catch(_){}
     return { tela: ativa.id, sub: sub };
   }
@@ -8159,6 +8337,12 @@ function renderTesteRelacoes(){
       } else if (e.tela === 'screen-teste-relacoes') {
         testeEtapa = parseInt(e.sub, 10) || 0;
         renderTesteRelacoes();
+      } else if (e.tela === 'screen-emocoes') {
+        var partesEmo = String(e.sub).split(':');
+        emoEtapa = parseInt(partesEmo[0], 10) || 0;
+        if (partesEmo[1]) emoPalavra = partesEmo.slice(1).join(':');
+        if (emoEtapa > 0 && !EMOCOES[emoPalavra]) emoEtapa = 0;
+        renderEmocoes();
       }
       window.scrollTo(0, 0);
     } catch(err){ console.error('voltar: erro ao restaurar tela', err); }
