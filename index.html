@@ -2723,7 +2723,8 @@ body.theme-aquarela:not(.theme-light) #aula-parte{color:#D97A3D !important;}
       Depois de preencher, uma roda se forma — e ela não vem redonda. Observa as tuas notas com calma e escolhe o que faz sentido pra ti agora, sem pressa de resolver tudo de uma vez.<br><br>
       A partir daí, escolhe uma ação prática e coloca em prática junto com o teu Método Reset, no caderno físico ou no app. Depois de um tempo, refaz a tua roda e observa o que mudou.
     </p>
-    <button class="landing-btn" style="width:100%;max-width:500px;" onclick="irParaFraseRoda()">Preenche a tua Roda da Vida →</button>
+    <p id="roda-intro-carregando" style="display:none;font-family:'Poppins',sans-serif;font-size:14px;color:var(--text-secondary);text-align:center;margin:0 0 14px;">Abrindo tua Roda da Vida…</p>
+    <button class="landing-btn" id="roda-intro-btn" style="width:100%;max-width:500px;" onclick="irParaFraseRoda()">Preenche a tua Roda da Vida →</button>
   </div>
 </div>
 
@@ -6699,9 +6700,35 @@ function gravarRodasLocais(rodas) {
   try { localStorage.setItem(chaveRodasLocais(), JSON.stringify(rodas)); } catch(e) {}
 }
 
+// A Roda é o único card que busca dados (rede) antes de abrir. Sem sair da
+// tela inicial na hora, a fileira voltava a rolar durante a espera e parecia
+// que o clique não tinha parado/registrado. Por isso o clique já troca de
+// tela e mostra "Abrindo…" enquanto carrega.
+let rodaAberturaSeq = 0;
+function definirCarregandoRoda(carregando) {
+  const aviso = document.getElementById('roda-intro-carregando');
+  const btn = document.getElementById('roda-intro-btn');
+  if (aviso) aviso.style.display = carregando ? 'block' : 'none';
+  if (btn) {
+    btn.disabled = !!carregando;
+    btn.style.opacity = carregando ? '0.55' : '';
+    btn.textContent = carregando ? 'Abrindo…' : 'Preenche a tua Roda da Vida →';
+  }
+}
+
 function abrirRodaDaVida() {
+  const seq = ++rodaAberturaSeq;
+  // Resposta imediata ao clique: sai da tela inicial (a fileira para) e
+  // mostra a intro em estado de carregamento até decidir o fluxo.
+  document.getElementById('screen-landing').classList.remove('active');
+  document.getElementById('screen-roda-resultado')?.classList.remove('active');
+  document.getElementById('screen-roda-intro').classList.add('active');
+  definirCarregandoRoda(true);
+  window.scrollTo(0, 0);
   // Tenta carregar rodas salvas antes de decidir o fluxo
   carregarRodasDaVida().then(rodas => {
+    if (seq !== rodaAberturaSeq) return; // ela voltou antes de carregar
+    definirCarregandoRoda(false);
     const rodaAtiva = rodas ? rodas.find(r => r.correcao !== 'corrigida') : null;
     if (rodaAtiva) {
       const dataRoda = parseDatePtBR(rodaAtiva.dataHora);
@@ -6715,21 +6742,21 @@ function abrirRodaDaVida() {
         return;
       }
     }
-    // Sem roda ativa ou já passou 15 dias → novo preenchimento
+    // Sem roda ativa ou já passou 15 dias → novo preenchimento (intro já aberta)
     rodaNotas = {};
     rodaPilarAtual = 0;
-    document.getElementById('screen-landing').classList.remove('active');
-    document.getElementById('screen-roda-intro').classList.add('active');
   }).catch(() => {
-    // Nunca deixar o clique sem resposta: abre a intro mesmo assim
+    if (seq !== rodaAberturaSeq) return;
+    // Nunca deixar o clique sem resposta: fica na intro mesmo assim
+    definirCarregandoRoda(false);
     rodaNotas = {};
     rodaPilarAtual = 0;
-    document.getElementById('screen-landing').classList.remove('active');
-    document.getElementById('screen-roda-intro').classList.add('active');
   });
 }
 
 function fecharRodaIntro() {
+  rodaAberturaSeq++; // cancela uma abertura ainda carregando
+  definirCarregandoRoda(false);
   document.getElementById('screen-roda-intro').classList.remove('active');
   document.getElementById('screen-landing').classList.add('active');
 }
@@ -7107,7 +7134,11 @@ async function carregarRodasDaVida() {
   if (token) {
     try {
       const url = `${APPS_SCRIPT_URL}?acao=getRodasDaVida&token=${encodeURIComponent(token)}`;
-      const res  = await fetch(url);
+      // Sem limite, uma rede lenta deixava a abertura esperando sem fim
+      const ctrl = ('AbortController' in window) ? new AbortController() : null;
+      const limite = ctrl ? setTimeout(() => ctrl.abort(), 15000) : null;
+      const res  = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
+      if (limite) clearTimeout(limite);
       const data = await res.json();
       if (data.ok) return data.rodas || [];
     } catch(e) {}
