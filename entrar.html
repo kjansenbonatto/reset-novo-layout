@@ -18,7 +18,23 @@
   }
   main { width: 100%; max-width: 460px; text-align: center; }
   h1 { font-size: 34px; line-height: 1.2; margin-bottom: 14px; }
-  .frase { font-size: 19px; line-height: 1.5; margin-bottom: 30px; }
+  .frase { font-size: 19px; line-height: 1.5; margin-bottom: 22px; }
+  .acesso {
+    list-style: none;
+    text-align: left;
+    font-size: 19px;
+    line-height: 1.45;
+    margin: 0 auto 30px;
+    max-width: 380px;
+  }
+  .acesso li { margin-bottom: 10px; padding-left: 30px; position: relative; }
+  .acesso li::before {
+    content: "✓";
+    color: #E8601C;
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+  }
   .plano {
     background: #fffaf2;
     border: 2px solid #495E3D;
@@ -45,6 +61,13 @@
 <main>
   <h1>Comunidade Emocionadas 🧡</h1>
   <p class="frase">Aula ao vivo todo mês, prática durante o mês e aplicativo Reset completo.</p>
+
+  <ul class="acesso">
+    <li>Aplicativo Reset completo</li>
+    <li>Aulas gravadas</li>
+    <li>Uma aula ao vivo por mês</li>
+    <li>Práticas diárias no grupo da comunidade</li>
+  </ul>
 
   <div class="plano">
     <p class="nome">Mensal</p>
