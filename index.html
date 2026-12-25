@@ -2340,7 +2340,7 @@ body.theme-aquarela .theme-toggle, body.theme-aquarela .settings-toggle { displa
 </style>
 <!-- NOVO: SDK de notificações push do OneSignal -->
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
-<style>html.app-android .banner-comunidade, html.app-android .so-web {display:none !important;}</style><style>html.app-android [onclick="abrirWhatsApp()"], html.app-android #pwa-install-btn { display: none !important; }</style>
+<style>html.app-android .banner-comunidade, html.app-android .so-web, html.app-android .teste-convite {display:none !important;}</style><style>html.app-android [onclick="abrirWhatsApp()"], html.app-android #pwa-install-btn { display: none !important; }</style>
 <script>
 (function () {
   try {
@@ -8242,7 +8242,7 @@ function renderEmocoes(){
     try { completo = sessionStorage.getItem('re-auth') === 'ok'; } catch(_){}
     var extra = completo
       ? '<div class="emo-convite"><p>Quer guardar isso no teu Meu Reset Diário, junto com os teus outros registros?</p><button onclick="guardarEmocaoNoDiario()">Guardar no Meu Reset Diário</button></div>'
-      : '<div class="emo-convite"><p>Na Comunidade Emocionadas tu guarda esses registros no Meu Reset Diário e acompanha o que se repete em ti, com aula ao vivo todo mês e o aplicativo completo. A partir de R$ 39,90/mês.</p><a href="https://kjansenbonatto.github.io/reset-novo-layout/entrar.html" target="_blank" rel="noopener">Quero entrar na comunidade</a></div>';
+      : '<div class="emo-convite so-web"><p>Na Comunidade Emocionadas tu guarda esses registros no Meu Reset Diário e acompanha o que se repete em ti, com aula ao vivo todo mês e o aplicativo completo. A partir de R$ 39,90/mês.</p><a href="https://kjansenbonatto.github.io/reset-novo-layout/entrar.html" target="_blank" rel="noopener">Quero entrar na comunidade</a></div>';
     corpo.innerHTML =
       '<h2 class="emo-titulo">Registrado 🧡</h2>' +
       '<div class="emo-divisor"></div>' +
