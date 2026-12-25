@@ -2770,7 +2770,7 @@ body.theme-aquarela:not(.theme-light) .emo-rodape{color:rgba(244,236,223,.5) !im
       <div class="exercise-card-icon" style="background:rgba(232,96,26,0.12);"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#495E3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1z"/><path d="M5 16h14"/></svg></div>
       <div class="exercise-card-body">
         <div class="exercise-card-title">Meu Reset Diário</div>
-        <div class="exercise-card-desc">Teu registro do dia: situação, emoção e ação de cuidado</div>
+        <div class="exercise-card-desc">Conta o que aconteceu, nomeia o que tu sentiu e escolhe um cuidado pra ti. Leva 2 minutos.</div>
       </div>
       <div class="exercise-card-arrow">›</div>
     </div>
@@ -3302,15 +3302,15 @@ function mostrarBoasVindas() {
 
 // ── EMOÇÕES ───────────────────────────────────────────
 const EMOTIONS_CHALLENGING = [
-  { name: "Tristeza",  icon: "🌧️", need: "Conexões", refine: { question: "O que ou quem perdi e ainda não acolhi?", reflection: "A tristeza sempre aponta para algo que importava. Vale entender o que exatamente.", options: [{ label: "Sinto falta de alguém ou de conexão", need: "Conexões" }, { label: "Me sinto diminuída ou invisível", need: "Valor" }] } },
-  { name: "Medo",      icon: "😰", need: "Segurança", refine: { question: "O que estou evitando encarar?", reflection: "Às vezes o medo vem de fora, outras vezes o corpo já está no limite e não aguenta mais.", options: [{ label: "Algo externo me ameaça", need: "Segurança" }, { label: "Meu corpo e energia estão no limite", need: "Corpo" }] } },
+  { name: "Tristeza",  icon: "🌧️", need: "Conexões", refine: { question: "O que ou quem tu perdeu e ainda não acolheu?", reflection: "A tristeza sempre aponta para algo que importava. Vale entender o que exatamente.", options: [{ label: "Sinto falta de alguém ou de conexão", need: "Conexões" }, { label: "Me sinto diminuída ou invisível", need: "Valor" }] } },
+  { name: "Medo",      icon: "😰", need: "Segurança", refine: { question: "O que tu tá evitando encarar?", reflection: "Às vezes o medo vem de fora, outras vezes o corpo já está no limite e não aguenta mais.", options: [{ label: "Algo externo me ameaça", need: "Segurança" }, { label: "Meu corpo e energia estão no limite", need: "Corpo" }] } },
   { name: "Nojo",      icon: "🍂", need: "Valor" },
-  { name: "Raiva",     icon: "🔥", need: "Segurança", refine: { question: "O que foi desrespeitado em mim?", reflection: "Nomear isso com precisão ajuda a entender o que realmente precisa ser cuidado.", options: [{ label: "Minha segurança ou rotina foi abalada", need: "Segurança" }, { label: "Não fui respeitada ou reconhecida", need: "Valor" }] } },
+  { name: "Raiva",     icon: "🔥", need: "Segurança", refine: { question: "O que foi desrespeitado em ti?", reflection: "Nomear isso com precisão ajuda a entender o que realmente precisa ser cuidado.", options: [{ label: "Minha segurança ou rotina foi abalada", need: "Segurança" }, { label: "Não fui respeitada ou reconhecida", need: "Valor" }] } },
   { name: "Surpresa",  icon: "⚡", need: "Segurança" },
   { name: "Ansiedade", icon: "🌀", need: "Segurança" },
   { name: "Inveja",    icon: "👀", need: "Valor" },
   { name: "Vergonha",  icon: "🌿", need: "Valor" },
-  { name: "Culpa",     icon: "🌫️", need: "Valor", refine: { question: "O que essa culpa está pedindo de você?", reflection: "A culpa aparece quando sentimos que algo importante foi ferido. Vale entender o que exatamente.", options: [{ label: "Quero reparar algo com alguém", need: "Conexões" }, { label: "Preciso me perdoar e seguir em frente", need: "Valor" }] } },
+  { name: "Culpa",     icon: "🌫️", need: "Valor", refine: { question: "O que essa culpa tá te pedindo?", reflection: "A culpa aparece quando sentimos que algo importante foi ferido. Vale entender o que exatamente.", options: [{ label: "Quero reparar algo com alguém", need: "Conexões" }, { label: "Preciso me perdoar e seguir em frente", need: "Valor" }] } },
   { name: "Tédio (sem vontade de nada, tudo parece igual)", icon: "😴", need: "Corpo" }
 ];
 
@@ -3355,36 +3355,36 @@ const NEEDS = {
 // Aparecem na tela da necessidade, preparando para as ações
 const NEED_MESSAGES = {
   positive: {
-    Corpo:       "Seu corpo te agradece. Às vezes o maior cuidado é simplesmente parar e ouvir o que ele precisa.",
-    Segurança:   "Você escolheu avançar mesmo sem ter certeza de tudo. Isso é coragem de verdade.",
-    Conexões:    "Você se deixou ser vista e sentida. Conexão de verdade começa quando a gente para de se esconder.",
-    Valor:       "Você se reconheceu. E isso muda tudo — porque ninguém cuida bem do que não aprecia.",
-    Crescimento: "Parabéns. Você está caminhando. Não precisa de grandes saltos — cada passo honesto já é muito."
+    Corpo:       "Teu corpo te agradece. Às vezes o maior cuidado é simplesmente parar e ouvir o que ele precisa.",
+    Segurança:   "Tu escolheu avançar mesmo sem ter certeza de tudo. Isso é coragem de verdade.",
+    Conexões:    "Tu te deixou ser vista e sentida. Conexão de verdade começa quando a gente para de se esconder.",
+    Valor:       "Tu te reconheceu. E isso muda tudo — porque ninguém cuida bem do que não aprecia.",
+    Crescimento: "Parabéns. Tu tá caminhando. Não precisa de grandes saltos — cada passo honesto já é muito."
   },
   challenging: {
-    Corpo:       "Seu corpo está cansado. Ele está te pedindo cuidado — e tudo bem parar para ouvir isso.",
-    Segurança:   "Você está precisando de mais estabilidade agora. É normal sentir isso, e você não precisa resolver tudo de uma vez.",
-    Conexões:    "Você está sentindo falta de conexão. De ser ouvida, de pertencer, de não estar sozinha nisso.",
-    Valor:       "Você está precisando se reconhecer. Algo dentro de você quer ser visto — e merece ser.",
-    Crescimento: "Você está sentindo que algo precisa mudar. Essa inquietação tem um propósito — vamos entender juntas."
+    Corpo:       "Teu corpo tá cansado. Ele tá te pedindo cuidado — e tudo bem parar pra ouvir isso.",
+    Segurança:   "Tu tá precisando de mais estabilidade agora. É normal sentir isso, e tu não precisa resolver tudo de uma vez.",
+    Conexões:    "Tu tá sentindo falta de conexão. De ser ouvida, de pertencer, de não estar sozinha nisso.",
+    Valor:       "Tu tá precisando te reconhecer. Algo dentro de ti quer ser visto — e merece ser.",
+    Crescimento: "Tu tá sentindo que algo precisa mudar. Essa inquietação tem um propósito — vamos entender juntas."
   }
 };
 
 // ── DESCRIÇÕES PARA ESCOLHA EM CASO DE EMPATE ──────────
 const NEED_DESC_CHOICE = {
   positive: {
-    Corpo:       "Se for o seu corpo, você está se sentindo descansada, com energia, leve, bem cuidada por dentro.",
-    Segurança:   "Se for segurança, você está se sentindo estável, protegida, com sua rotina em ordem.",
-    Conexões:    "Se for conexão, você está se sentindo acompanhada, querida, parte de algo, próxima de quem importa.",
-    Valor:       "Se for valor, você está se sentindo suficiente, reconhecida, orgulhosa de quem você é.",
-    Crescimento: "Se for crescimento, você está se sentindo com propósito, em movimento, animada com o caminho que está construindo."
+    Corpo:       "Se for o teu corpo, tu tá se sentindo descansada, com energia, leve, bem cuidada por dentro.",
+    Segurança:   "Se for segurança, tu tá se sentindo estável, protegida, com tua rotina em ordem.",
+    Conexões:    "Se for conexão, tu tá se sentindo acompanhada, querida, parte de algo, próxima de quem importa.",
+    Valor:       "Se for valor, tu tá se sentindo suficiente, reconhecida, orgulhosa de quem tu é.",
+    Crescimento: "Se for crescimento, tu tá se sentindo com propósito, em movimento, animada com o caminho que está construindo."
   },
   challenging: {
-    Corpo:       "Se for o seu corpo, você está se sentindo cansada, sem energia, com o corpo pesado ou pedindo descanso.",
-    Segurança:   "Se for segurança, você está se sentindo insegura, em alerta, preocupada com o que pode acontecer.",
-    Conexões:    "Se for conexão, você está se sentindo só, distante, com saudade de companhia ou de ser compreendida.",
-    Valor:       "Se for valor, você está se sentindo menor, insuficiente, se cobrando ou se comparando demais.",
-    Crescimento: "Se for crescimento, você está se sentindo travada, sem direção, como se algo precisasse mudar."
+    Corpo:       "Se for o teu corpo, tu tá se sentindo cansada, sem energia, com o corpo pesado ou pedindo descanso.",
+    Segurança:   "Se for segurança, tu tá se sentindo insegura, em alerta, preocupada com o que pode acontecer.",
+    Conexões:    "Se for conexão, tu tá se sentindo só, distante, com saudade de companhia ou de ser compreendida.",
+    Valor:       "Se for valor, tu tá se sentindo menor, insuficiente, se cobrando ou se comparando demais.",
+    Crescimento: "Se for crescimento, tu tá se sentindo travada, sem direção, como se algo precisasse mudar."
   }
 };
 
@@ -3399,372 +3399,372 @@ const ACTIONS_MAP = {
 
   // ── TRISTEZA ──
   "challenging|Tristeza|Corpo": [
-    "Faça uma caminhada curta, mesmo sem vontade.",
-    "Tome um banho demorado e confortável.",
-    "Prepare uma refeição simples e nutritiva para você.",
-    "Alongue o corpo por alguns minutos, prestando atenção na respiração.",
-    "Permita-se descansar por 20 minutos sem celular ou distrações.",
+    "Faz uma caminhada curta, mesmo sem vontade.",
+    "Toma um banho demorado e confortável.",
+    "Prepara uma refeição simples e nutritiva pra ti.",
+    "Alonga o corpo por alguns minutos, prestando atenção na respiração.",
+    "Te permite descansar por 20 minutos sem celular ou distrações.",
   ],
   "challenging|Tristeza|Segurança": [
-    "Organize apenas as próximas horas do seu dia.",
-    "Arrume um pequeno espaço da casa que está te incomodando.",
-    "Faça uma lista de três coisas que continuam estáveis na sua vida.",
-    "Converse com alguém que costuma trazer sensação de acolhimento.",
-    "Adie decisões importantes até se sentir emocionalmente mais regulada.",
+    "Organiza apenas as próximas horas do teu dia.",
+    "Arruma um pequeno espaço da casa que está te incomodando.",
+    "Faz uma lista de três coisas que continuam estáveis na tua vida.",
+    "Conversa com alguém que costuma trazer sensação de acolhimento.",
+    "Adia decisões importantes até se sentir emocionalmente mais regulada.",
   ],
   "challenging|Tristeza|Conexões": [
-    "Envie uma mensagem para alguém que te faz bem.",
-    "Aceite um convite ou procure companhia por alguns minutos.",
-    "Compartilhe com alguém como você realmente está se sentindo.",
-    "Faça um gesto gentil para uma pessoa importante para você.",
-    "Permita-se receber ajuda sem sentir que precisa retribuir imediatamente.",
+    "Envia uma mensagem para alguém que te faz bem.",
+    "Aceita um convite ou procura companhia por alguns minutos.",
+    "Compartilha com alguém como tu realmente tá se sentindo.",
+    "Faz um gesto gentil para uma pessoa importante pra ti.",
+    "Te permite receber ajuda sem sentir que precisa retribuir imediatamente.",
   ],
   "challenging|Tristeza|Valor": [
-    "Reconheça uma qualidade sua que continua presente mesmo neste momento difícil.",
-    "Fale consigo mesma da forma como falaria com uma amiga querida.",
-    "Lembre-se de uma situação difícil que você conseguiu atravessar.",
-    "Faça algo que normalmente você faria por alguém, mas desta vez por você.",
-    "Relembre uma conquista sua que merece ser reconhecida.",
+    "Reconhece uma qualidade tua que continua presente mesmo neste momento difícil.",
+    "Fala contigo mesma da forma como falaria com uma amiga querida.",
+    "Lembra de uma situação difícil que tu conseguiu atravessar.",
+    "Faz algo que normalmente tu faria por alguém, mas desta vez por ti.",
+    "Relembra uma conquista tua que merece ser reconhecida.",
   ],
   "challenging|Tristeza|Crescimento": [
-    "Retome por 10 minutos algo que dá sentido à sua vida.",
-    "Dê um pequeno passo em direção a algo importante para você.",
-    "Pergunte-se: 'O que essa experiência está me mostrando sobre minhas necessidades?'",
-    "Experimente uma atividade diferente da sua rotina habitual.",
-    "Escolha uma ação que aproxime você da vida que deseja construir.",
+    "Retoma por 10 minutos algo que dá sentido à tua vida.",
+    "Dá um pequeno passo em direção a algo importante pra ti.",
+    "Te pergunta: 'O que essa experiência está me mostrando sobre as minhas necessidades?'",
+    "Experimenta uma atividade diferente da tua rotina habitual.",
+    "Escolhe uma ação que te aproxime da vida que deseja construir.",
   ],
 
   // ── MEDO ──
   "challenging|Medo|Corpo": [
-    "Coloque as mãos no peito e respire fundo três vezes, sentindo o próprio calor.",
-    "Caminhe por 10 minutos para reduzir a tensão física.",
-    "Alongue ombros, pescoço e mandíbula.",
-    "Tome água e faça uma pausa antes de continuar.",
-    "Afaste-se por alguns minutos dos estímulos que estão aumentando sua preocupação.",
+    "Coloca as mãos no peito e respira fundo três vezes, sentindo o próprio calor.",
+    "Caminha por 10 minutos para reduzir a tensão física.",
+    "Alonga ombros, pescoço e mandíbula.",
+    "Toma água e faz uma pausa antes de continuar.",
+    "Te afasta por alguns minutos dos estímulos que estão aumentando tua preocupação.",
   ],
   "challenging|Medo|Segurança": [
-    "Identifique o que está sob seu controle hoje.",
-    "Organize os recursos que você já tem disponíveis.",
-    "Procure informações confiáveis sobre a situação.",
-    "Converse com alguém que possa oferecer orientação prática.",
-    "Crie um plano simples para o próximo passo.",
+    "Identifica o que está sob teu controle hoje.",
+    "Organiza os recursos que tu já tem disponíveis.",
+    "Procura informações confiáveis sobre a situação.",
+    "Conversa com alguém que possa oferecer orientação prática.",
+    "Cria um plano simples para o próximo passo.",
   ],
   "challenging|Medo|Conexões": [
-    "Conte a alguém de confiança o que está te preocupando.",
-    "Peça ajuda em vez de tentar resolver tudo sozinha.",
-    "Passe algum tempo com pessoas que transmitem calma e segurança.",
-    "Aceite apoio mesmo que ainda não saiba exatamente do que precisa.",
-    "Lembre-se de quem costuma estar ao seu lado nos momentos difíceis.",
+    "Conta a alguém de confiança o que está te preocupando.",
+    "Pede ajuda em vez de tentar resolver tudo sozinha.",
+    "Passa algum tempo com pessoas que transmitem calma e segurança.",
+    "Aceita apoio mesmo que ainda não saiba exatamente do que precisa.",
+    "Lembra de quem costuma estar ao teu lado nos momentos difíceis.",
   ],
   "challenging|Medo|Valor": [
-    "Recorde uma situação em que você foi mais forte do que imaginava.",
-    "Liste três recursos pessoais que já te ajudaram antes.",
-    "Reconheça que sentir medo não significa ser incapaz.",
-    "Respeite seus limites sem se julgar por isso.",
-    "Valorize sua coragem de continuar mesmo sentindo insegurança.",
+    "Recorda uma situação em que tu foi mais forte do que imaginava.",
+    "Lista três recursos pessoais que já te ajudaram antes.",
+    "Reconhece que sentir medo não significa ser incapaz.",
+    "Respeita teus limites sem se julgar por isso.",
+    "Valoriza tua coragem de continuar mesmo sentindo insegurança.",
   ],
   "challenging|Medo|Crescimento": [
-    "Faça apenas a primeira etapa do que está evitando.",
-    "Experimente algo que gere um desconforto pequeno e administrável.",
-    "Lembre-se do motivo pelo qual essa situação importa para você.",
-    "Busque aprender algo que aumente sua confiança para lidar com o desafio.",
-    "Escolha agir antes de sentir certeza absoluta.",
+    "Faz apenas a primeira etapa do que está evitando.",
+    "Experimenta algo que gere um desconforto pequeno e administrável.",
+    "Lembra do motivo pelo qual essa situação importa pra ti.",
+    "Busca aprender algo que aumente tua confiança para lidar com o desafio.",
+    "Escolhe agir antes de sentir certeza absoluta.",
   ],
 
   // ── ANSIEDADE ──
   "challenging|Ansiedade|Corpo": [
-    "Caminhe por 10 minutos prestando atenção ao ambiente ao seu redor.",
-    "Faça 10 respirações lentas, soltando o ar mais devagar do que inspira.",
-    "Alongue o corpo por alguns minutos para liberar a tensão acumulada.",
-    "Faça uma pausa das telas por 15 minutos.",
-    "Coma ou beba algo com calma, prestando atenção ao que está fazendo.",
+    "Caminha por 10 minutos prestando atenção ao ambiente ao teu redor.",
+    "Faz 10 respirações lentas, soltando o ar mais devagar do que inspira.",
+    "Alonga o corpo por alguns minutos para liberar a tensão acumulada.",
+    "Faz uma pausa das telas por 15 minutos.",
+    "Come ou beba algo com calma, prestando atenção ao que está fazendo.",
   ],
   "challenging|Ansiedade|Segurança": [
-    "Escolha apenas uma prioridade para resolver agora.",
-    "Faça uma lista do que depende e do que não depende de você.",
-    "Organize apenas as próximas duas horas do seu dia.",
-    "Termine uma tarefa pequena que está aberta na sua mente.",
-    "Reduza temporariamente o excesso de informações que está consumindo.",
+    "Escolhe apenas uma prioridade para resolver agora.",
+    "Faz uma lista do que depende e do que não depende de ti.",
+    "Organiza apenas as próximas duas horas do teu dia.",
+    "Termina uma tarefa pequena que está aberta na tua mente.",
+    "Reduz temporariamente o excesso de informações que está consumindo.",
   ],
   "challenging|Ansiedade|Conexões": [
-    "Converse com alguém que costuma trazer clareza, não mais preocupação.",
-    "Compartilhe sua dúvida com uma pessoa de confiança.",
-    "Peça ajuda para organizar um problema que parece grande demais.",
-    "Passe alguns minutos com alguém que te faz sentir segura.",
-    "Permita-se receber apoio sem precisar ter todas as respostas.",
+    "Conversa com alguém que costuma trazer clareza, não mais preocupação.",
+    "Compartilha tua dúvida com uma pessoa de confiança.",
+    "Pede ajuda para organizar um problema que parece grande demais.",
+    "Passa alguns minutos com alguém que te faz sentir segura.",
+    "Te permite receber apoio sem precisar ter todas as respostas.",
   ],
   "challenging|Ansiedade|Valor": [
-    "Reconheça algo que você já está fazendo bem hoje.",
-    "Lembre-se de uma situação em que conseguiu lidar com a incerteza.",
-    "Fale consigo mesma com mais gentileza do que cobrança.",
-    "Faça uma pausa da comparação com outras pessoas.",
-    "Reconheça que sentir ansiedade não significa que algo ruim vai acontecer.",
+    "Reconhece algo que tu já está fazendo bem hoje.",
+    "Lembra de uma situação em que conseguiu lidar com a incerteza.",
+    "Fala contigo mesma com mais gentileza do que cobrança.",
+    "Faz uma pausa da comparação com outras pessoas.",
+    "Reconhece que sentir ansiedade não significa que algo ruim vai acontecer.",
   ],
   "challenging|Ansiedade|Crescimento": [
-    "Divida uma tarefa grande em partes menores.",
-    "Faça apenas os primeiros 10 minutos daquilo que está adiando.",
-    "Dê um passo pequeno antes de se sentir totalmente pronta.",
-    "Escolha uma ação que aproxime você dos seus objetivos.",
-    "Troque a pergunta 'E se der errado?' por 'Qual é o próximo passo possível?'",
+    "Divide uma tarefa grande em partes menores.",
+    "Faz apenas os primeiros 10 minutos daquilo que está adiando.",
+    "Dá um passo pequeno antes de se sentir totalmente pronta.",
+    "Escolhe uma ação que te aproxime dos teus objetivos.",
+    "Troca a pergunta 'E se der errado?' por 'Qual é o próximo passo possível?'",
   ],
 
   // ── RAIVA ──
   "challenging|Raiva|Corpo": [
-    "Faça uma caminhada rápida para descarregar a tensão acumulada.",
-    "Afaste-se da situação por alguns minutos antes de responder.",
-    "Alongue braços, ombros e mandíbula, liberando a tensão física.",
-    "Faça respirações profundas até perceber seu corpo desacelerar.",
-    "Movimente o corpo de forma intensa por alguns minutos (dançar, subir escadas ou exercício rápido).",
+    "Faz uma caminhada rápida para descarregar a tensão acumulada.",
+    "Te afasta da situação por alguns minutos antes de responder.",
+    "Alonga braços, ombros e mandíbula, liberando a tensão física.",
+    "Faz respirações profundas até perceber teu corpo desacelerar.",
+    "Movimenta o corpo de forma intensa por alguns minutos (dançar, subir escadas ou exercício rápido).",
   ],
   "challenging|Raiva|Segurança": [
-    "Organize os fatos antes de tirar conclusões.",
-    "Identifique o que realmente aconteceu e o que você está imaginando.",
-    "Adie conversas importantes até a intensidade da emoção diminuir.",
-    "Foque no que está sob seu controle neste momento.",
-    "Escolha uma ação concreta que ajude a resolver parte do problema.",
+    "Organiza os fatos antes de tirar conclusões.",
+    "Identifica o que realmente aconteceu e o que tu tá imaginando.",
+    "Adia conversas importantes até a intensidade da emoção diminuir.",
+    "Foca no que está sob teu controle neste momento.",
+    "Escolhe uma ação concreta que ajude a resolver parte do problema.",
   ],
   "challenging|Raiva|Conexões": [
-    "Converse com alguém que saiba ouvir sem alimentar o conflito.",
-    "Explique o que aconteceu para uma pessoa de confiança.",
-    "Peça uma opinião equilibrada sobre a situação.",
-    "Expresse como você se sente sem atacar ou acusar.",
-    "Procure apoio antes de tomar uma decisão impulsiva.",
+    "Conversa com alguém que saiba ouvir sem alimentar o conflito.",
+    "Explica o que aconteceu para uma pessoa de confiança.",
+    "Pede uma opinião equilibrada sobre a situação.",
+    "Expressa como tu te sente sem atacar ou acusar.",
+    "Procura apoio antes de tomar uma decisão impulsiva.",
   ],
   "challenging|Raiva|Valor": [
-    "Identifique qual necessidade sua não foi respeitada.",
-    "Pergunte-se: 'O que é importante para mim nesta situação?'",
-    "Reconheça que sua opinião também merece espaço.",
-    "Permita-se discordar sem se sentir culpada.",
-    "Lembre que proteger seus limites não faz de você uma pessoa egoísta.",
+    "Identifica qual necessidade tua não foi respeitada.",
+    "Te pergunta: 'O que é importante para mim nesta situação?'",
+    "Reconhece que tua opinião também merece espaço.",
+    "Te permite discordar sem se sentir culpada.",
+    "Lembra que proteger teus limites não faz de ti uma pessoa egoísta.",
   ],
   "challenging|Raiva|Crescimento": [
-    "Transforme essa energia em uma ação que gere mudança.",
-    "Identifique um padrão que você não quer repetir.",
-    "Pratique dizer o que pensa de forma clara e respeitosa.",
-    "Escolha uma atitude que fortaleça seus limites no futuro.",
-    "Pergunte-se: 'O que essa raiva está tentando me ensinar?'",
+    "Transforma essa energia em uma ação que gere mudança.",
+    "Identifica um padrão que tu não quer repetir.",
+    "Pratica dizer o que pensa de forma clara e respeitosa.",
+    "Escolhe uma atitude que fortaleça teus limites no futuro.",
+    "Te pergunta: 'O que essa raiva está tentando me ensinar?'",
   ],
 
   // ── VERGONHA ──
   "challenging|Vergonha|Corpo": [
-    "Afaste-se por alguns minutos do ambiente que ativou essa emoção.",
-    "Faça algumas respirações lentas e profundas para reduzir a tensão.",
-    "Relaxe conscientemente os ombros, o rosto e a mandíbula.",
-    "Caminhe por alguns minutos para sair do estado de paralisação.",
-    "Faça um gesto simples de cuidado consigo mesma, como um banho ou um chá.",
+    "Te afasta por alguns minutos do ambiente que ativou essa emoção.",
+    "Faz algumas respirações lentas e profundas para reduzir a tensão.",
+    "Relaxa conscientemente os ombros, o rosto e a mandíbula.",
+    "Caminha por alguns minutos para sair do estado de paralisação.",
+    "Faz um gesto simples de cuidado consigo mesma, como um banho ou um chá.",
   ],
   "challenging|Vergonha|Segurança": [
-    "Pergunte-se: 'O que aconteceu de fato e o que estou imaginando que os outros pensam?'",
-    "Adie decisões importantes até a intensidade emocional diminuir.",
-    "Permita-se não ter respostas agora — nem toda situação precisa ser resolvida hoje.",
-    "Identifique algo que continua estável e seguro na sua vida hoje.",
-    "Dê a si mesma permissão para não resolver tudo imediatamente.",
+    "Te pergunta: 'O que aconteceu de fato e o que estou imaginando que os outros pensam?'",
+    "Adia decisões importantes até a intensidade emocional diminuir.",
+    "Te permite não ter respostas agora — nem toda situação precisa ser resolvida hoje.",
+    "Identifica algo que continua estável e seguro na tua vida hoje.",
+    "Dá a ti mesma permissão para não resolver tudo imediatamente.",
   ],
   "challenging|Vergonha|Conexões": [
-    "Compartilhe o que aconteceu com alguém em quem você confia.",
-    "Permita que uma pessoa próxima ofereça apoio sem se explicar demais.",
-    "Passe algum tempo com pessoas que fazem você se sentir aceita.",
-    "Lembre-se de que todos erram, falham e passam por momentos difíceis.",
-    "Peça ajuda em vez de tentar carregar tudo sozinha.",
+    "Compartilha o que aconteceu com alguém em quem ti confia.",
+    "Permite que uma pessoa próxima ofereça apoio sem se explicar demais.",
+    "Passa algum tempo com pessoas que fazem ti se sentir aceita.",
+    "Lembra de que todos erram, falham e passam por momentos difíceis.",
+    "Pede ajuda em vez de tentar carregar tudo sozinha.",
   ],
   "challenging|Vergonha|Valor": [
-    "Fale consigo mesma como falaria com uma amiga querida na mesma situação.",
-    "Reconheça uma qualidade sua que continua existindo apesar deste momento.",
-    "Lembre-se de algo que você admira em si mesma.",
-    "Diferencie quem você é do que aconteceu.",
-    "Permita-se ser humana, sem exigir perfeição.",
+    "Fala contigo mesma como falaria com uma amiga querida na mesma situação.",
+    "Reconhece uma qualidade tua que continua existindo apesar deste momento.",
+    "Lembra de algo que tu admira em ti mesma.",
+    "Diferencia quem ti é do que aconteceu.",
+    "Te permite ser humana, sem exigir perfeição.",
   ],
   "challenging|Vergonha|Crescimento": [
-    "Pergunte-se: 'O que posso aprender com isso?'",
-    "Identifique uma atitude que faria diferente da próxima vez.",
-    "Faça uma pequena reparação se ela for necessária.",
-    "Escolha seguir em frente em vez de permanecer se punindo.",
-    "Use essa experiência para desenvolver mais autocompaixão consigo mesma.",
+    "Te pergunta: 'O que posso aprender com isso?'",
+    "Identifica uma atitude que faria diferente da próxima vez.",
+    "Faz uma pequena reparação se ela for necessária.",
+    "Escolhe seguir em frente em vez de permanecer se punindo.",
+    "Usa essa experiência para desenvolver mais autocompaixão consigo mesma.",
   ],
 
   // ── CULPA ──
   "challenging|Culpa|Corpo": [
-    "Faça algumas respirações profundas antes de tentar resolver a situação.",
-    "Dê uma caminhada curta para diminuir a intensidade emocional.",
-    "Relaxe os ombros e a mandíbula, percebendo a tensão que está carregando.",
-    "Faça uma pausa para se alimentar ou se hidratar antes de tomar decisões.",
-    "Faça uma pausa e coloque os pés no chão, respirando até sentir seu corpo se estabilizar.",
+    "Faz algumas respirações profundas antes de tentar resolver a situação.",
+    "Dá uma caminhada curta para diminuir a intensidade emocional.",
+    "Relaxa os ombros e a mandíbula, percebendo a tensão que está carregando.",
+    "Faz uma pausa para se alimentar ou se hidratar antes de tomar decisões.",
+    "Faz uma pausa e coloca os pés no chão, respirando até sentir teu corpo se estabilizar.",
   ],
   "challenging|Culpa|Segurança": [
-    "Separe os fatos das interpretações sobre o que aconteceu.",
-    "Pergunte-se: 'O que realmente está sob minha responsabilidade?'",
-    "Evite tomar decisões impulsivas apenas para aliviar o desconforto.",
-    "Organize os próximos passos antes de agir.",
-    "Converse com alguém equilibrado para ganhar perspectiva sobre a situação.",
+    "Separa os fatos das interpretações sobre o que aconteceu.",
+    "Te pergunta: 'O que realmente está sob minha responsabilidade?'",
+    "Evita tomar decisões impulsivas apenas para aliviar o desconforto.",
+    "Organiza os próximos passos antes de agir.",
+    "Conversa com alguém equilibrado para ganhar perspectiva sobre a situação.",
   ],
   "challenging|Culpa|Conexões": [
-    "Converse honestamente com a pessoa envolvida, se for possível.",
-    "Escute o impacto da situação sem entrar imediatamente em defesa.",
-    "Peça desculpas de forma sincera, sem justificar excessivamente.",
-    "Busque reconstruir a confiança através de ações consistentes.",
-    "Permita-se receber compreensão quando ela for oferecida.",
+    "Conversa honestamente com a pessoa envolvida, se for possível.",
+    "Escuta o impacto da situação sem entrar imediatamente em defesa.",
+    "Pede desculpas de forma sincera, sem justificar excessivamente.",
+    "Busca reconstruir a confiança através de ações consistentes.",
+    "Te permite receber compreensão quando ela for oferecida.",
   ],
   "challenging|Culpa|Valor": [
-    "Reconheça que cometer erros faz parte da experiência humana.",
-    "Diferencie seu comportamento do seu valor como pessoa.",
-    "Lembre-se de outras situações em que você conseguiu reparar um erro.",
-    "Reconheça sua intenção de agir melhor daqui para frente.",
-    "Trate-se com a mesma humanidade que ofereceria a alguém que ama.",
+    "Reconhece que cometer erros faz parte da experiência humana.",
+    "Diferencia teu comportamento do teu valor como pessoa.",
+    "Lembra de outras situações em que tu conseguiu reparar um erro.",
+    "Reconhece tua intenção de agir melhor daqui para frente.",
+    "Te trata com a mesma humanidade que ofereceria a alguém que ama.",
   ],
   "challenging|Culpa|Crescimento": [
-    "Identifique o que essa situação está te ensinando.",
-    "Escolha uma ação concreta para reparar o que for possível.",
-    "Defina o que fará diferente em uma situação parecida no futuro.",
-    "Transforme o erro em uma oportunidade de amadurecimento.",
-    "Depois de aprender e reparar, permita-se seguir em frente.",
+    "Identifica o que essa situação está te ensinando.",
+    "Escolhe uma ação concreta para reparar o que for possível.",
+    "Define o que fará diferente em uma situação parecida no futuro.",
+    "Transforma o erro em uma oportunidade de amadurecimento.",
+    "Depois de aprender e reparar, te permite seguir em frente.",
   ],
 
   // ── INVEJA ──
   "challenging|Inveja|Corpo": [
-    "Afaste-se por alguns minutos das redes sociais ou das comparações.",
-    "Faça uma caminhada prestando atenção no ambiente ao seu redor.",
-    "Faça uma atividade física que lembre seu corpo da própria capacidade.",
-    "Reserve alguns minutos para cuidar de si mesma de forma intencional.",
-    "Volte sua atenção para o que está acontecendo na sua vida hoje.",
+    "Te afasta por alguns minutos das redes sociais ou das comparações.",
+    "Faz uma caminhada prestando atenção no ambiente ao teu redor.",
+    "Faz uma atividade física que lembre teu corpo da própria capacidade.",
+    "Reserva alguns minutos para cuidar de ti mesma de forma intencional.",
+    "Volta tua atenção para o que está acontecendo na tua vida hoje.",
   ],
   "challenging|Inveja|Segurança": [
-    "Faça uma lista de três coisas que já estão funcionando na sua vida.",
-    "Reconheça uma conquista sua que costuma passar despercebida.",
-    "Organize uma área da sua vida que você pode melhorar agora.",
-    "Lembre-se de que cada pessoa está em um momento diferente da jornada.",
-    "Foque no que está sob sua influência neste momento.",
+    "Faz uma lista de três coisas que já estão funcionando na tua vida.",
+    "Reconhece uma conquista tua que costuma passar despercebida.",
+    "Organiza uma área da tua vida que tu pode melhorar agora.",
+    "Lembra de que cada pessoa está em um momento diferente da jornada.",
+    "Foca no que está sob tua influência neste momento.",
   ],
   "challenging|Inveja|Conexões": [
-    "Aproxime-se de pessoas que inspiram sem fazer você se sentir menor.",
-    "Converse com alguém sobre seus objetivos em vez de esconder seus desejos.",
-    "Demonstre admiração por alguém sem se comparar.",
-    "Procure aprender com quem já conquistou o que você deseja.",
-    "Fortaleça relações que incentivam seu crescimento.",
+    "Te aproxima de pessoas que inspiram sem fazer tu te sentir menor.",
+    "Conversa com alguém sobre teus objetivos em vez de esconder teus desejos.",
+    "Demonstra admiração por alguém sem se comparar.",
+    "Procura aprender com quem já conquistou o que tu deseja.",
+    "Fortalece relações que incentivam teu crescimento.",
   ],
   "challenging|Inveja|Valor": [
-    "Pergunte-se: 'O que exatamente eu admiro nessa pessoa?'",
-    "Identifique qual desejo seu está sendo revelado por essa emoção.",
-    "Reconheça qualidades suas que merecem mais atenção.",
-    "Diferencie admiração de comparação.",
-    "Permita-se desejar algo sem se julgar por isso.",
+    "Te pergunta: 'O que exatamente eu admiro nessa pessoa?'",
+    "Identifica qual desejo teu está sendo revelado por essa emoção.",
+    "Reconhece qualidades tuas que merecem mais atenção.",
+    "Diferencia admiração de comparação.",
+    "Te permite desejar algo sem se julgar por isso.",
   ],
   "challenging|Inveja|Crescimento": [
-    "Dê um pequeno passo em direção ao que você deseja construir.",
-    "Escolha uma habilidade que gostaria de desenvolver e comece hoje.",
-    "Transforme a comparação em inspiração para agir.",
-    "Defina uma meta simples relacionada ao que você admira.",
-    "Pergunte-se: 'O que posso fazer esta semana para me aproximar disso?'",
+    "Dá um pequeno passo em direção ao que tu deseja construir.",
+    "Escolhe uma habilidade que gostaria de desenvolver e comece hoje.",
+    "Transforma a comparação em inspiração para agir.",
+    "Define uma meta simples relacionada ao que tu admira.",
+    "Te pergunta: 'O que posso fazer esta semana para me aproximar disso?'",
   ],
 
   // ── NOJO ──
   "challenging|Nojo|Corpo": [
-    "Afaste-se fisicamente da situação por alguns minutos, se possível.",
-    "Tome um banho ou lave o rosto para criar uma sensação de renovação.",
-    "Faça uma caminhada curta para recuperar espaço mental.",
-    "Respire profundamente e solte a tensão acumulada no corpo.",
-    "Vá para um ambiente que transmita mais conforto e bem-estar.",
+    "Te afasta fisicamente da situação por alguns minutos, se possível.",
+    "Toma um banho ou lave o rosto para criar uma sensação de renovação.",
+    "Faz uma caminhada curta para recuperar espaço mental.",
+    "Respira profundamente e solte a tensão acumulada no corpo.",
+    "Vai para um ambiente que transmita mais conforto e bem-estar.",
   ],
   "challenging|Nojo|Segurança": [
-    "Identifique claramente o que está te causando desconforto.",
-    "Pergunte-se se essa situação merece sua permanência ou afastamento.",
-    "Reduza a exposição ao que está drenando sua energia.",
-    "Organize um plano simples para se proteger dessa situação.",
-    "Confirme quais limites precisam ser fortalecidos daqui para frente.",
+    "Identifica claramente o que está te causando desconforto.",
+    "Te pergunta se essa situação merece tua permanência ou afastamento.",
+    "Reduz a exposição ao que está drenando tua energia.",
+    "Organiza um plano simples para se proteger dessa situação.",
+    "Confirma quais limites precisam ser fortalecidos daqui para frente.",
   ],
   "challenging|Nojo|Conexões": [
-    "Converse com alguém de confiança sobre o que está te incomodando.",
-    "Aproxime-se de pessoas que fazem você se sentir respeitada.",
-    "Afaste-se temporariamente de relações que aumentam seu mal-estar.",
-    "Observe quais relações fazem você se sentir mais leve após o contato.",
-    "Escolha passar mais tempo com pessoas alinhadas aos seus valores.",
+    "Conversa com alguém de confiança sobre o que está te incomodando.",
+    "Te aproxima de pessoas que fazem ti se sentir respeitada.",
+    "Te afasta temporariamente de relações que aumentam teu mal-estar.",
+    "Observa quais relações fazem ti se sentir mais leve após o contato.",
+    "Escolhe passar mais tempo com pessoas alinhadas aos teus valores.",
   ],
   "challenging|Nojo|Valor": [
-    "Pergunte-se: 'O que essa situação está mostrando sobre o que considero importante?'",
-    "Identifique qual valor seu parece ter sido desrespeitado.",
-    "Reconheça que você tem o direito de não aceitar tudo.",
-    "Reforce um limite que estava sendo ignorado.",
-    "Honre suas convicções mesmo que outras pessoas pensem diferente.",
+    "Te pergunta: 'O que essa situação está mostrando sobre o que considero importante?'",
+    "Identifica qual valor teu parece ter sido desrespeitado.",
+    "Reconhece que tu tem o direito de não aceitar tudo.",
+    "Reforça um limite que estava sendo ignorado.",
+    "Honra tuas convicções mesmo que outras pessoas pensem diferente.",
   ],
   "challenging|Nojo|Crescimento": [
-    "Reflita sobre o que você não quer mais tolerar na sua vida.",
-    "Faça uma mudança prática que aumente seu bem-estar.",
-    "Escolha um ambiente mais saudável para investir sua energia.",
-    "Use essa experiência para definir padrões mais claros para o futuro.",
-    "Pergunte-se: 'Do que preciso me aproximar para viver de forma mais alinhada comigo?'",
+    "Reflete sobre o que tu não quer mais tolerar na tua vida.",
+    "Faz uma mudança prática que aumente teu bem-estar.",
+    "Escolhe um ambiente mais saudável para investir tua energia.",
+    "Usa essa experiência para definir padrões mais claros para o futuro.",
+    "Te pergunta: 'Do que preciso me aproximar para viver de forma mais alinhada comigo?'",
   ],
 
   // ── TÉDIO ──
   "challenging|Tédio (sem vontade de nada, tudo parece igual)|Corpo": [
-    "Faça uma caminhada por um caminho diferente do habitual.",
-    "Experimente uma atividade física que normalmente não faz.",
-    "Mude de ambiente por alguns minutos e observe algo novo ao seu redor.",
-    "Faça um alongamento completo prestando atenção nas sensações do corpo.",
-    "Coloque uma música diferente e movimente-se livremente por alguns minutos.",
+    "Faz uma caminhada por um caminho diferente do habitual.",
+    "Experimenta uma atividade física que normalmente não faz.",
+    "Muda de ambiente por alguns minutos e observa algo novo ao teu redor.",
+    "Faz um alongamento completo prestando atenção nas sensações do corpo.",
+    "Coloca uma música diferente e te movimenta livremente por alguns minutos.",
   ],
   "challenging|Tédio (sem vontade de nada, tudo parece igual)|Segurança": [
-    "Organize uma pequena mudança na sua rotina da semana.",
-    "Planeje uma atividade diferente para os próximos dias.",
-    "Escolha uma tarefa parada e conclua apenas uma parte dela.",
-    "Faça uma lista de coisas que você gostaria de experimentar no próximo mês.",
-    "Crie espaço na agenda para algo novo, mesmo que simples.",
+    "Organiza uma pequena mudança na tua rotina da semana.",
+    "Planeja uma atividade diferente para os próximos dias.",
+    "Escolhe uma tarefa parada e conclui apenas uma parte dela.",
+    "Faz uma lista de coisas que tu gostaria de experimentar no próximo mês.",
+    "Cria espaço na agenda para algo novo, mesmo que simples.",
   ],
   "challenging|Tédio (sem vontade de nada, tudo parece igual)|Conexões": [
-    "Convide alguém para fazer algo diferente com você.",
-    "Retome contato com uma pessoa que você gosta e não fala há algum tempo.",
-    "Participe de um grupo, evento ou atividade coletiva que desperte curiosidade.",
-    "Tenha uma conversa sobre um assunto diferente do habitual.",
-    "Conheça melhor alguém fazendo perguntas que normalmente não faria.",
+    "Convida alguém para fazer algo diferente contigo.",
+    "Retoma contato com uma pessoa que tu gosta e não fala há algum tempo.",
+    "Participa de um grupo, evento ou atividade coletiva que desperte curiosidade.",
+    "Tem uma conversa sobre um assunto diferente do habitual.",
+    "Conhece melhor alguém fazendo perguntas que normalmente não faria.",
   ],
   "challenging|Tédio (sem vontade de nada, tudo parece igual)|Valor": [
-    "Relembre atividades que costumavam trazer prazer ou entusiasmo.",
-    "Pergunte-se: 'O que estou sentindo falta na minha vida hoje?'",
-    "Identifique algo que você gostaria de voltar a priorizar.",
-    "Reconheça interesses seus que ficaram esquecidos pela rotina.",
-    "Pergunte-se: 'O que eu faria hoje se não precisasse justificar para ninguém?'",
+    "Relembra atividades que costumavam trazer prazer ou entusiasmo.",
+    "Te pergunta: 'O que estou sentindo falta na minha vida hoje?'",
+    "Identifica algo que tu gostaria de voltar a priorizar.",
+    "Reconhece interesses teus que ficaram esquecidos pela rotina.",
+    "Te pergunta: 'O que eu faria hoje se não precisasse justificar para ninguém?'",
   ],
   "challenging|Tédio (sem vontade de nada, tudo parece igual)|Crescimento": [
-    "Aprenda algo novo por 10 minutos hoje.",
-    "Comece um projeto pequeno que desperte sua curiosidade.",
-    "Experimente uma atividade que sempre teve vontade de conhecer.",
-    "Escolha um desafio simples que tire você do automático.",
-    "Pergunte-se: 'O que eu gostaria de explorar mais nesta fase da minha vida?'",
+    "Aprende algo novo por 10 minutos hoje.",
+    "Começa um projeto pequeno que desperte tua curiosidade.",
+    "Experimenta uma atividade que sempre teve vontade de conhecer.",
+    "Escolhe um desafio simples que te tire do automático.",
+    "Te pergunta: 'O que eu gostaria de explorar mais nesta fase da minha vida?'",
   ],
 
   // ── SURPRESA ──
   "challenging|Surpresa|Corpo": [
-    "Faça três respirações lentas antes de tomar qualquer decisão.",
-    "Pare por alguns minutos e observe como seu corpo está reagindo.",
-    "Caminhe um pouco para organizar as ideias.",
-    "Beba água e desacelere o ritmo antes de continuar.",
-    "Alongue-se para reduzir a tensão gerada pela mudança inesperada.",
+    "Faz três respirações lentas antes de tomar qualquer decisão.",
+    "Para por alguns minutos e observa como teu corpo está reagindo.",
+    "Caminha um pouco para organizar as ideias.",
+    "Bebe água e desacelere o ritmo antes de continuar.",
+    "Te alonga para reduzir a tensão gerada pela mudança inesperada.",
   ],
   "challenging|Surpresa|Segurança": [
-    "Reúna mais informações antes de tirar conclusões.",
-    "Pergunte-se: 'O que eu sei de fato até agora?'",
-    "Evite tomar decisões importantes imediatamente.",
-    "Identifique o que continua igual, apesar da mudança.",
-    "Organize os próximos passos com base no que já está claro.",
+    "Reúne mais informações antes de tirar conclusões.",
+    "Te pergunta: 'O que eu sei de fato até agora?'",
+    "Evita tomar decisões importantes imediatamente.",
+    "Identifica o que continua igual, apesar da mudança.",
+    "Organiza os próximos passos com base no que já está claro.",
   ],
   "challenging|Surpresa|Conexões": [
-    "Compartilhe o que aconteceu com alguém de confiança.",
-    "Peça uma segunda perspectiva sobre a situação.",
-    "Converse com alguém que já passou por algo parecido.",
-    "Permita-se receber apoio enquanto processa a novidade.",
-    "Faça perguntas em vez de tentar entender tudo sozinha.",
+    "Compartilha o que aconteceu com alguém de confiança.",
+    "Pede uma segunda perspectiva sobre a situação.",
+    "Conversa com alguém que já passou por algo parecido.",
+    "Te permite receber apoio enquanto processa a novidade.",
+    "Faz perguntas em vez de tentar entender tudo sozinha.",
   ],
   "challenging|Surpresa|Valor": [
-    "Pergunte-se: 'O que essa situação revela sobre o que é importante para mim?'",
-    "Observe quais sentimentos surgem junto com a surpresa.",
-    "Lembre-se de outras mudanças que você conseguiu enfrentar.",
-    "Reconheça seus recursos pessoais para lidar com imprevistos.",
-    "Confie que você pode se adaptar mesmo sem ter todas as respostas agora.",
+    "Te pergunta: 'O que essa situação revela sobre o que é importante para mim?'",
+    "Observa quais sentimentos surgem junto com a surpresa.",
+    "Lembra de outras mudanças que tu conseguiu enfrentar.",
+    "Reconhece teus recursos pessoais para lidar com imprevistos.",
+    "Confia que tu pode se adaptar mesmo sem ter todas as respostas agora.",
   ],
   "challenging|Surpresa|Crescimento": [
-    "Procure identificar uma oportunidade escondida nessa mudança.",
-    "Experimente olhar a situação por um ângulo diferente.",
-    "Aprenda algo novo que possa ajudar neste momento.",
-    "Adapte seus planos sem abandonar seus objetivos principais.",
-    "Pergunte-se: 'O que esta experiência está me convidando a desenvolver?'",
+    "Procura identificar uma oportunidade escondida nessa mudança.",
+    "Experimenta olhar a situação por um ângulo diferente.",
+    "Aprende algo novo que possa ajudar neste momento.",
+    "Adapta teus planos sem abandonar teus objetivos principais.",
+    "Te pergunta: 'O que esta experiência está me convidando a desenvolver?'",
   ],
 
   // ══════════════════════════════════════════════════
@@ -3773,150 +3773,150 @@ const ACTIONS_MAP = {
 
   // ── CONFIANÇA ──
   "positive|Confiança|Corpo": [
-    "Faça uma atividade física que faça você se sentir forte e capaz.",
-    "Mantenha uma postura mais aberta ao caminhar e se movimentar.",
-    "Cuide da sua aparência de uma forma que aumente sua sensação de presença.",
-    "Escolha uma tarefa que você sabe fazer bem e conclua-a.",
-    "Perceba conscientemente como seu corpo reage quando você se sente segura.",
+    "Faz uma atividade física que faça ti se sentir forte e capaz.",
+    "Mantém uma postura mais aberta ao caminhar e se movimentar.",
+    "Cuida da tua aparência de uma forma que aumente tua sensação de presença.",
+    "Escolhe uma tarefa que tu sabe fazer bem e conclui ela.",
+    "Percebe conscientemente como teu corpo reage quando tu te sente segura.",
   ],
   "positive|Confiança|Segurança": [
-    "Relembre situações difíceis que você já conseguiu superar.",
-    "Faça uma lista dos recursos que possui hoje para lidar com desafios.",
-    "Organize os próximos passos de um objetivo importante.",
-    "Reconheça as decisões acertadas que tomou recentemente.",
-    "Confie mais no que você já sabe em vez de buscar mais respostas.",
+    "Relembra situações difíceis que tu já conseguiu superar.",
+    "Faz uma lista dos recursos que possui hoje para lidar com desafios.",
+    "Organiza os próximos passos de um objetivo importante.",
+    "Reconhece as decisões acertadas que tomou recentemente.",
+    "Confia mais no que tu já sabe em vez de buscar mais respostas.",
   ],
   "positive|Confiança|Conexões": [
-    "Compartilhe uma conquista com alguém importante para você.",
-    "Ofereça ajuda a alguém que esteja precisando.",
-    "Aproxime-se de pessoas que fortalecem sua melhor versão.",
-    "Reconheça a contribuição de alguém para sua trajetória.",
-    "Permita-se confiar um pouco mais em quem já demonstrou ser confiável.",
+    "Compartilha uma conquista com alguém importante pra ti.",
+    "Oferece ajuda a alguém que esteja precisando.",
+    "Te aproxima de pessoas que fortalecem tua melhor versão.",
+    "Reconhece a contribuição de alguém para tua trajetória.",
+    "Te permite confiar um pouco mais em quem já demonstrou ser confiável.",
   ],
   "positive|Confiança|Valor": [
-    "Liste três qualidades que você reconhece em si mesma.",
-    "Reconheça um progresso que costuma minimizar.",
-    "Lembre-se de uma situação em que agiu com coragem.",
-    "Valorize seu esforço, não apenas seus resultados.",
-    "Reforce para si mesma uma capacidade que já demonstrou várias vezes.",
+    "Lista três qualidades que tu reconhece em ti mesma.",
+    "Reconhece um progresso que costuma minimizar.",
+    "Lembra de uma situação em que agiu com coragem.",
+    "Valoriza teu esforço, não apenas teus resultados.",
+    "Reforça para ti mesma uma capacidade que já demonstrou várias vezes.",
   ],
   "positive|Confiança|Crescimento": [
-    "Dê um passo em direção a algo que você vem adiando.",
-    "Assuma um desafio um pouco maior do que faria normalmente.",
-    "Compartilhe uma ideia ou opinião que costuma guardar.",
-    "Experimente algo novo acreditando na sua capacidade de aprender.",
-    "Escolha uma meta que represente evolução para você nesta fase da vida.",
+    "Dá um passo em direção a algo que tu vem adiando.",
+    "Assume um desafio um pouco maior do que faria normalmente.",
+    "Compartilha uma ideia ou opinião que costuma guardar.",
+    "Experimenta algo novo acreditando na tua capacidade de aprender.",
+    "Escolhe uma meta que represente evolução pra ti nesta fase da vida.",
   ],
 
   // ── ALEGRIA ──
   "positive|Alegria|Corpo": [
-    "Faça algo que desperte prazer genuíno em você hoje.",
-    "Dance, caminhe ou movimente-se celebrando sua energia.",
-    "Passe alguns minutos ao ar livre apreciando o momento.",
-    "Saboreie uma refeição ou bebida sem pressa.",
-    "Permita-se descansar sem sentir culpa.",
+    "Faz algo que desperte prazer genuíno em ti hoje.",
+    "Dança, caminhe ou movimente-se celebrando tua energia.",
+    "Passa alguns minutos ao ar livre apreciando o momento.",
+    "Saboreia uma refeição ou bebida sem pressa.",
+    "Te permite descansar sem sentir culpa.",
   ],
   "positive|Alegria|Segurança": [
-    "Reconheça algo que está funcionando bem na sua vida.",
-    "Registre uma conquista recente para não esquecê-la.",
-    "Agradeça por algo concreto que aconteceu hoje.",
-    "Observe quais escolhas contribuíram para esse momento positivo.",
-    "Reserve um tempo para aproveitar o que já construiu.",
+    "Reconhece algo que está funcionando bem na tua vida.",
+    "Registra uma conquista recente para não esquecê-la.",
+    "Agradece por algo concreto que aconteceu hoje.",
+    "Observa quais escolhas contribuíram para esse momento positivo.",
+    "Reserva um tempo para aproveitar o que já construiu.",
   ],
   "positive|Alegria|Conexões": [
-    "Compartilhe uma boa notícia com alguém.",
-    "Demonstre carinho por uma pessoa importante para você.",
-    "Convide alguém para celebrar uma conquista, por menor que pareça.",
-    "Expresse gratidão a quem esteve ao seu lado.",
-    "Crie um momento agradável com pessoas que você gosta.",
+    "Compartilha uma boa notícia com alguém.",
+    "Demonstra carinho por uma pessoa importante pra ti.",
+    "Convida alguém para celebrar uma conquista, por menor que pareça.",
+    "Expressa gratidão a quem esteve ao teu lado.",
+    "Cria um momento agradável com pessoas que tu gosta.",
   ],
   "positive|Alegria|Valor": [
-    "Reconheça algo em você que merece ser celebrado.",
-    "Escreva uma coisa que você fez bem esta semana e que costuma minimizar.",
-    "Relembre uma conquista que representa quem você é.",
-    "Valorize o caminho percorrido até aqui.",
-    "Agradeça a si mesma por não ter desistido em momentos difíceis.",
+    "Reconhece algo em ti que merece ser celebrado.",
+    "Escreve uma coisa que tu fez bem esta semana e que costuma minimizar.",
+    "Relembra uma conquista que representa quem ti é.",
+    "Valoriza o caminho percorrido até aqui.",
+    "Agradece a ti mesma por não ter desistido em momentos difíceis.",
   ],
   "positive|Alegria|Crescimento": [
-    "Use essa energia para avançar em algo importante.",
-    "Experimente uma atividade nova que desperte entusiasmo.",
-    "Compartilhe o que aprendeu com alguém.",
-    "Invista tempo em algo que faça sua vida expandir.",
-    "Pergunte-se: 'Como posso levar mais disso para minha rotina?'",
+    "Usa essa energia para avançar em algo importante.",
+    "Experimenta uma atividade nova que desperte entusiasmo.",
+    "Compartilha o que aprendeu com alguém.",
+    "Investe tempo em algo que faça tua vida expandir.",
+    "Te pergunta: 'Como posso levar mais disso para minha rotina?'",
   ],
 
   // ══════════════════════════════════════════════════
   //  FALLBACKS GENÉRICOS POR NECESSIDADE
   // ══════════════════════════════════════════════════
   "fallback|positive|Corpo": [
-    "Reconheça em voz alta que seu corpo está bem — isso é conquista.",
-    "Continue a rotina que está funcionando, sem mudar nada hoje.",
-    "Agradeça ao seu corpo com um momento de prazer: banho demorado, alongamento, dança.",
-    "Durma cedo esta noite como forma de honrar o que construiu.",
-    "Prepare uma refeição que você ama, com calma e presença.",
+    "Reconhece em voz alta que teu corpo está bem — isso é conquista.",
+    "Continua a rotina que está funcionando, sem mudar nada hoje.",
+    "Agradece ao teu corpo com um momento de prazer: banho demorado, alongamento, dança.",
+    "Dorme cedo esta noite como forma de honrar o que construiu.",
+    "Prepara uma refeição que tu ama, com calma e presença.",
   ],
   "fallback|positive|Segurança": [
-    "Anote o que está te dando segurança agora — registrar fortalece.",
-    "Reforce a rotina que está te ancorando: não abandone o que funciona.",
-    "Compartilhe com alguém próximo o quanto você se sente estável.",
-    "Planeje o próximo passo com calma, aproveitando essa estabilidade.",
-    "Use esse momento para organizar algo que estava pendente.",
+    "Anota o que está te dando segurança agora — registrar fortalece.",
+    "Reforça a rotina que está te ancorando: não abandone o que funciona.",
+    "Compartilha com alguém próximo o quanto tu te sente estável.",
+    "Planeja o próximo passo com calma, aproveitando essa estabilidade.",
+    "Usa esse momento para organizar algo que estava pendente.",
   ],
   "fallback|positive|Conexões": [
-    "Mande uma mensagem para quem te fez sentir conectada.",
-    "Marque um encontro com essa pessoa em breve.",
-    "Escreva o que essa conexão significa para você.",
-    "Esteja presente de verdade na próxima conversa — sem celular, sem pressa.",
-    "Diga para essa pessoa o quanto ela importa para você.",
+    "Manda uma mensagem para quem te fez sentir conectada.",
+    "Marca um encontro com essa pessoa em breve.",
+    "Escreve o que essa conexão significa pra ti.",
+    "Fica presente de verdade na próxima conversa — sem celular, sem pressa.",
+    "Diz para essa pessoa o quanto ela importa pra ti.",
   ],
   "fallback|positive|Valor": [
-    "Escreva três coisas que você fez bem hoje — sem diminuir nenhuma.",
-    "Celebre o limite que você colocou ou a decisão que tomou.",
-    "Registre essa conquista para reler nos dias difíceis.",
-    "Faça algo só porque você gosta, sem justificar para ninguém.",
-    "Compartilhe essa conquista com alguém que torce por você.",
+    "Escreve três coisas que tu fez bem hoje — sem diminuir nenhuma.",
+    "Celebra o limite que tu colocou ou a decisão que tomou.",
+    "Registra essa conquista para reler nos dias difíceis.",
+    "Faz algo só porque tu gosta, sem justificar para ninguém.",
+    "Compartilha essa conquista com alguém que torce por ti.",
   ],
   "fallback|positive|Crescimento": [
-    "Registre o que te trouxe essa sensação de propósito.",
-    "Planeje mais do que te faz sentir assim — é isso que te move.",
-    "Compartilhe sua conquista com alguém de confiança.",
-    "Dê o próximo passo em algo que você vem construindo.",
-    "Agradeça a si mesma por estar em movimento.",
+    "Registra o que te trouxe essa sensação de propósito.",
+    "Planeja mais do que te faz sentir assim — é isso que te move.",
+    "Compartilha tua conquista com alguém de confiança.",
+    "Dá o próximo passo em algo que tu vem construindo.",
+    "Agradece a ti mesma por estar em movimento.",
   ],
   "fallback|challenging|Corpo": [
-    "Dê ao seu corpo o que ele está pedindo: descanso, água ou comida.",
-    "Faça uma caminhada curta para aliviar a tensão.",
-    "Tire alguns minutos de pausa, longe das telas.",
-    "Alongue o corpo com calma, prestando atenção na respiração.",
-    "Respire fundo algumas vezes até sentir o corpo desacelerar.",
+    "Dá ao teu corpo o que ele está pedindo: descanso, água ou comida.",
+    "Faz uma caminhada curta para aliviar a tensão.",
+    "Tira alguns minutos de pausa, longe das telas.",
+    "Alonga o corpo com calma, prestando atenção na respiração.",
+    "Respira fundo algumas vezes até sentir o corpo desacelerar.",
   ],
   "fallback|challenging|Segurança": [
-    "Liste o que está sob seu controle agora.",
-    "Organize apenas as próximas horas do seu dia.",
-    "Anote três coisas que continuam estáveis na sua vida.",
-    "Adie decisões importantes até se sentir mais calma.",
-    "Converse com alguém de confiança sobre o que sente.",
+    "Lista o que está sob teu controle agora.",
+    "Organiza apenas as próximas horas do teu dia.",
+    "Anota três coisas que continuam estáveis na tua vida.",
+    "Adia decisões importantes até se sentir mais calma.",
+    "Conversa com alguém de confiança sobre o que sente.",
   ],
   "fallback|challenging|Conexões": [
-    "Mande uma mensagem para alguém que te faz bem.",
-    "Compartilhe como você está se sentindo com alguém próximo.",
-    "Aceite companhia, mesmo que por alguns minutos.",
-    "Peça ajuda em vez de carregar tudo sozinha.",
-    "Lembre-se de quem costuma estar ao seu lado.",
+    "Manda uma mensagem para alguém que te faz bem.",
+    "Compartilha como tu tá se sentindo com alguém próximo.",
+    "Aceita companhia, mesmo que por alguns minutos.",
+    "Pede ajuda em vez de carregar tudo sozinha.",
+    "Lembra de quem costuma estar ao teu lado.",
   ],
   "fallback|challenging|Valor": [
-    "Fale consigo mesma como falaria com uma amiga querida.",
-    "Reconheça uma qualidade sua que continua presente.",
-    "Lembre-se de uma situação difícil que você atravessou.",
-    "Permita-se ser humana, sem exigir perfeição.",
-    "Relembre uma conquista sua que merece ser reconhecida.",
+    "Fala contigo mesma como falaria com uma amiga querida.",
+    "Reconhece uma qualidade tua que continua presente.",
+    "Lembra de uma situação difícil que tu atravessou.",
+    "Te permite ser humana, sem exigir perfeição.",
+    "Relembra uma conquista tua que merece ser reconhecida.",
   ],
   "fallback|challenging|Crescimento": [
-    "Dê um pequeno passo em direção a algo importante para você.",
-    "Retome por 10 minutos algo que dá sentido à sua vida.",
-    "Pergunte-se o que essa experiência está te mostrando.",
-    "Experimente algo diferente da sua rotina.",
-    "Escolha uma ação que te aproxime da vida que deseja.",
+    "Dá um pequeno passo em direção a algo importante pra ti.",
+    "Retoma por 10 minutos algo que dá sentido à tua vida.",
+    "Te pergunta o que essa experiência está te mostrando.",
+    "Experimenta algo diferente da tua rotina.",
+    "Escolhe uma ação que te aproxime da vida que deseja.",
   ]
 };
 
@@ -4004,102 +4004,102 @@ function clearStateCache() {
 // não muda. O que muda é só o texto, para exigir leitura atenta.
 const DIAG_GROUPS = [
   {
-    key: 'Corpo', icon: '🌿', label: 'Corpo',
+    key: 'Corpo', icon: '🌿', label: 'Descansar · Corpo',
     perguntas: [
       { pontoNao: true, variacoes: [
-        'Estou dormindo bem e acordando descansada?',
-        'Tenho conseguido pegar no sono sem ficar rolando na cama?',
-        'Acordo com disposição pra começar o dia?'
+        'Tu dormiu bem essa noite e acordou descansada?',
+        'Ontem tu pegou no sono sem ficar rolando na cama?',
+        'Hoje tu acordou com disposição pra começar o dia?'
       ]},
       { pontoNao: true, variacoes: [
-        'Meu corpo tem energia ao longo do dia?',
+        'Hoje teu corpo teve energia durante o dia?',
         'Chego no fim da tarde ainda com gás pra alguma coisa?',
-        'Consigo atravessar o dia sem sentir que estou arrastando o corpo?'
+        'Hoje tu passou o dia sem sentir que tava arrastando o corpo?'
       ]},
       { pontoNao: true, variacoes: [
-        'Estou me alimentando de um jeito que me faz bem?',
+        'Nas últimas 24h, tu comeu de um jeito que te fez bem?',
         'Tenho comido com calma, sem ser no automático?',
-        'Minhas refeições desses dias me deixaram bem depois?'
+        'Depois de comer, tu te sentiu bem?'
       ]}
     ]
   },
   {
-    key: 'Segurança', icon: '🔒', label: 'Segurança',
+    key: 'Segurança', icon: '🔒', label: 'Ter chão · Segurança',
     perguntas: [
       { pontoNao: true, variacoes: [
-        'Me sinto tranquila com minha situação financeira?',
+        'Tu tá tranquila com o teu dinheiro hoje?',
         'Consigo pensar nas contas do mês sem apertar o peito?',
         'Tenho alguma folga se aparecer um gasto que eu não esperava?'
       ]},
       { pontoNao: true, variacoes: [
-        'Dentro da minha casa consigo me sentir bem e estou tranquila, sem precisar estar sempre alerta?',
-        'Minha casa é um lugar onde eu consigo baixar a guarda?',
+        'Na tua casa, tu consegue relaxar sem ficar sempre alerta?',
+        'Tua casa é um lugar onde tu consegue baixar a guarda?',
         'Quando chego em casa, sinto que posso relaxar de verdade?'
       ]},
       { pontoNao: true, variacoes: [
-        'Consigo descansar sem aquela sensação de que algo vai desabar?',
+        'Hoje tu conseguiu descansar sem medo de que algo desabe?',
         'Consigo parar um pouco sem sentir que estou deixando algo desandar?',
-        'Meus dias têm passado sem aquela espera de que algo ruim vem aí?'
+        'Hoje tu passou o dia sem ficar esperando algo ruim?'
       ]}
     ]
   },
   {
-    key: 'Conexões', icon: '🤝', label: 'Conexões · Relacionamentos',
+    key: 'Conexões', icon: '🤝', label: 'Me sentir acompanhada · Conexões',
     perguntas: [
       { pontoNao: true, variacoes: [
-        'Tenho pessoas com quem posso ser eu mesma, sem me esconder?',
-        'Tem alguém pra quem eu contaria como estou de verdade, sem filtrar?',
+        'Tu tem alguém com quem tu pode ser tu mesma, sem te esconder?',
+        'Tem alguém pra quem tu contaria como tu tá de verdade?',
         'Alguém já me viu num dia ruim e continuou por perto?'
       ]},
       { pontoNao: true, variacoes: [
-        'Me sinto vista e ouvida pelas pessoas que importam para mim?',
-        'Quando eu falo, sinto que as pessoas próximas realmente escutam?',
-        'Alguém percebeu como eu estava esses dias sem eu precisar avisar?'
+        'Nas últimas 24h, tu te sentiu ouvida por quem importa pra ti?',
+        'Quando tu fala, as pessoas perto de ti escutam de verdade?',
+        'Alguém percebeu como tu tava sem tu precisar avisar?'
       ]},
       { pontoNao: true, variacoes: [
-        'Minhas relações me deixam animada e com energia?',
-        'Saio dos meus encontros me sentindo melhor do que quando cheguei?',
-        'Tem alguma convivência na minha semana que eu espero com vontade?'
+        'As pessoas com quem tu conviveu hoje te deixaram com energia?',
+        'Depois de estar com as pessoas, tu te sentiu melhor?',
+        'Tem algum encontro essa semana que tu tá esperando com vontade?'
       ]}
     ]
   },
   {
-    key: 'Valor', icon: '💛', label: 'Valor · Estima',
+    key: 'Valor', icon: '💛', label: 'Me sentir suficiente · Valor',
     perguntas: [
       { pontoNao: true, variacoes: [
-        'Falei comigo sem me criticar?',
-        'Tratei meus erros com a paciência que eu teria com uma amiga?',
-        'Consegui atravessar o dia sem me xingar por dentro?'
+        'Nas últimas 24h, tu falou contigo sem te criticar?',
+        'Tu tratou teus erros com a paciência que teria com uma amiga?',
+        'Tu passou o dia sem te xingar por dentro?'
       ]},
       { pontoNao: true, variacoes: [
-        'Estou segura comigo mesma e gosto de quem eu sou?',
-        'Gosto da pessoa que eu fui nesses últimos dias?',
-        'Consigo me olhar no espelho sem procurar defeito?'
+        'Hoje tu tá bem contigo e gosta de quem tu é?',
+        'Tu gosta da pessoa que tu foi hoje?',
+        'Tu consegue te olhar no espelho sem procurar defeito?'
       ]},
       { pontoNao: true, variacoes: [
-        'Consigo reconhecer minhas conquistas sem esperar a aprovação de outros?',
-        'Consigo dizer que fiz um bom trabalho mesmo que ninguém comente?',
-        'O que eu fiz esses dias valeu por si só, sem precisar de elogio?'
+        'Tu consegue reconhecer o que tu fez bem sem esperar aprovação dos outros?',
+        'Tu consegue dizer que fez um bom trabalho mesmo que ninguém comente?',
+        'O que tu fez hoje valeu por si só, sem precisar de elogio?'
       ]}
     ]
   },
   {
-    key: 'Crescimento', icon: '🌱', label: 'Crescimento · Propósito',
+    key: 'Crescimento', icon: '🌱', label: 'Ter sentido · Crescimento',
     perguntas: [
       { pontoNao: true, variacoes: [
-        'O que estou fazendo hoje conecta com quem quero ser?',
-        'Minha rotina de agora leva pra onde eu quero chegar?',
-        'Se eu seguisse vivendo assim por um ano, eu ficaria contente?'
+        'O que tu fez hoje combina com quem tu quer ser?',
+        'Tua rotina de hoje te leva pra onde tu quer chegar?',
+        'Se tu continuasse vivendo do jeito que viveu hoje, tu ficaria contente?'
       ]},
       { pontoNao: true, variacoes: [
-        'Sinto que estou caminhando para meus objetivos, mesmo que ainda não tenha alcançado?',
-        'Dei algum passo, mesmo pequeno, na direção do que importa pra mim?',
-        'Olhando alguns meses pra trás, consigo ver que saí do lugar?'
+        'Tu sente que tá caminhando pros teus objetivos, mesmo sem ter chegado ainda?',
+        'Hoje tu deu algum passo, mesmo pequeno, no que importa pra ti?',
+        'Tu sente que tá andando, mesmo que devagar, ou tá parada no mesmo lugar?'
       ]},
       { pontoNao: true, variacoes: [
-        'Tenho algo que me faz querer o dia de amanhã?',
+        'Tu tem algo que te faz querer o dia de amanhã?',
         'Tem alguma coisa nos próximos dias que eu espero com vontade?',
-        'Acordo com alguma curiosidade sobre o que vem?'
+        'Tu acorda curiosa com o que vem?'
       ]}
     ]
   }
@@ -4281,7 +4281,7 @@ function verificarRascunhoLanding() {
       <span style="font-size:22px;flex-shrink:0">📝</span>
       <div>
         <p style="font-size:12px;font-weight:600;color:#E8601A;font-family:'Poppins',sans-serif;margin-bottom:2px">Registro em andamento${emotionLabel}</p>
-        <p style="font-size:11px;color:var(--text-secondary);font-family:'Poppins',sans-serif;font-weight:300;line-height:1.5">Você tinha um registro em andamento. Clique em "Continuar" para retomar.</p>
+        <p style="font-size:11px;color:var(--text-secondary);font-family:'Poppins',sans-serif;font-weight:300;line-height:1.5">Tu tinha um registro em andamento. Toca em "Continuar" pra retomar.</p>
       </div>
     `;
     
@@ -4385,21 +4385,21 @@ function updateProgress() {
 // ── STEP RENDERERS ────────────────────────────────────
 function renderTone(c) {
   c.innerHTML = `
-    <p style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--orange);font-family:'Poppins',sans-serif;margin-bottom:8px;font-weight:500">Como estou hoje?</p>
-    <h2 class="card-title">De modo geral, como está sendo esse momento?</h2>
-    <p class="card-sub" style="margin-bottom:28px">Escolha o tom do seu registro de hoje.</p>
+    <p style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--orange);font-family:'Poppins',sans-serif;margin-bottom:8px;font-weight:500">Como tu tá agora?</p>
+    <h2 class="card-title">Como tu tá agora?</h2>
+    <p class="card-sub" style="margin-bottom:28px">Sem certo ou errado. Só escolhe o que parece contigo agora.</p>
     <button class="tone-btn" style="border-color:var(--green-mid);color:var(--green)" onclick="setMode('positive')">
       <span class="tone-icon">🌱</span>
       <div>
-        <div class="tone-label" style="color:var(--green)">Estou bem — quero celebrar isso</div>
-        <div class="tone-desc">Uma necessidade foi suprida e quero reconhecer</div>
+        <div class="tone-label" style="color:var(--green)">Tô bem — quero guardar esse momento</div>
+        <div class="tone-desc">Quero reconhecer o que tá bom</div>
       </div>
     </button>
     <button class="tone-btn" style="border-color:#F5A96E;color:var(--orange)" onclick="setMode('challenging')">
       <span class="tone-icon">🌊</span>
       <div>
-        <div class="tone-label" style="color:var(--orange)">Estou sentindo algo difícil</div>
-        <div class="tone-desc">Uma necessidade não foi atendida e quero entender</div>
+        <div class="tone-label" style="color:var(--orange)">Tô sentindo algo difícil — quero entender</div>
+        <div class="tone-desc">Quero entender o que tá acontecendo comigo</div>
       </div>
     </button>
   `;
@@ -4416,7 +4416,7 @@ function renderEvent(c) {
   c.innerHTML = `
     ${dot(1)}
     <h2 class="card-title">O que aconteceu?</h2>
-    <p class="card-sub">${isPos ? 'Descreva o momento ou situação que gerou esse sentimento bom.' : 'Descreva o momento que gerou esse sentimento.'}</p>
+    <p class="card-sub">${isPos ? 'Conta rapidinho o que aconteceu de bom.' : 'Conta rapidinho o que aconteceu.'}</p>
     <textarea id="ta-event" placeholder="${isPos ? 'Ex: Terminei um projeto importante, recebi um elogio, me conectei com alguém…' : 'Ex: Tive uma discussão, recebi uma notícia, fiquei sozinha…'}">${state.eventText}</textarea>
     ${navRow(0, 2, false)}
   `;
@@ -4427,7 +4427,7 @@ function renderBody(c) {
   const isPos = state.mode === 'positive';
   c.innerHTML = `
     ${dot(2)}
-    <h2 class="card-title">O que sinto no meu corpo?</h2>
+    <h2 class="card-title">Onde tu sente isso no corpo?</h2>
     <p class="card-sub">${isPos ? 'Leveza? Calor no peito? Energia? Relaxamento?' : 'Aperto no peito? Cansaço? Agitação? Vazio?'}</p>
     <textarea id="ta-body" placeholder="${isPos ? 'Ex: Sinto leveza, meus ombros estão relaxados, tenho energia…' : 'Ex: Sinto um nó no estômago, meus ombros estão tensos…'}">${state.bodyText}</textarea>
     ${navRow(1, 3, false)}
@@ -4449,8 +4449,7 @@ function renderEmotion(c) {
   c.innerHTML = `
     ${dot(3)}
     ${ferramenta}
-    <h2 class="card-title">Se eu tivesse que dar um nome a isso…</h2>
-    <p class="card-sub">Eu estou me sentindo:</p>
+    <h2 class="card-title">Qual palavra chega mais perto do que tu sente?</h2>
     <div class="emotion-grid">${grid}</div>
     <div class="nav-row">
       <button class="btn-back" onclick="goTo(2)">← Voltar</button>
@@ -4477,6 +4476,7 @@ function advanceFromEmotion() {
   render();
 }
 
+const NEED_FRASE = { Corpo:'Descansar / cuidar do corpo', 'Segurança':'Me sentir segura / ter chão', 'Conexões':'Conversar / me sentir acompanhada', Valor:'Me sentir suficiente / respeitada', Crescimento:'Me reencontrar / ter sentido' };
 // ── STEP 3.6 — Atalho de necessidade ─────────────────
 function renderNeedShortcut(c) {
   const isPos = state.mode === 'positive';
@@ -4493,7 +4493,8 @@ function renderNeedShortcut(c) {
         onclick="selectNeedShortcut('${nk}')">
         <span class="tone-icon" style="font-size:24px">${n.icon}</span>
         <div>
-          <div class="tone-label" style="color:${accent()};font-size:14px;margin-bottom:3px">${nk}</div>
+          <div class="tone-label" style="color:${accent()};font-size:15px;margin-bottom:3px">${NEED_FRASE[nk]}</div>
+          <div style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--text-tertiary);font-family:'Poppins',sans-serif;margin-bottom:4px">${nk}</div>
           <div class="tone-desc" style="line-height:1.5">${descMap[nk]}</div>
         </div>
       </button>`;
@@ -4501,22 +4502,22 @@ function renderNeedShortcut(c) {
 
   c.innerHTML = `
     ${dot(3)}
-    <h2 class="card-title">Você já sabe qual é a sua necessidade agora?</h2>
-    <p class="card-sub" style="margin-bottom:24px">Algumas pessoas já percebem direto o que precisam. Outras preferem responder algumas perguntas para descobrir.</p>
+    <h2 class="card-title">O que tu tá precisando agora?</h2>
+    <p class="card-sub" style="margin-bottom:24px">Se tu já sabe, escolhe direto. Se não sabe bem, responde umas perguntinhas rápidas que a gente descobre juntas.</p>
 
     <button class="tone-btn" style="border-color:${accent()};color:${accent()};margin-bottom:12px" onclick="irParaDiagnostico()">
       <span class="tone-icon">🔍</span>
       <div>
-        <div class="tone-label" style="color:${accent()}">Quero descobrir minha necessidade</div>
-        <div class="tone-desc">Respondo algumas perguntas rápidas para entender</div>
+        <div class="tone-label" style="color:${accent()}">Não sei bem — me ajuda a descobrir</div>
+        <div class="tone-desc">Respondo umas perguntinhas rápidas</div>
       </div>
     </button>
 
     <button class="tone-btn" id="shortcut-toggle-btn" style="border-color:var(--border-input);margin-bottom:12px" onclick="abrirNeedShortcut()">
       <span class="tone-icon">✅</span>
       <div>
-        <div class="tone-label" style="color:var(--text-primary)">Já sei qual é a minha necessidade</div>
-        <div class="tone-desc">Quero escolher diretamente e ir para as sugestões</div>
+        <div class="tone-label" style="color:var(--text-primary)">Já sei</div>
+        <div class="tone-desc">Escolho direto e vou pras sugestões</div>
       </div>
     </button>
 
@@ -4599,7 +4600,6 @@ function renderRefine(c) {
 
   c.innerHTML = `
     ${dot(3)}
-    <p style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:${accent()};font-family:'Poppins',sans-serif;font-weight:500;margin-bottom:8px">Refinando: ${em.name}</p>
     <h2 class="card-title">${r.question}</h2>
     <p class="card-sub" style="margin-bottom:24px;font-style:italic">${r.reflection}</p>
     ${optBtns}
@@ -4629,9 +4629,9 @@ function renderDiagIntro(c) {
   c.innerHTML = `
     <div style="text-align:center;padding:8px 0 16px">
       <span style="font-size:44px;display:block;margin-bottom:18px">🔍</span>
-      <p style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:${accent()};font-family:'Poppins',sans-serif;font-weight:500;margin-bottom:12px">Diagnóstico emocional</p>
-      <h2 class="card-title" style="text-align:center;font-size:20px">Agora vamos mapear o que essa emoção está revelando sobre você</h2>
-      <p class="card-sub" style="text-align:center;margin-top:10px;margin-bottom:28px">Responda com honestidade — não existe certo ou errado aqui. São <strong style="color:var(--text-primary)">5 blocos rápidos</strong> de perguntas e, ao final, você vai entender com mais clareza qual necessidade está em foco.</p>
+      <p style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:${accent()};font-family:'Poppins',sans-serif;font-weight:500;margin-bottom:12px">Descobrindo juntas</p>
+      <h2 class="card-title" style="text-align:center;font-size:20px">Vamos descobrir o que tu tá precisando</h2>
+      <p class="card-sub" style="text-align:center;margin-top:10px;margin-bottom:28px">Pensa nas últimas 24h e responde sim ou não, sem pensar muito. São <strong style="color:var(--text-primary)">5 grupinhos rápidos</strong> de perguntas. Não tem certo ou errado.</p>
     </div>
     <div class="nav-row">
       <button class="btn-back" onclick="goTo(${prevStep})">← Voltar</button>
@@ -4686,8 +4686,9 @@ function renderDiagGroup(c, groupIdx) {
   c.innerHTML = `
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
       <p style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:${accent()};font-family:'Poppins',sans-serif;font-weight:500">${g.icon} ${g.label}</p>
-      <p style="font-size:10px;color:var(--text-tertiary);font-family:'Poppins',sans-serif">Bloco ${groupIdx+1} de ${totalGroups}</p>
+      <p style="font-size:10px;color:var(--text-tertiary);font-family:'Poppins',sans-serif">Parte ${groupIdx+1} de ${totalGroups}</p>
     </div>
+    <p style="font-size:12px;color:var(--text-tertiary);font-family:'Poppins',sans-serif;margin-bottom:10px">Pensa nas últimas 24h</p>
     <div style="height:3px;background:rgba(255,255,255,0.07);border-radius:4px;margin-bottom:22px;overflow:hidden">
       <div style="height:100%;width:${((groupIdx+1)/totalGroups)*100}%;background:${accent()};border-radius:4px;transition:width 0.4s"></div>
     </div>
@@ -4695,7 +4696,7 @@ function renderDiagGroup(c, groupIdx) {
     <div class="nav-row" style="margin-top:8px" id="diag-nav-${groupIdx}">
       <button class="btn-back" onclick="goTo(${prevStep})">← Voltar</button>
       <button class="btn-next" id="diag-next-${groupIdx}" style="background:${accent()}" ${!allAnswered ? 'disabled' : ''} onclick="advanceDiag(${groupIdx}, ${nextStep})">
-        ${groupIdx < totalGroups-1 ? 'Próximo bloco →' : 'Ver resultado →'}
+        ${groupIdx < totalGroups-1 ? 'Próxima parte →' : 'Ver resultado →'}
       </button>
     </div>
   `;
@@ -4744,7 +4745,8 @@ function renderNeedChoice(c) {
         onclick="selectNeedChoice('${nk}')">
         <span class="tone-icon" style="font-size:26px">${n.icon}</span>
         <div>
-          <div class="tone-label" style="color:${accent()};font-size:15px;margin-bottom:4px">${nk}</div>
+          <div class="tone-label" style="color:${accent()};font-size:15px;margin-bottom:3px">${NEED_FRASE[nk]}</div>
+          <div style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--text-tertiary);font-family:'Poppins',sans-serif;margin-bottom:4px">${nk}</div>
           <div class="tone-desc" style="line-height:1.55">${descMap[nk]}</div>
         </div>
       </button>`;
@@ -4752,9 +4754,9 @@ function renderNeedChoice(c) {
 
   c.innerHTML = `
     ${dot(4)}
-    <p style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:${accent()};font-family:'Poppins',sans-serif;font-weight:500;margin-bottom:8px">Duas necessidades em destaque</p>
-    <h2 class="card-title">Duas coisas apareceram com a mesma força. Qual combina mais com o que você sente agora?</h2>
-    <p class="card-sub" style="margin-bottom:22px">Leia as duas com calma e escolha a que mais te representa neste momento.</p>
+    <p style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:${accent()};font-family:'Poppins',sans-serif;font-weight:500;margin-bottom:8px">Quase lá</p>
+    <h2 class="card-title">Duas coisas apareceram juntas. Qual combina mais contigo agora?</h2>
+    <p class="card-sub" style="margin-bottom:22px">Lê as duas com calma e escolhe a que mais parece contigo agora.</p>
     ${card(n1)}
     ${card(n2)}
     <div class="nav-row" style="margin-top:8px">
@@ -4814,13 +4816,13 @@ function renderNeed(c) {
   const msg = (NEED_MESSAGES[isPos ? 'positive' : 'challenging'] || {})[nk] || '';
 
   const celebrateField = isPos ? `
-    <p class="card-sub" style="margin-bottom:8px">O que tornou isso possível?</p>
+    <p class="card-sub" style="margin-bottom:8px">O que te fez bem agora?</p>
     <textarea id="ta-celebrate" placeholder="Ex: Eu me dediquei, confiei em mim, pedi ajuda, mantive minha rotina…">${state.celebrateText}</textarea>
   ` : '';
 
   const firstLabel = isPos
-    ? `<p class="card-sub" style="margin-bottom:8px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--text-tertiary)">Necessidade mais suprida agora ✨</p>`
-    : `<p class="card-sub" style="margin-bottom:8px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--text-tertiary)">Sua maior necessidade atual</p>`;
+    ? `<p class="card-sub" style="margin-bottom:8px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--text-tertiary)">O que te fez bem agora:</p>`
+    : `<p class="card-sub" style="margin-bottom:8px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--text-tertiary)">O que tu tá precisando agora:</p>`;
 
   // Mensagem acolhedora que identifica a necessidade e prepara para as ações
   const msgHtml = msg ? `
@@ -4862,24 +4864,24 @@ function renderPastReread(c) {
 
   c.innerHTML = `
     ${dot(4)}
-    <p style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:${accent()};font-family:'Poppins',sans-serif;font-weight:500;margin-bottom:8px">Você já passou por aqui</p>
-    <h2 class="card-title">Essa emoção e essa necessidade já apareceram juntas antes.</h2>
-    <p class="card-sub" style="margin-bottom:20px">Perceber esses padrões é uma forma poderosa de se conhecer — e de agir.</p>
+    <p style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:${accent()};font-family:'Poppins',sans-serif;font-weight:500;margin-bottom:8px">Tu já passou por aqui</p>
+    <h2 class="card-title">Isso já aconteceu contigo antes.</h2>
+    <p class="card-sub" style="margin-bottom:20px">Perceber o que se repete ajuda tu a te conhecer — e a agir diferente.</p>
 
     <div style="background:var(--diag-wrap-bg);border:1px solid var(--border-subtle);border-radius:14px;padding:18px 20px;margin-bottom:20px">
       <p style="font-size:13px;color:var(--text-secondary);font-family:'Poppins',sans-serif;font-weight:300;line-height:1.7;margin-bottom:10px">
-        ${e.date ? `Em <strong style="color:var(--text-primary);font-weight:500">${e.date}</strong>, você` : 'Você'} se sentiu assim e escolheu:
+        ${e.date ? `Em <strong style="color:var(--text-primary);font-weight:500">${e.date}</strong>, tu` : 'Tu'} se sentiu assim e escolheu:
       </p>
       <p style="font-size:15px;color:var(--text-primary);font-family:'Lora',serif;line-height:1.5;margin-bottom:12px">"${e.action}"</p>
       <p style="font-size:12px;color:var(--text-secondary);font-family:'Poppins',sans-serif;font-weight:300">
-        Você avaliou essa ação com ${estrelas} <strong style="color:var(--text-primary)">${e.rating}/5</strong>
+        Tu avaliou esse cuidado com ${estrelas} <strong style="color:var(--text-primary)">${e.rating}/5</strong>
       </p>
     </div>
 
-    <p class="card-sub" style="margin-bottom:14px">Gostaria de repetir essa ação ou tentar outra?</p>
+    <p class="card-sub" style="margin-bottom:14px">Quer repetir o que tu fez daquela vez, ou tentar outra coisa?</p>
 
     <button class="btn-finish" style="background:${accent()};margin-bottom:10px" onclick="repetirAcaoPassada()">
-      Repetir essa ação
+      Repetir o que eu fiz
     </button>
     <button class="action-btn" style="text-align:center" onclick="goTo(6)">
       Quero escolher outra
@@ -4958,7 +4960,7 @@ function renderAction(c) {
         ${badgeComunidade(nk2, a)}
       </button>
     `).join('');
-    const label2 = isPos ? `${n2.icon} Para celebrar ${nk2}` : `${n2.icon} Para ${nk2}`;
+    const label2 = isPos ? `${n2.icon} Pra celebrar também: ${NEED_FRASE[nk2].toLowerCase()}` : `${n2.icon} Pra ${NEED_FRASE[nk2].toLowerCase()} também:`;
     secondActionsHtml = `
       <p class="card-sub" style="margin-top:18px;margin-bottom:8px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--text-tertiary)">${label2}</p>
       ${btns2}
@@ -4969,19 +4971,19 @@ function renderAction(c) {
     ${dot(5)}
     <h2 class="card-title">O que posso fazer hoje por mim?</h2>
     <p class="card-sub">${isPos
-      ? 'Uma ação pequena para honrar e prolongar esse momento.'
-      : 'Uma ação pequena e concreta que cuida dessa necessidade.'
+      ? 'Um cuidado pequeno pra guardar esse momento bom.'
+      : 'Um cuidado pequeno e concreto pra ti hoje.'
     }</p>
     ${btns}
     ${secondActionsHtml}
-    <p class="card-sub" style="margin-top:14px;margin-bottom:6px">Ou escreva a sua:</p>
+    <p class="card-sub" style="margin-top:14px;margin-bottom:6px">Ou escreve a tua:</p>
     <textarea id="ta-action" placeholder="Hoje eu vou…" style="min-height:60px">${state.customAction}</textarea>
 
     <button class="btn-finish" id="btn-next-action" style="background:${accent()};margin-top:20px" onclick="goTo(6.5)">
       Próximo →
     </button>
     <p id="action-hint" style="font-size:11px;color:var(--text-tertiary);font-family:'Poppins',sans-serif;text-align:center;margin-top:6px;margin-bottom:4px">
-      Escolha ou escreva uma ação para continuar
+      Escolhe ou escreve um cuidado pra continuar
     </p>
     <div class="nav-row" style="margin-top:6px">
       <button class="btn-back" onclick="goTo(5)">← Voltar</button>
@@ -5022,8 +5024,8 @@ function renderGratidao(c) {
 
   c.innerHTML = `
     ${dot(5)}
-    <h2 class="card-title">Gratidão</h2>
-    <p class="card-sub" style="margin-bottom:16px;font-style:italic">Como último passo do seu reset, anote 3 coisas específicas pelas quais você é grata hoje. Quanto mais específica, mais poderoso.</p>
+    <h2 class="card-title">Pra fechar: 3 coisas boas de hoje</h2>
+    <p class="card-sub" style="margin-bottom:16px;font-style:italic">Escreve 3 coisas pelas quais tu é grata hoje. Pode ser coisa pequena.</p>
     <textarea id="ta-grat-1" class="ta-grat" placeholder="1. Sou grata por…" style="min-height:52px;margin-bottom:8px">${g[0]}</textarea>
     <textarea id="ta-grat-2" class="ta-grat" placeholder="2. Sou grata por…" style="min-height:52px;margin-bottom:8px">${g[1]}</textarea>
     <textarea id="ta-grat-3" class="ta-grat" placeholder="3. Sou grata por…" style="min-height:52px;margin-bottom:0">${g[2]}</textarea>
@@ -5032,7 +5034,7 @@ function renderGratidao(c) {
       ${isPos ? 'Celebrar esse momento ✨' : 'Registrar e cuidar de mim →'}
     </button>
     <p id="finish-hint" style="font-size:11px;color:var(--text-tertiary);font-family:'Poppins',sans-serif;text-align:center;margin-top:6px;margin-bottom:4px">
-      Preencha as 3 gratidões para finalizar
+      Escreve as 3 pra finalizar
     </p>
     <div class="nav-row" style="margin-top:6px">
       <button class="btn-back" onclick="goTo(6)">← Voltar</button>
@@ -5068,8 +5070,8 @@ function checarGratidoes() {
   btn.style.cursor  = ok ? 'pointer' : 'not-allowed';
   if (hint) {
     hint.style.display = ok ? 'none' : 'block';
-    hint.textContent = temGratidoes ? 'Volte e escolha uma ação para finalizar'
-      : 'Preencha as 3 gratidões para finalizar';
+    hint.textContent = temGratidoes ? 'Volta e escolhe um cuidado pra finalizar'
+      : 'Escreve as 3 pra finalizar';
   }
 }
 
@@ -5161,20 +5163,20 @@ function renderComplete(c) {
   const bg = isPos ? '#EBF2E8' : '#FAE0D0';
 
   const secondNeedLine = (!isPos && nk2)
-    ? `<p class="summary-row"><strong>2ª necessidade:</strong> ${nk2}</p>`
+    ? `<p class="summary-row"><strong>Também apareceu:</strong> ${NEED_FRASE[nk2]} <span style="color:var(--text-tertiary)">(${nk2})</span></p>`
     : '';
 
   c.innerHTML = `
     <span class="complete-icon">${isPos ? '🌟' : '🌱'}</span>
-    <h2 class="complete-title" style="color:${accent()}">${isPos ? 'Que bom que você parou para celebrar!' : 'Obrigada por cuidar de você.'}</h2>
+    <h2 class="complete-title" style="color:${accent()}">${isPos ? 'Que bom que tu parou pra celebrar! 🧡' : 'Obrigada por cuidar de ti. 🧡'}</h2>
     <p class="complete-text">${isPos
-      ? 'Reconhecer o que está bem é tão importante quanto entender o que dói. Você merece esse momento.'
-      : 'Você deu nome ao que sente e escolheu uma ação de cuidado. Isso já é muito.'
+      ? 'Reconhecer o que tá bem é tão importante quanto entender o que dói. Tu merece esse momento.'
+      : 'Tu deu nome ao que sente e escolheu um cuidado pra ti. Isso já é muito.'
     }</p>
     <div class="summary-box" style="background:${bg}">
-      <p class="summary-label">Seu registro</p>
-      <p class="summary-row"><strong>Emoção:</strong> ${state.emotion}</p>
-      <p class="summary-row"><strong>1ª necessidade ${isPos?'suprida':'identificada'}:</strong> ${nk}</p>
+      <p class="summary-label">Teu registro</p>
+      <p class="summary-row"><strong>O que tu sentiu:</strong> ${state.emotion}</p>
+      <p class="summary-row"><strong>${isPos?'O que te fez bem':'O que tu precisava'}:</strong> ${NEED_FRASE[nk]} <span style="color:var(--text-tertiary)">(${nk})</span></p>
       ${secondNeedLine}
       <p class="summary-row" style="margin:0"><strong>Hoje eu vou:</strong> ${finalAction}</p>
     </div>
@@ -5184,8 +5186,8 @@ ${(() => {
     const bloqueado = ultimo && ultimo.action && (ultimo.rating === null || ultimo.rating === undefined);
     if (bloqueado) {
       return `<div style="background:rgba(232,96,26,0.1);border:1.5px solid rgba(232,96,26,0.3);border-radius:14px;padding:16px 18px;margin-bottom:12px;text-align:center">
-        <p style="font-size:13px;color:#E8601A;font-family:'Poppins',sans-serif;font-weight:500;margin-bottom:4px">Avalie sua ação primeiro ⭐</p>
-        <p style="font-size:12px;color:var(--text-secondary);font-family:'Poppins',sans-serif;font-weight:300">Vá em Minha semana e dê uma nota antes de fazer um novo registro.</p>
+        <p style="font-size:13px;color:#E8601A;font-family:'Poppins',sans-serif;font-weight:500;margin-bottom:4px">Avalia teu cuidado primeiro ⭐</p>
+        <p style="font-size:12px;color:var(--text-secondary);font-family:'Poppins',sans-serif;font-weight:300">Vai em Minha semana e dá uma nota antes de fazer um novo registro.</p>
       </div>
       <button class="btn-restart" style="border-color:var(--border-subtle);color:var(--text-tertiary);cursor:not-allowed" disabled>
         Novo registro
