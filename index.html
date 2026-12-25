@@ -6682,11 +6682,24 @@ let rodaAnguloAtual = 0;
 
 // ── NAVEGAÇÃO ────────────────────────────────────────
 
-function abrirRodaDaVida() {
-  // Verifica se já tem roda preenchida (nos últimos 15 dias)
-  const token = sessionStorage.getItem('re-token');
-  if (!token) return;
+// Rodas guardadas neste aparelho (acesso pelo Google, sem código antigo):
+// o login novo grava re-auth/re-email, mas não o re-token que a Roda
+// exigia — por isso ela não abria pra quem tem acesso.
+function chaveRodasLocais() {
+  const id = (sessionStorage.getItem('re-email') || 'google').toLowerCase();
+  return 're-rodas-local-' + id;
+}
+function lerRodasLocais() {
+  try {
+    const rodas = JSON.parse(localStorage.getItem(chaveRodasLocais()) || '[]');
+    return Array.isArray(rodas) ? rodas : [];
+  } catch(e) { return []; }
+}
+function gravarRodasLocais(rodas) {
+  try { localStorage.setItem(chaveRodasLocais(), JSON.stringify(rodas)); } catch(e) {}
+}
 
+function abrirRodaDaVida() {
   // Tenta carregar rodas salvas antes de decidir o fluxo
   carregarRodasDaVida().then(rodas => {
     const rodaAtiva = rodas ? rodas.find(r => r.correcao !== 'corrigida') : null;
@@ -6703,6 +6716,12 @@ function abrirRodaDaVida() {
       }
     }
     // Sem roda ativa ou já passou 15 dias → novo preenchimento
+    rodaNotas = {};
+    rodaPilarAtual = 0;
+    document.getElementById('screen-landing').classList.remove('active');
+    document.getElementById('screen-roda-intro').classList.add('active');
+  }).catch(() => {
+    // Nunca deixar o clique sem resposta: abre a intro mesmo assim
     rodaNotas = {};
     rodaPilarAtual = 0;
     document.getElementById('screen-landing').classList.remove('active');
@@ -6836,7 +6855,30 @@ function finalizarPreenchimentoRoda() {
 
 async function salvarRodaConfirmada() {
   const token = sessionStorage.getItem('re-token');
-  if (!token) return;
+  if (!token) {
+    // Acesso pelo Google: guarda a roda neste aparelho
+    const agora = new Date();
+    const meses = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+    const nova = {
+      id: 'local-' + agora.getTime(),
+      dataHora: agora.toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }),
+      dia: String(agora.getDate()).padStart(2, '0'),
+      mes: meses[agora.getMonth()],
+      ano: agora.getFullYear(),
+      ...rodaNotas,
+      compromisso: '',
+      correcao: ''
+    };
+    const rodas = lerRodasLocais().map(r => ({ ...r, correcao: 'corrigida' }));
+    rodas.unshift(nova);
+    gravarRodasLocais(rodas);
+    rodaAtualId = nova.id;
+    rodaAtualNotas = { ...rodaNotas };
+    rodaAtualDataHora = nova.dataHora;
+    rodaPendente = false;
+    mostrarResultadoRoda(null, 0);
+    return;
+  }
   const btn = document.getElementById('btn-roda-salvar');
   if (btn) { btn.disabled = true; btn.textContent = 'Salvando...'; }
   try {
@@ -6991,7 +7033,13 @@ async function salvarCompromissoRoda() {
 
   renderCompromissoRoda(texto); // mostra imediatamente
 
-  if (!token || !rodaAtualId) return;
+  if (!rodaAtualId) return;
+  if (!token) {
+    // Acesso pelo Google: compromisso fica junto da roda neste aparelho
+    gravarRodasLocais(lerRodasLocais().map(r =>
+      r.id === rodaAtualId ? { ...r, compromisso: textoCod } : r));
+    return;
+  }
   try {
     await fetch(APPS_SCRIPT_URL, {
       method: 'POST',
@@ -7007,9 +7055,6 @@ async function abrirHistoricoRodas() {
 
   const cont = document.getElementById('roda-historico-conteudo');
   cont.innerHTML = '<p style="font-size:13px;color:var(--text-tertiary);font-family:\'Poppins\',sans-serif;padding:20px 0;">Carregando...</p>';
-
-  const token = sessionStorage.getItem('re-token');
-  if (!token) return;
 
   const rodas = await carregarRodasDaVida();
   if (!rodas || rodas.length === 0) {
@@ -7059,14 +7104,16 @@ function fecharHistoricoRodas() {
 // ── CARREGAR RODAS DO SHEETS ─────────────────────────
 async function carregarRodasDaVida() {
   const token = sessionStorage.getItem('re-token');
-  if (!token) return null;
-  try {
-    const url = `${APPS_SCRIPT_URL}?acao=getRodasDaVida&token=${encodeURIComponent(token)}`;
-    const res  = await fetch(url);
-    const data = await res.json();
-    if (data.ok) return data.rodas || [];
-  } catch(e) {}
-  return null;
+  if (token) {
+    try {
+      const url = `${APPS_SCRIPT_URL}?acao=getRodasDaVida&token=${encodeURIComponent(token)}`;
+      const res  = await fetch(url);
+      const data = await res.json();
+      if (data.ok) return data.rodas || [];
+    } catch(e) {}
+  }
+  // Sem código antigo (acesso pelo Google) ou sem rede: rodas deste aparelho
+  return lerRodasLocais();
 }
 
 // ── HELPERS ──────────────────────────────────────────
