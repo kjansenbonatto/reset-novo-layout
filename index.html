@@ -7903,6 +7903,33 @@ window.entrarComGoogle = async function(){
 
 window.sairFirebase = function(){ return signOut(auth); };
 
+// ── MINHAS MEMÓRIAS NA CONTA (teste só pra Kamila) ──
+// Guarda texto + foto + áudio no Firestore, na coleção
+// memorias/{email}/anotacoes. Só o e-mail dela usa por enquanto;
+// as outras mulheres continuam guardando no aparelho.
+import { collection, getDocs, deleteDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const MEMORIAS_EMAIL_TESTE = 'kjansenbonatto@gmail.com';
+window.__memoriasEmail = function(){
+  const email = (sessionStorage.getItem('re-email') || '').trim().toLowerCase();
+  return email === MEMORIAS_EMAIL_TESTE ? email : null;
+};
+window.__memoriasListar = async function(){
+  const email = window.__memoriasEmail(); if (!email) return null;
+  const q = query(collection(db, 'memorias', email, 'anotacoes'), orderBy('criadoEm', 'desc'));
+  const snap = await getDocs(q);
+  return snap.docs.map(function(d){ const a = d.data(); a.id = d.id; return a; });
+};
+window.__memoriasGuardar = async function(anotacao){
+  const email = window.__memoriasEmail(); if (!email) return false;
+  await setDoc(doc(db, 'memorias', email, 'anotacoes', anotacao.id), anotacao);
+  return true;
+};
+window.__memoriasApagar = async function(id){
+  const email = window.__memoriasEmail(); if (!email) return false;
+  await deleteDoc(doc(db, 'memorias', email, 'anotacoes', id));
+  return true;
+};
+
 getRedirectResult(auth).catch(function(){});
 
 let conferindoAcesso = false;
@@ -8361,7 +8388,21 @@ function diarioOperacao(modo, fn){
     });
   });
 }
+function diarioNaConta(){
+  try { return !!(window.__memoriasEmail && window.__memoriasEmail()); } catch(_){ return false; }
+}
 function diarioListar(){
+  if (diarioNaConta() && window.__memoriasListar) {
+    return window.__memoriasListar().then(function(todas){
+      diarioCache = (todas || []).sort(function(a, b){ return b.criadoEm < a.criadoEm ? -1 : 1; });
+      return diarioCache;
+    }).catch(function(){
+      return diarioOperacao('readonly', function(loja){ return loja.getAll(); }).then(function(todas){
+        diarioCache = (todas || []).sort(function(a, b){ return b.criadoEm < a.criadoEm ? -1 : 1; });
+        return diarioCache;
+      });
+    });
+  }
   return diarioOperacao('readonly', function(loja){ return loja.getAll(); }).then(function(todas){
     diarioCache = (todas || []).sort(function(a, b){ return b.criadoEm < a.criadoEm ? -1 : 1; });
     return diarioCache;
@@ -8416,11 +8457,13 @@ function renderMeuDiario(){
             ? '<video class="md-midia" src="' + diarioMidiaTemp.url + '" controls playsinline></video>'
             : '<audio class="md-audio" src="' + diarioMidiaTemp.url + '" controls></audio>') +
           '<button class="md-foto-remover" onclick="diarioRemoverMidia()">Tirar esse ' + (diarioMidiaTemp.tipo === 'video' ? 'vídeo' : 'áudio') + '</button>'
-        : '<label class="md-foto-btn" for="md-midia-input">🎧 Adicionar um áudio ou vídeo</label>') +
-      '<input type="file" id="md-midia-input" accept="audio/*,video/*" style="display:none" onchange="diarioMidiaEscolhida(this)">' +
+        : '<label class="md-foto-btn" for="md-midia-input">🎧 Adicionar um áudio</label>') +
+      '<input type="file" id="md-midia-input" accept="audio/*" style="display:none" onchange="diarioMidiaEscolhida(this)">' +
       '<p class="md-erro" id="md-erro"></p>' +
       '<button class="md-escrever" id="md-salvar-btn" onclick="diarioSalvar()">Guardar nas minhas memórias 🧡</button>' +
-      '<div class="md-aviso">Fica guardado <strong>neste celular</strong>. Se tu trocar de aparelho ou apagar o aplicativo, as memórias se perdem.</div>';
+      (diarioNaConta()
+        ? '<div class="md-aviso">Fica guardado <strong>na tua conta</strong> 🧡 — mesmo se tu trocar de aparelho, tuas memórias continuam aqui.</div>'
+        : '<div class="md-aviso">Fica guardado <strong>neste celular</strong>. Se tu trocar de aparelho ou apagar o aplicativo, as memórias se perdem.</div>');
   } else if (diarioEtapa === 'ler') {
     var anotacao = (diarioCache || []).filter(function(a){ return a.id === diarioAtualId; })[0];
     if (!anotacao) {
@@ -8431,7 +8474,7 @@ function renderMeuDiario(){
         '<p class="md-rotulo">Minhas Memórias 🧡</p>' +
         '<p class="md-data">' + diarioDataBonita(anotacao.criadoEm) + '</p>' +
         (anotacao.foto ? '<img class="md-foto-grande" src="' + anotacao.foto + '" alt="Foto do momento">' : '') +
-        (anotacao.midia ? (anotacao.midiaTipo === 'video'
+        (diarioTemMidia(anotacao) ? (anotacao.midiaTipo === 'video'
           ? '<video class="md-midia" src="' + diarioUrlMidia(anotacao) + '" controls playsinline></video>'
           : '<audio class="md-audio" src="' + diarioUrlMidia(anotacao) + '" controls></audio>') : '') +
         (anotacao.texto ? '<p class="md-leitura">' + diarioEscapar(anotacao.texto) + '</p>' : '') +
@@ -8448,7 +8491,7 @@ function renderMeuDiario(){
         var trecho = a.texto ? (a.texto.length > 220 ? a.texto.slice(0, 220) + '…' : a.texto) : '';
         return '<button class="md-item" onclick="diarioAbrir(\'' + a.id + '\')">' +
           (a.foto ? '<img src="' + a.foto + '" alt="Foto do momento">' : '') +
-          (a.midia ? '<span class="md-selo">' + (a.midiaTipo === 'video' ? '🎬 Vídeo guardado' : '🎧 Áudio guardado') + '</span>' : '') +
+          (diarioTemMidia(a) ? '<span class="md-selo">' + (a.midiaTipo === 'video' ? '🎬 Vídeo guardado' : '🎧 Áudio guardado') + '</span>' : '') +
           '<span class="md-item-data">' + diarioDataBonita(a.criadoEm) + '</span>' +
           (trecho ? '<span class="md-item-texto">' + diarioEscapar(trecho) + '</span>' : '') +
           '</button>';
@@ -8457,10 +8500,12 @@ function renderMeuDiario(){
     corpo.innerHTML =
       '<p class="md-rotulo">Pra ti, no teu ritmo 🧡</p>' +
       '<h2 class="md-titulo">Minhas <em>Memórias</em></h2>' +
-      '<p class="md-texto">Escreve do teu jeito, sem se preocupar com gramática nem com escrever bonito — só tu lê. Guarda uma foto, um áudio ou um vídeo curto do momento, se quiser, e volta depois pra reler e enxergar o que se repete em ti. Não é compromisso: escreve quando tiver vontade e retoma de onde parou.</p>' +
+      '<p class="md-texto">Escreve do teu jeito, sem se preocupar com gramática nem com escrever bonito — só tu lê. Guarda uma foto ou um áudio do momento, se quiser, e volta depois pra reler e enxergar o que se repete em ti. Não é compromisso: escreve quando tiver vontade e retoma de onde parou.</p>' +
       '<button class="md-escrever" onclick="diarioNova()">✍️ Escrever agora</button>' +
       lista +
-      '<div class="md-aviso" style="margin-top:20px">Tuas memórias ficam guardadas <strong>neste celular</strong>. Se tu trocar de aparelho ou apagar o aplicativo, elas se perdem.</div>';
+      (diarioNaConta()
+        ? '<div class="md-aviso" style="margin-top:20px">Tuas memórias ficam guardadas <strong>na tua conta</strong> 🧡 — mesmo se tu trocar de aparelho, elas continuam aqui.</div>'
+        : '<div class="md-aviso" style="margin-top:20px">Tuas memórias ficam guardadas <strong>neste celular</strong>. Se tu trocar de aparelho ou apagar o aplicativo, elas se perdem.</div>');
   }
   if (window.__reAgendarSync) window.__reAgendarSync();
 }
@@ -8508,9 +8553,11 @@ function diarioFotoEscolhida(input){
   img.src = url;
 }
 function diarioUrlMidia(anotacao){
+  if (anotacao.midiaUrl) return anotacao.midiaUrl;
   if (!anotacao._urlMidia) anotacao._urlMidia = URL.createObjectURL(anotacao.midia);
   return anotacao._urlMidia;
 }
+function diarioTemMidia(a){ return !!(a && (a.midia || a.midiaUrl)); }
 function diarioRemoverMidia(){
   diarioMidiaTemp = null;
   renderMeuDiario();
@@ -8519,21 +8566,16 @@ function diarioMidiaEscolhida(input){
   var arquivo = input.files && input.files[0];
   if (!arquivo) return;
   var erro = document.getElementById('md-erro');
-  var tipo = arquivo.type.indexOf('video') === 0 ? 'video' : (arquivo.type.indexOf('audio') === 0 ? 'audio' : null);
-  if (!tipo) { if (erro) erro.textContent = 'Esse arquivo não é áudio nem vídeo. Tenta outro?'; return; }
-  if (arquivo.size > 25 * 1024 * 1024) {
-    if (erro) erro.textContent = 'Esse arquivo é muito pesado pra guardar no celular. Escolhe um menor?';
+  var tipo = arquivo.type.indexOf('audio') === 0 ? 'audio' : null;
+  if (!tipo) { if (erro) erro.textContent = 'Aqui dá pra guardar foto e áudio. Vídeo não entra nas memórias. 🧡'; return; }
+  if (arquivo.size > 700 * 1024) {
+    if (erro) erro.textContent = 'Esse áudio é muito pesado pra guardar. Escolhe um mais curto?';
     return;
   }
   var url = URL.createObjectURL(arquivo);
   var el = document.createElement(tipo);
   el.preload = 'metadata';
   el.onloadedmetadata = function(){
-    if (tipo === 'video' && el.duration > 31) {
-      URL.revokeObjectURL(url);
-      if (erro) erro.textContent = 'Esse vídeo tem mais de 30 segundos. Pra não encher teu celular, escolhe um vídeo mais curto?';
-      return;
-    }
     diarioMidiaTemp = { tipo: tipo, blob: arquivo, url: url };
     renderMeuDiario();
   };
@@ -8548,7 +8590,7 @@ function diarioSalvar(){
   var texto = campo ? campo.value.trim() : '';
   var erro = document.getElementById('md-erro');
   if (!texto && !diarioFotoTemp && !diarioMidiaTemp) {
-    if (erro) erro.textContent = 'Escreve alguma coisa ou adiciona uma foto, áudio ou vídeo pra guardar. 🧡';
+    if (erro) erro.textContent = 'Escreve alguma coisa ou adiciona uma foto ou um áudio pra guardar. 🧡';
     return;
   }
   var btn = document.getElementById('md-salvar-btn');
@@ -8561,19 +8603,55 @@ function diarioSalvar(){
     midia: diarioMidiaTemp ? diarioMidiaTemp.blob : null,
     midiaTipo: diarioMidiaTemp ? diarioMidiaTemp.tipo : null
   };
-  diarioOperacao('readwrite', function(loja){ return loja.put(anotacao); }).then(function(){
+  function diarioGuardou(){
     diarioRascunho('');
     diarioFotoTemp = null; diarioMidiaTemp = null;
     diarioCache = [anotacao].concat(diarioCache || []);
     diarioEtapa = 'ler'; diarioAtualId = anotacao.id;
     renderMeuDiario(); window.scrollTo(0, 0);
-  }).catch(function(){
+  }
+  function diarioFalhou(msg){
     if (btn) { btn.disabled = false; btn.textContent = 'Guardar nas minhas memórias 🧡'; }
-    if (erro) erro.textContent = 'Não consegui guardar agora — pode ser falta de espaço no celular. Tenta de novo?';
+    if (erro) erro.textContent = msg;
+  }
+  if (diarioNaConta() && window.__memoriasGuardar) {
+    // Na conta: áudio vira texto (dataURL) pra caber no banco
+    var guardarNaConta = function(midiaUrl){
+      var naConta = {
+        id: anotacao.id, criadoEm: anotacao.criadoEm, texto: anotacao.texto,
+        foto: anotacao.foto, midiaUrl: midiaUrl || null, midiaTipo: anotacao.midiaTipo
+      };
+      window.__memoriasGuardar(naConta).then(function(){
+        anotacao.midiaUrl = naConta.midiaUrl;
+        diarioGuardou();
+      }).catch(function(){
+        diarioFalhou('Não consegui guardar na tua conta agora — confere a internet e tenta de novo?');
+      });
+    };
+    if (anotacao.midia) {
+      var leitor = new FileReader();
+      leitor.onload = function(){ guardarNaConta(leitor.result); };
+      leitor.onerror = function(){ diarioFalhou('Não consegui ler esse áudio. Tenta outro?'); };
+      leitor.readAsDataURL(anotacao.midia);
+    } else {
+      guardarNaConta(null);
+    }
+    return;
+  }
+  diarioOperacao('readwrite', function(loja){ return loja.put(anotacao); }).then(diarioGuardou).catch(function(){
+    diarioFalhou('Não consegui guardar agora — pode ser falta de espaço no celular. Tenta de novo?');
   });
 }
 function diarioApagar(id){
   if (!confirm('Apagar esta memória? Não tem como recuperar.')) return;
+  if (diarioNaConta() && window.__memoriasApagar) {
+    window.__memoriasApagar(id).then(function(){
+      diarioCache = (diarioCache || []).filter(function(a){ return a.id !== id; });
+      diarioEtapa = 'lista'; diarioAtualId = null;
+      renderMeuDiario(); window.scrollTo(0, 0);
+    }).catch(function(){ alert('Não consegui apagar agora. Tenta de novo?'); });
+    return;
+  }
   diarioOperacao('readwrite', function(loja){ return loja.delete(id); }).then(function(){
     diarioCache = (diarioCache || []).filter(function(a){ return a.id !== id; });
     diarioEtapa = 'lista'; diarioAtualId = null;
