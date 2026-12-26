@@ -2499,6 +2499,49 @@ body.theme-aquarela:not(.theme-light) .emo-pergunta span,body.theme-aquarela:not
 body.theme-aquarela:not(.theme-light) .emo-voltar{color:#A9C29A !important;border-color:rgba(169,194,154,.45) !important;}
 body.theme-aquarela:not(.theme-light) .emo-nao{color:#F4ECDF !important;border-color:rgba(244,236,223,.35) !important;}
 body.theme-aquarela:not(.theme-light) .emo-rodape{color:rgba(244,236,223,.5) !important;}
+</style><style>
+/* Meu diário (escrita livre + foto, 26/12/2026) */
+.card-meu-diario{display:flex;align-items:center;gap:16px;width:100%;max-width:420px;box-sizing:border-box;text-align:left;border:1px solid rgba(232,96,28,.35);background:linear-gradient(135deg,#FFF9F1,#F7EBDA);border-radius:20px;padding:16px 18px;margin:0 auto 24px;cursor:pointer;font-family:'Poppins',sans-serif;color:#231E18;box-shadow:0 8px 24px rgba(120,80,40,.09);}
+.card-meu-diario img{width:58px;height:54px;object-fit:contain;flex:0 0 auto;}
+.card-meu-diario .cmd-rotulo{display:block;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:#E8601C;font-weight:600;margin-bottom:4px;}
+.card-meu-diario .cmd-titulo{display:block;font-family:'Playfair Display',serif;font-size:21px;line-height:1.2;margin-bottom:4px;}
+.card-meu-diario .cmd-texto{display:block;font-size:13px;line-height:1.55;color:rgba(35,30,24,.66);}
+#screen-meu-diario{flex-direction:column;align-items:center;padding:28px 22px 60px;min-height:100vh;box-sizing:border-box;background:#F4ECDF;overflow-x:hidden;}
+.md-wrap{width:100%;max-width:500px;box-sizing:border-box;}
+.md-topo{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;}
+.md-voltar{background:none;border:1.4px solid rgba(73,94,61,.35);color:#495E3D;border-radius:999px;padding:9px 16px;font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;cursor:pointer;}
+.md-rotulo{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#E8601C;font-weight:600;margin:0 0 10px;font-family:'Poppins',sans-serif;}
+.md-titulo{font-family:'Playfair Display',serif;font-size:32px;line-height:1.2;font-weight:500;color:#231E18;margin:0 0 14px;}
+.md-titulo em{color:#E8601C;}
+.md-texto{font-size:15.5px;line-height:1.65;color:rgba(35,30,24,.72);font-weight:300;margin:0 0 20px;font-family:'Poppins',sans-serif;}
+.md-aviso{background:#FFF9F1;border:1px solid rgba(232,96,28,.3);border-radius:16px;padding:14px 16px;margin:0 0 20px;font-family:'Poppins',sans-serif;font-size:13.5px;line-height:1.6;color:rgba(35,30,24,.72);}
+.md-escrever{display:block;width:100%;box-sizing:border-box;padding:16px;border-radius:999px;border:none;background:#E8601C;color:#fff;font-family:'Poppins',sans-serif;font-size:16px;font-weight:600;cursor:pointer;box-shadow:0 10px 26px rgba(232,96,28,.28);margin:0 0 24px;}
+.md-vazio{text-align:center;font-family:'Poppins',sans-serif;font-size:14.5px;line-height:1.65;color:rgba(35,30,24,.58);margin:10px 0 0;}
+.md-item{display:block;width:100%;box-sizing:border-box;text-align:left;background:#FFF9F1;border:1.5px solid rgba(73,94,61,.18);border-radius:20px;padding:16px;margin:0 0 12px;cursor:pointer;font-family:'Poppins',sans-serif;color:#231E18;box-shadow:0 5px 18px rgba(120,80,40,.06);}
+.md-item img{width:100%;max-height:220px;object-fit:cover;border-radius:14px;display:block;margin:0 0 12px;}
+.md-item-data{display:block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#E8601C;font-weight:600;margin-bottom:6px;}
+.md-item-texto{display:block;font-size:15px;line-height:1.6;color:rgba(35,30,24,.78);white-space:pre-wrap;overflow-wrap:break-word;}
+.md-data{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(35,30,24,.55);font-family:'Poppins',sans-serif;margin:0 0 14px;}
+.md-campo{width:100%;box-sizing:border-box;min-height:200px;border:1.5px solid rgba(73,94,61,.25);border-radius:20px;background:#FFF9F1;padding:18px;font-family:'Poppins',sans-serif;font-size:16px;line-height:1.65;color:#231E18;resize:vertical;margin:0 0 14px;}
+.md-foto-btn{display:block;width:100%;box-sizing:border-box;text-align:center;padding:15px;border-radius:999px;border:1.4px dashed rgba(73,94,61,.5);background:transparent;color:#495E3D;font-family:'Poppins',sans-serif;font-size:15px;font-weight:600;cursor:pointer;margin:0 0 14px;}
+.md-foto-previa{width:100%;border-radius:20px;display:block;margin:0 0 10px;}
+.md-foto-remover{display:block;width:100%;background:none;border:none;color:#E8601C;font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;cursor:pointer;padding:6px;margin:0 0 14px;}
+.md-rascunho{font-size:12.5px;color:rgba(35,30,24,.55);font-family:'Poppins',sans-serif;margin:-6px 0 14px;}
+.md-erro{font-size:13.5px;color:#E8601C;font-family:'Poppins',sans-serif;margin:0 0 14px;min-height:18px;}
+.md-foto-grande{width:100%;border-radius:20px;display:block;margin:0 0 18px;}
+.md-leitura{font-size:16.5px;line-height:1.75;color:rgba(35,30,24,.85);font-family:'Poppins',sans-serif;font-weight:300;white-space:pre-wrap;overflow-wrap:break-word;margin:0 0 26px;}
+.md-apagar{display:block;width:100%;background:none;border:1.4px solid rgba(232,96,28,.45);color:#E8601C;border-radius:999px;padding:14px 18px;font-family:'Poppins',sans-serif;font-size:14.5px;font-weight:600;cursor:pointer;}
+body.theme-aquarela:not(.theme-light) .card-meu-diario{background:#2A231B !important;color:#F4ECDF !important;border-color:rgba(217,122,61,.4) !important;}
+body.theme-aquarela:not(.theme-light) .card-meu-diario .cmd-texto{color:rgba(244,236,223,.7) !important;}
+body.theme-aquarela:not(.theme-light) #screen-meu-diario{background:#1B1712 !important;}
+body.theme-aquarela:not(.theme-light) .md-titulo{color:#F4ECDF !important;}
+body.theme-aquarela:not(.theme-light) .md-texto{color:rgba(244,236,223,.75) !important;}
+body.theme-aquarela:not(.theme-light) .md-aviso,body.theme-aquarela:not(.theme-light) .md-item{background:#2A231B !important;color:#F4ECDF !important;border-color:rgba(244,236,223,.16) !important;}
+body.theme-aquarela:not(.theme-light) .md-item-texto{color:rgba(244,236,223,.8) !important;}
+body.theme-aquarela:not(.theme-light) .md-vazio,body.theme-aquarela:not(.theme-light) .md-data,body.theme-aquarela:not(.theme-light) .md-rascunho{color:rgba(244,236,223,.6) !important;}
+body.theme-aquarela:not(.theme-light) .md-campo{background:#2A231B !important;color:#F4ECDF !important;border-color:rgba(244,236,223,.2) !important;}
+body.theme-aquarela:not(.theme-light) .md-voltar,body.theme-aquarela:not(.theme-light) .md-foto-btn{color:#A9C29A !important;border-color:rgba(169,194,154,.45) !important;}
+body.theme-aquarela:not(.theme-light) .md-leitura{color:rgba(244,236,223,.85) !important;}
 </style></head>
 <body class="theme-aquarela">
 
@@ -2607,6 +2650,15 @@ body.theme-aquarela:not(.theme-light) .emo-rodape{color:rgba(244,236,223,.5) !im
     <button class="tile grande" onclick="abrirAulaPraTi()"><img src="img/ic-comunidade.png" alt=""><span>Aula<br>pra ti</span></button>
   </div>
 
+  <button class="card-meu-diario" onclick="abrirMeuDiario()">
+    <img src="img/ic-diario.png" alt="">
+    <span>
+      <span class="cmd-rotulo">Pra ti, no teu ritmo 🧡</span>
+      <span class="cmd-titulo">Meu diário</span>
+      <span class="cmd-texto">Escreve livre e guarda uma foto do momento, pra reler depois</span>
+    </span>
+  </button>
+
   <button class="banner-comunidade" onclick="window.open('https://kjansenbonatto.github.io/reset-novo-layout/comunidade.html','_blank')">
     <img src="img/ilu-comunidade.png" alt="">
     <span>
@@ -2671,6 +2723,19 @@ body.theme-aquarela:not(.theme-light) .emo-rodape{color:rgba(244,236,223,.5) !im
       <span style="width:86px"></span>
     </div>
     <div id="emo-corpo"></div>
+    <p class="emo-rodape">@eukamilabonatto</p>
+  </div>
+</div>
+
+<!-- ══ MEU DIÁRIO (escrita livre + foto) ══ -->
+<div class="screen" id="screen-meu-diario">
+  <div class="md-wrap">
+    <div class="md-topo">
+      <button class="md-voltar" id="md-voltar-btn" onclick="voltarMeuDiario()">← Voltar</button>
+      <span class="emo-rotulo-topo">Inteligência emocional<br>na prática</span>
+      <span style="width:86px"></span>
+    </div>
+    <div id="md-corpo"></div>
     <p class="emo-rodape">@eukamilabonatto</p>
   </div>
 </div>
@@ -8256,6 +8321,222 @@ function renderEmocoes(){
 </script>
 
 <script>
+// ── MEU DIÁRIO (escrita livre + foto, guardado no aparelho) ──
+var diarioEtapa = 'lista'; // lista | escrever | ler
+var diarioAtualId = null;
+var diarioFotoTemp = null; // foto comprimida (dataURL) da anotação sendo escrita
+var diarioCache = null;    // anotações carregadas, mais novas primeiro
+
+function diarioEscapar(t){
+  return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function diarioDataBonita(iso){
+  var d = new Date(iso);
+  var dia = d.toLocaleDateString('pt-BR', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  var hora = d.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
+  return dia.charAt(0).toUpperCase() + dia.slice(1) + ' · ' + hora;
+}
+
+// Guardado no aparelho (IndexedDB): texto + foto comprimida.
+function diarioBanco(){
+  return new Promise(function(resolve, reject){
+    if (!window.indexedDB) { reject(new Error('sem IndexedDB')); return; }
+    var req = indexedDB.open('reset-meu-diario', 1);
+    req.onupgradeneeded = function(){
+      var db = req.result;
+      if (!db.objectStoreNames.contains('anotacoes')) db.createObjectStore('anotacoes', {keyPath:'id'});
+    };
+    req.onsuccess = function(){ resolve(req.result); };
+    req.onerror = function(){ reject(req.error); };
+  });
+}
+function diarioOperacao(modo, fn){
+  return diarioBanco().then(function(db){
+    return new Promise(function(resolve, reject){
+      var tx = db.transaction('anotacoes', modo);
+      var pedido = fn(tx.objectStore('anotacoes'));
+      tx.oncomplete = function(){ db.close(); resolve(pedido ? pedido.result : undefined); };
+      tx.onerror = function(){ db.close(); reject(tx.error); };
+    });
+  });
+}
+function diarioListar(){
+  return diarioOperacao('readonly', function(loja){ return loja.getAll(); }).then(function(todas){
+    diarioCache = (todas || []).sort(function(a, b){ return b.criadoEm < a.criadoEm ? -1 : 1; });
+    return diarioCache;
+  });
+}
+
+function abrirMeuDiario(){
+  document.querySelectorAll('.screen.active').forEach(function(el){ el.classList.remove('active'); });
+  document.getElementById('screen-meu-diario').classList.add('active');
+  diarioEtapa = 'lista'; diarioAtualId = null;
+  renderMeuDiario();
+  diarioListar().then(renderMeuDiario).catch(renderMeuDiario);
+  window.scrollTo(0, 0);
+}
+function voltarMeuDiario(){
+  if (diarioEtapa !== 'lista') { diarioEtapa = 'lista'; diarioAtualId = null; renderMeuDiario(); window.scrollTo(0, 0); return; }
+  document.getElementById('screen-meu-diario').classList.remove('active');
+  document.getElementById('screen-landing').classList.add('active');
+  window.scrollTo(0, 0);
+}
+function diarioNova(){
+  diarioEtapa = 'escrever'; diarioAtualId = null; diarioFotoTemp = null;
+  renderMeuDiario(); window.scrollTo(0, 0);
+}
+function diarioAbrir(id){
+  diarioEtapa = 'ler'; diarioAtualId = id;
+  renderMeuDiario(); window.scrollTo(0, 0);
+}
+
+function renderMeuDiario(){
+  var corpo = document.getElementById('md-corpo');
+  if (!corpo) return;
+  var voltarBtn = document.getElementById('md-voltar-btn');
+  if (voltarBtn) voltarBtn.textContent = diarioEtapa === 'lista' ? '← Voltar' : '← Meu diário';
+
+  if (diarioEtapa === 'escrever') {
+    var rascunho = '';
+    try { rascunho = localStorage.getItem('re-meu-diario-rascunho') || ''; } catch(_){}
+    corpo.innerHTML =
+      '<p class="md-rotulo">Meu diário 🧡</p>' +
+      '<h2 class="md-titulo">Escreve do <em>teu jeito</em></h2>' +
+      '<p class="md-data">' + diarioDataBonita(new Date().toISOString()) + '</p>' +
+      '<textarea class="md-campo" id="md-texto" placeholder="O que aconteceu? Como isso te afetou? Quem tu viu hoje? Escreve como sair, sem se preocupar com gramática — só tu vai ler." oninput="diarioRascunho(this.value)">' + diarioEscapar(rascunho) + '</textarea>' +
+      (rascunho ? '<p class="md-rascunho">Retomamos de onde tu parou: teu rascunho tá aqui. 🧡</p>' : '') +
+      (diarioFotoTemp
+        ? '<img class="md-foto-previa" src="' + diarioFotoTemp + '" alt="Foto do momento">' +
+          '<button class="md-foto-remover" onclick="diarioRemoverFoto()">Tirar essa foto</button>'
+        : '<label class="md-foto-btn" for="md-foto-input">📷 Adicionar uma foto do momento</label>') +
+      '<input type="file" id="md-foto-input" accept="image/*" style="display:none" onchange="diarioFotoEscolhida(this)">' +
+      '<p class="md-erro" id="md-erro"></p>' +
+      '<button class="md-escrever" id="md-salvar-btn" onclick="diarioSalvar()">Guardar no meu diário 🧡</button>' +
+      '<div class="md-aviso">Fica guardado <strong>neste celular</strong>. Se tu trocar de aparelho ou apagar o aplicativo, o diário se perde.</div>';
+  } else if (diarioEtapa === 'ler') {
+    var anotacao = (diarioCache || []).filter(function(a){ return a.id === diarioAtualId; })[0];
+    if (!anotacao) {
+      corpo.innerHTML = '<p class="md-vazio">Carregando tua anotação…</p>';
+      if (!diarioCache) diarioListar().then(renderMeuDiario).catch(renderMeuDiario);
+    } else {
+      corpo.innerHTML =
+        '<p class="md-rotulo">Meu diário 🧡</p>' +
+        '<p class="md-data">' + diarioDataBonita(anotacao.criadoEm) + '</p>' +
+        (anotacao.foto ? '<img class="md-foto-grande" src="' + anotacao.foto + '" alt="Foto do momento">' : '') +
+        (anotacao.texto ? '<p class="md-leitura">' + diarioEscapar(anotacao.texto) + '</p>' : '') +
+        '<button class="md-apagar" onclick="diarioApagar(\'' + anotacao.id + '\')">Apagar esta anotação</button>';
+    }
+  } else {
+    var lista = '';
+    if (!diarioCache) {
+      lista = '<p class="md-vazio">Carregando teu diário…</p>';
+    } else if (!diarioCache.length) {
+      lista = '<p class="md-vazio">Ainda não tem nada aqui.<br>Quando tu escrever a primeira vez, ela fica guardada aqui pra tu reler depois. 🧡</p>';
+    } else {
+      lista = diarioCache.map(function(a){
+        var trecho = a.texto ? (a.texto.length > 220 ? a.texto.slice(0, 220) + '…' : a.texto) : '';
+        return '<button class="md-item" onclick="diarioAbrir(\'' + a.id + '\')">' +
+          (a.foto ? '<img src="' + a.foto + '" alt="Foto do momento">' : '') +
+          '<span class="md-item-data">' + diarioDataBonita(a.criadoEm) + '</span>' +
+          (trecho ? '<span class="md-item-texto">' + diarioEscapar(trecho) + '</span>' : '') +
+          '</button>';
+      }).join('');
+    }
+    corpo.innerHTML =
+      '<p class="md-rotulo">Pra ti, no teu ritmo 🧡</p>' +
+      '<h2 class="md-titulo">Meu <em>diário</em></h2>' +
+      '<p class="md-texto">Escreve do teu jeito, sem se preocupar com gramática nem com escrever bonito — só tu lê. Guarda uma foto do momento, se quiser, e volta depois pra reler e enxergar o que se repete em ti. Não é compromisso: escreve quando tiver vontade e retoma de onde parou.</p>' +
+      '<button class="md-escrever" onclick="diarioNova()">✍️ Escrever agora</button>' +
+      lista +
+      '<div class="md-aviso" style="margin-top:20px">Teu diário fica guardado <strong>neste celular</strong>. Se tu trocar de aparelho ou apagar o aplicativo, ele se perde.</div>';
+  }
+  if (window.__reAgendarSync) window.__reAgendarSync();
+}
+
+function diarioRascunho(texto){
+  try {
+    if (texto) localStorage.setItem('re-meu-diario-rascunho', texto);
+    else localStorage.removeItem('re-meu-diario-rascunho');
+  } catch(_){}
+}
+function diarioRemoverFoto(){
+  diarioFotoTemp = null;
+  renderMeuDiario();
+}
+function diarioFotoEscolhida(input){
+  var arquivo = input.files && input.files[0];
+  if (!arquivo) return;
+  var erro = document.getElementById('md-erro');
+  var url = URL.createObjectURL(arquivo);
+  var img = new Image();
+  img.onload = function(){
+    try {
+      // Comprime antes de guardar pra não encher o celular
+      var max = 1200;
+      var escala = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      var canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(img.naturalWidth * escala));
+      canvas.height = Math.max(1, Math.round(img.naturalHeight * escala));
+      var ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#FFF9F1';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      diarioFotoTemp = canvas.toDataURL('image/jpeg', 0.82);
+      URL.revokeObjectURL(url);
+      renderMeuDiario();
+    } catch(e) {
+      URL.revokeObjectURL(url);
+      if (erro) erro.textContent = 'Não consegui usar essa foto. Tenta outra?';
+    }
+  };
+  img.onerror = function(){
+    URL.revokeObjectURL(url);
+    if (erro) erro.textContent = 'Não consegui abrir essa foto. Tenta outra?';
+  };
+  img.src = url;
+}
+function diarioSalvar(){
+  var campo = document.getElementById('md-texto');
+  var texto = campo ? campo.value.trim() : '';
+  var erro = document.getElementById('md-erro');
+  if (!texto && !diarioFotoTemp) {
+    if (erro) erro.textContent = 'Escreve alguma coisa ou adiciona uma foto pra guardar. 🧡';
+    return;
+  }
+  var btn = document.getElementById('md-salvar-btn');
+  if (btn) { btn.disabled = true; btn.textContent = 'Guardando…'; }
+  var anotacao = {
+    id: 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
+    criadoEm: new Date().toISOString(),
+    texto: texto,
+    foto: diarioFotoTemp || null
+  };
+  diarioOperacao('readwrite', function(loja){ return loja.put(anotacao); }).then(function(){
+    diarioRascunho('');
+    diarioFotoTemp = null;
+    diarioCache = [anotacao].concat(diarioCache || []);
+    diarioEtapa = 'ler'; diarioAtualId = anotacao.id;
+    renderMeuDiario(); window.scrollTo(0, 0);
+  }).catch(function(){
+    if (btn) { btn.disabled = false; btn.textContent = 'Guardar no meu diário 🧡'; }
+    if (erro) erro.textContent = 'Não consegui guardar agora — pode ser falta de espaço no celular. Tenta de novo?';
+  });
+}
+function diarioApagar(id){
+  if (!confirm('Apagar esta anotação do teu diário? Não tem como recuperar.')) return;
+  diarioOperacao('readwrite', function(loja){ return loja.delete(id); }).then(function(){
+    diarioCache = (diarioCache || []).filter(function(a){ return a.id !== id; });
+    diarioEtapa = 'lista'; diarioAtualId = null;
+    renderMeuDiario(); window.scrollTo(0, 0);
+  }).catch(function(){
+    alert('Não consegui apagar agora. Tenta de novo?');
+  });
+}
+</script>
+
+<script>
 // ── BOTÃO VOLTAR DO TELEFONE ──────────────────────────
 // Histórico interno: cada tela/etapa vira uma entrada no
 // histórico do navegador. O voltar do aparelho (popstate)
@@ -8294,6 +8575,7 @@ function renderEmocoes(){
       else if (ativa.id === 'screen-exercise-detail') sub = String(currentExercise) + ':' + String(exerciseStep);
       else if (ativa.id === 'screen-teste-relacoes') sub = String(testeEtapa);
       else if (ativa.id === 'screen-emocoes') sub = String(emoEtapa) + ':' + emoPalavra;
+      else if (ativa.id === 'screen-meu-diario') sub = diarioEtapa + ':' + (diarioAtualId || '');
     } catch(_){}
     return { tela: ativa.id, sub: sub };
   }
@@ -8392,6 +8674,12 @@ function renderEmocoes(){
         if (partesEmo[1]) emoPalavra = partesEmo.slice(1).join(':');
         if (emoEtapa > 0 && !EMOCOES[emoPalavra]) emoEtapa = 0;
         renderEmocoes();
+      } else if (e.tela === 'screen-meu-diario') {
+        var partesDiario = String(e.sub).split(':');
+        diarioEtapa = partesDiario[0] || 'lista';
+        diarioAtualId = partesDiario[1] || null;
+        renderMeuDiario();
+        if (!diarioCache) diarioListar().then(renderMeuDiario).catch(renderMeuDiario);
       }
       window.scrollTo(0, 0);
     } catch(err){ console.error('voltar: erro ao restaurar tela', err); }
