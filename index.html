@@ -2650,14 +2650,6 @@ body.theme-aquarela:not(.theme-light) .md-leitura{color:rgba(244,236,223,.85) !i
     <button class="tile grande" onclick="abrirAulaPraTi()"><img src="img/ic-comunidade.png" alt=""><span>Aula<br>pra ti</span></button>
   </div>
 
-  <button class="card-meu-diario" onclick="abrirMeuDiario()">
-    <img src="img/ic-diario.png" alt="">
-    <span>
-      <span class="cmd-rotulo">Pra ti, no teu ritmo 🧡</span>
-      <span class="cmd-titulo">Meu diário</span>
-      <span class="cmd-texto">Escreve livre e guarda uma foto do momento, pra reler depois</span>
-    </span>
-  </button>
 
   <button class="banner-comunidade" onclick="window.open('https://kjansenbonatto.github.io/reset-novo-layout/comunidade.html','_blank')">
     <img src="img/ilu-comunidade.png" alt="">
@@ -2675,12 +2667,15 @@ body.theme-aquarela:not(.theme-light) .md-leitura{color:rgba(244,236,223,.85) !i
       <button class="card-comunidade" onclick="if(!pedirCodigo())startDiary()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-diario.png" alt=""><span>Meu Reset<br>Diário</span></button>
       <button class="card-comunidade" id="btn-roda-landing" onclick="if(!pedirCodigo())abrirRodaDaVida()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-roda.png" alt=""><span>Roda da<br>Vida</span></button>
       <button class="card-comunidade" onclick="if(!pedirCodigo())openAulas()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-comunidade.png" alt=""><span>Aulas ao vivo<br>e gravadas</span></button>
+      <button class="card-comunidade" onclick="if(!pedirCodigo())abrirMeuDiario()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-diario.png" alt=""><span>Minhas<br>Memórias</span></button>
       <button class="card-comunidade" onclick="if(!pedirCodigo())startDiary()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-diario.png" alt=""><span>Meu Reset<br>Diário</span></button>
       <button class="card-comunidade" onclick="if(!pedirCodigo())abrirRodaDaVida()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-roda.png" alt=""><span>Roda da<br>Vida</span></button>
       <button class="card-comunidade" onclick="if(!pedirCodigo())openAulas()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-comunidade.png" alt=""><span>Aulas ao vivo<br>e gravadas</span></button>
+      <button class="card-comunidade" onclick="if(!pedirCodigo())abrirMeuDiario()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-diario.png" alt=""><span>Minhas<br>Memórias</span></button>
       <button class="card-comunidade" onclick="if(!pedirCodigo())startDiary()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-diario.png" alt=""><span>Meu Reset<br>Diário</span></button>
       <button class="card-comunidade" onclick="if(!pedirCodigo())abrirRodaDaVida()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-roda.png" alt=""><span>Roda da<br>Vida</span></button>
       <button class="card-comunidade" onclick="if(!pedirCodigo())openAulas()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-comunidade.png" alt=""><span>Aulas ao vivo<br>e gravadas</span></button>
+      <button class="card-comunidade" onclick="if(!pedirCodigo())abrirMeuDiario()"><svg class="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><img src="img/ic-diario.png" alt=""><span>Minhas<br>Memórias</span></button>
     </div>
   </div>
   <div class="landing-links" id="landing-links-semana">
@@ -8396,13 +8391,13 @@ function renderMeuDiario(){
   var corpo = document.getElementById('md-corpo');
   if (!corpo) return;
   var voltarBtn = document.getElementById('md-voltar-btn');
-  if (voltarBtn) voltarBtn.textContent = diarioEtapa === 'lista' ? '← Voltar' : '← Meu diário';
+  if (voltarBtn) voltarBtn.textContent = diarioEtapa === 'lista' ? '← Voltar' : '← Minhas Memórias';
 
   if (diarioEtapa === 'escrever') {
     var rascunho = '';
     try { rascunho = localStorage.getItem('re-meu-diario-rascunho') || ''; } catch(_){}
     corpo.innerHTML =
-      '<p class="md-rotulo">Meu diário 🧡</p>' +
+      '<p class="md-rotulo">Minhas Memórias 🧡</p>' +
       '<h2 class="md-titulo">Escreve do <em>teu jeito</em></h2>' +
       '<p class="md-data">' + diarioDataBonita(new Date().toISOString()) + '</p>' +
       '<textarea class="md-campo" id="md-texto" placeholder="O que aconteceu? Como isso te afetou? Quem tu viu hoje? Escreve como sair, sem se preocupar com gramática — só tu vai ler." oninput="diarioRascunho(this.value)">' + diarioEscapar(rascunho) + '</textarea>' +
@@ -8413,8 +8408,8 @@ function renderMeuDiario(){
         : '<label class="md-foto-btn" for="md-foto-input">📷 Adicionar uma foto do momento</label>') +
       '<input type="file" id="md-foto-input" accept="image/*" style="display:none" onchange="diarioFotoEscolhida(this)">' +
       '<p class="md-erro" id="md-erro"></p>' +
-      '<button class="md-escrever" id="md-salvar-btn" onclick="diarioSalvar()">Guardar no meu diário 🧡</button>' +
-      '<div class="md-aviso">Fica guardado <strong>neste celular</strong>. Se tu trocar de aparelho ou apagar o aplicativo, o diário se perde.</div>';
+      '<button class="md-escrever" id="md-salvar-btn" onclick="diarioSalvar()">Guardar nas minhas memórias 🧡</button>' +
+      '<div class="md-aviso">Fica guardado <strong>neste celular</strong>. Se tu trocar de aparelho ou apagar o aplicativo, as memórias se perdem.</div>';
   } else if (diarioEtapa === 'ler') {
     var anotacao = (diarioCache || []).filter(function(a){ return a.id === diarioAtualId; })[0];
     if (!anotacao) {
@@ -8422,7 +8417,7 @@ function renderMeuDiario(){
       if (!diarioCache) diarioListar().then(renderMeuDiario).catch(renderMeuDiario);
     } else {
       corpo.innerHTML =
-        '<p class="md-rotulo">Meu diário 🧡</p>' +
+        '<p class="md-rotulo">Minhas Memórias 🧡</p>' +
         '<p class="md-data">' + diarioDataBonita(anotacao.criadoEm) + '</p>' +
         (anotacao.foto ? '<img class="md-foto-grande" src="' + anotacao.foto + '" alt="Foto do momento">' : '') +
         (anotacao.texto ? '<p class="md-leitura">' + diarioEscapar(anotacao.texto) + '</p>' : '') +
@@ -8431,7 +8426,7 @@ function renderMeuDiario(){
   } else {
     var lista = '';
     if (!diarioCache) {
-      lista = '<p class="md-vazio">Carregando teu diário…</p>';
+      lista = '<p class="md-vazio">Carregando tuas memórias…</p>';
     } else if (!diarioCache.length) {
       lista = '<p class="md-vazio">Ainda não tem nada aqui.<br>Quando tu escrever a primeira vez, ela fica guardada aqui pra tu reler depois. 🧡</p>';
     } else {
@@ -8446,11 +8441,11 @@ function renderMeuDiario(){
     }
     corpo.innerHTML =
       '<p class="md-rotulo">Pra ti, no teu ritmo 🧡</p>' +
-      '<h2 class="md-titulo">Meu <em>diário</em></h2>' +
+      '<h2 class="md-titulo">Minhas <em>Memórias</em></h2>' +
       '<p class="md-texto">Escreve do teu jeito, sem se preocupar com gramática nem com escrever bonito — só tu lê. Guarda uma foto do momento, se quiser, e volta depois pra reler e enxergar o que se repete em ti. Não é compromisso: escreve quando tiver vontade e retoma de onde parou.</p>' +
       '<button class="md-escrever" onclick="diarioNova()">✍️ Escrever agora</button>' +
       lista +
-      '<div class="md-aviso" style="margin-top:20px">Teu diário fica guardado <strong>neste celular</strong>. Se tu trocar de aparelho ou apagar o aplicativo, ele se perde.</div>';
+      '<div class="md-aviso" style="margin-top:20px">Tuas memórias ficam guardadas <strong>neste celular</strong>. Se tu trocar de aparelho ou apagar o aplicativo, elas se perdem.</div>';
   }
   if (window.__reAgendarSync) window.__reAgendarSync();
 }
@@ -8520,12 +8515,12 @@ function diarioSalvar(){
     diarioEtapa = 'ler'; diarioAtualId = anotacao.id;
     renderMeuDiario(); window.scrollTo(0, 0);
   }).catch(function(){
-    if (btn) { btn.disabled = false; btn.textContent = 'Guardar no meu diário 🧡'; }
+    if (btn) { btn.disabled = false; btn.textContent = 'Guardar nas minhas memórias 🧡'; }
     if (erro) erro.textContent = 'Não consegui guardar agora — pode ser falta de espaço no celular. Tenta de novo?';
   });
 }
 function diarioApagar(id){
-  if (!confirm('Apagar esta anotação do teu diário? Não tem como recuperar.')) return;
+  if (!confirm('Apagar esta memória? Não tem como recuperar.')) return;
   diarioOperacao('readwrite', function(loja){ return loja.delete(id); }).then(function(){
     diarioCache = (diarioCache || []).filter(function(a){ return a.id !== id; });
     diarioEtapa = 'lista'; diarioAtualId = null;
