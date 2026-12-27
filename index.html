@@ -5086,11 +5086,11 @@ function renderGratidao(c) {
 
   c.innerHTML = `
     ${dot(5)}
-    <h2 class="card-title">Pra fechar: 3 coisas boas de hoje</h2>
-    <p class="card-sub" style="margin-bottom:16px;font-style:italic">Escreve 3 coisas pelas quais tu é grata hoje. Pode ser coisa pequena.</p>
-    <textarea id="ta-grat-1" class="ta-grat" placeholder="1. Sou grata por…" style="min-height:52px;margin-bottom:8px">${g[0]}</textarea>
-    <textarea id="ta-grat-2" class="ta-grat" placeholder="2. Sou grata por…" style="min-height:52px;margin-bottom:8px">${g[1]}</textarea>
-    <textarea id="ta-grat-3" class="ta-grat" placeholder="3. Sou grata por…" style="min-height:52px;margin-bottom:0">${g[2]}</textarea>
+    <h2 class="card-title">Pra fechar: 3 motivos pra agradecer</h2>
+    <p class="card-sub" style="margin-bottom:16px;font-style:italic">Escreve 3 motivos pelos quais tu agradece hoje — e por que cada um aconteceu. Pode ser coisa pequena: o porquê é o que faz a gratidão deixar de ser lista automática.</p>
+    <textarea id="ta-grat-1" class="ta-grat" placeholder="1. Agradeço por… porque…" style="min-height:52px;margin-bottom:8px">${g[0]}</textarea>
+    <textarea id="ta-grat-2" class="ta-grat" placeholder="2. Agradeço por… porque…" style="min-height:52px;margin-bottom:8px">${g[1]}</textarea>
+    <textarea id="ta-grat-3" class="ta-grat" placeholder="3. Agradeço por… porque…" style="min-height:52px;margin-bottom:0">${g[2]}</textarea>
 
     <button class="btn-finish" id="btn-finish-action" style="background:${accent()};margin-top:20px;opacity:0.35;cursor:not-allowed" disabled onclick="finish()">
       ${isPos ? 'Celebrar esse momento ✨' : 'Registrar e cuidar de mim →'}
@@ -5133,7 +5133,7 @@ function checarGratidoes() {
   if (hint) {
     hint.style.display = ok ? 'none' : 'block';
     hint.textContent = temGratidoes ? 'Volta e escolhe um cuidado pra finalizar'
-      : 'Escreve as 3 pra finalizar';
+      : 'Escreve os 3 motivos, com o porquê, pra finalizar';
   }
 }
 
