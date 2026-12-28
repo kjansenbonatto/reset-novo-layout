@@ -2474,6 +2474,8 @@ body.theme-aquarela:not(.theme-light) .teste-voltar,body.theme-aquarela:not(.the
 .emo-divisor{width:44px;height:3px;background:#E8601C;border-radius:2px;margin:0 auto 12px;}
 .emo-sub{font-size:14.5px;line-height:1.6;color:rgba(35,30,24,.66);margin:0 0 18px;font-family:'Poppins',sans-serif;text-align:center;}
 .emo-grade{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.emo-grupo-titulo{font-family:'Poppins',sans-serif;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;font-weight:600;margin:20px 0 10px;text-align:left;}
+.emo-grupo-titulo:first-of-type{margin-top:4px;}
 .emo-palavra{padding:15px 10px;border-radius:14px;border:none;border-top:4px solid #E8601C;background:#FFF9F1;color:#231E18;font-family:'Playfair Display',serif;font-size:16.5px;cursor:pointer;box-shadow:0 2px 8px rgba(35,30,24,.08);box-sizing:border-box;min-width:0;overflow-wrap:break-word;}
 .emo-opcao{display:block;width:100%;box-sizing:border-box;text-align:center;background:#FFF9F1;border:1.5px solid rgba(73,94,61,.18);border-radius:16px;padding:16px;margin:0 0 10px;cursor:pointer;font-family:'Poppins',sans-serif;font-size:15.5px;color:#231E18;box-shadow:0 5px 18px rgba(120,80,40,.06);}
 .emo-opcao:active{border-color:#E8601C;background:rgba(232,96,28,.08);}
@@ -8826,14 +8828,21 @@ function renderEmocoes(){
   var corpo = document.getElementById('emo-corpo');
   if (!corpo) return;
   if (emoEtapa === 0) {
-    var palavras = Object.keys(EMOCOES);
+    var grupos = [
+      { titulo: 'Quando pesa', cor: '#E8601C', palavras: ['Cansada','Esgotada','Frustrada','Me cobrando','Precisando de aprovação','Me comparando','Pesada','Cabeça que não para','Vazia','Não dou conta','Culpada','Ansiosa'] },
+      { titulo: 'Quando tá leve — ou dia comum', cor: '#495E3D', palavras: ['Tranquila','Aliviada','Leve','Contente','Orgulhosa de mim','Dia comum'] },
+      { titulo: 'Sem palavra ainda', cor: '#C98A4B', palavras: ['Tô assim','Não sei'] }
+    ];
     corpo.innerHTML =
       '<h2 class="emo-titulo">O que tu tá <em>sentindo</em>?</h2>' +
       '<div class="emo-divisor"></div>' +
       '<p class="emo-sub">Toca na palavra que tu usa. Sem certo ou errado.</p>' +
-      '<div class="emo-grade">' + palavras.map(function(w, i){
-        return '<button class="emo-palavra" style="border-top-color:' + EMO_CORES[i % EMO_CORES.length] + '" onclick="escolherPalavraEmocao(\'' + w + '\')">' + w + '</button>';
-      }).join('') + '</div>';
+      grupos.map(function(g){
+        return '<p class="emo-grupo-titulo" style="color:' + g.cor + '">' + g.titulo + '</p>' +
+          '<div class="emo-grade">' + g.palavras.map(function(w){
+            return '<button class="emo-palavra" style="border-top-color:' + g.cor + '" onclick="escolherPalavraEmocao(\'' + w + '\')">' + w + '</button>';
+          }).join('') + '</div>';
+      }).join('');
   } else if (emoEtapa === 1) {
     var d1 = EMOCOES[emoPalavra];
     corpo.innerHTML =
