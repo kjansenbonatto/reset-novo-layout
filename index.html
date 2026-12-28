@@ -7751,13 +7751,17 @@ function verificarBotaoRodaLanding() {
   function agendar() { clearTimeout(retomar); retomar = setTimeout(function(){ pausado = false; }, 2500); }
   ['touchstart','mousedown','wheel'].forEach(function(ev){ trilho.addEventListener(ev, pausar, {passive:true}); });
   ['touchend','mouseup','mouseleave'].forEach(function(ev){ trilho.addEventListener(ev, agendar, {passive:true}); });
+  // Movimento bem lento e suave (pedido dela 28/12: mexia rápido demais
+  // e incomodava). Anda com fração de pixel acumulada, sem trancos.
+  var posicao = 0;
   setInterval(function () {
     if (pausado || document.hidden) return;
     var tela = document.getElementById('screen-landing');
     if (!tela || !tela.classList.contains('active')) return;
-    trilho.scrollLeft += 0.7;
+    posicao += 0.12;
     var terco = trilho.scrollWidth / 3;
-    if (trilho.scrollLeft >= terco) trilho.scrollLeft -= terco;
+    if (posicao >= terco) posicao -= terco;
+    trilho.scrollLeft = posicao;
   }, 30);
 })();
 </script>
