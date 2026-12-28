@@ -4236,10 +4236,10 @@ function getActions(mode, emotion, need) {
   }
   const specific = ACTIONS_MAP[`${mode}|${emotion}|${need}`];
   if (specific && specific.length) return specific;
-  const fallback = ACTIONS_MAP[`fallback|${mode}|${need}`];
+  const fallback = ACTIONS_MAP[`fallback|${mode === 'comum' ? 'positive' : mode}|${need}`];
   if (fallback && fallback.length) return fallback;
   // Último recurso: nunca retornar vazio
-  return ACTIONS_MAP[`fallback|${mode}|Corpo`] || [];
+  return ACTIONS_MAP[`fallback|${mode === 'comum' ? 'positive' : mode}|Corpo`] || [];
 }
 
 // ── HISTÓRICO ──────────────────────────────────────────
@@ -4564,7 +4564,7 @@ function needsRefinement() {
 }
 function orange() { return '#E8601A'; }
 function green()  { return '#4A5E42'; }
-function accent() { return state.mode === 'positive' ? green() : orange(); }
+function accent() { return (state.mode === 'positive' || state.mode === 'comum') ? green() : orange(); }
 
 // Mostra aviso de rascunho na landing se existir
 function verificarRascunhoLanding() {
@@ -4654,6 +4654,8 @@ function render() {
   const s = state.step;
   try {
     if      (s === 0)   renderTone(c);
+    else if (s === 0.5) renderComumCorpo(c);
+    else if (s === 0.6) renderComumPrecisando(c);
     else if (s === 1)   renderEvent(c);
     else if (s === 1.5) renderPensamentoRegistro(c);
     else if (s === 1.6) renderProvaPensamentoRegistro(c);
@@ -4691,10 +4693,10 @@ function render() {
 function updateProgress() {
   const fill = document.getElementById('progress-fill');
   // mapeamos os steps para 0–100%
-  const stepMap = { 0:0, 1:8, 1.5:13, 1.6:16, 1.7:16, 2:20, 3:30, 3.5:35, 3.6:37, 3.8:40, 4.1:48, 4.2:56, 4.3:62, 4.4:68, 4.5:74, 4.7:78, 5:82, 5.5:86, 6:90, 6.5:95, 7:100 };
+  const stepMap = { 0:0, 0.5:20, 0.6:45, 1:8, 1.5:13, 1.6:16, 1.7:16, 2:20, 3:30, 3.5:35, 3.6:37, 3.8:40, 4.1:48, 4.2:56, 4.3:62, 4.4:68, 4.5:74, 4.7:78, 5:82, 5.5:86, 6:90, 6.5:95, 7:100 };
   const pct = stepMap[state.step] !== undefined ? stepMap[state.step] : 100;
   fill.style.width = pct + '%';
-  fill.style.background = state.mode === 'positive' ? green() : orange();
+  fill.style.background = (state.mode === 'positive' || state.mode === 'comum') ? green() : orange();
 }
 
 // ── STEP RENDERERS ────────────────────────────────────
@@ -4711,6 +4713,13 @@ function renderTone(c) {
         <div class="tone-desc">Quero reconhecer o que tá bom</div>
       </div>
     </button>
+    <button class="tone-btn" style="border-color:#C98A4B;color:#8C6A4A" onclick="setMode('comum')">
+      <span class="tone-icon">🍃</span>
+      <div>
+        <div class="tone-label" style="color:#8C6A4A">Hoje foi um dia comum — nada demais</div>
+        <div class="tone-desc">Nem bom, nem ruim. Só registrar rapidinho</div>
+      </div>
+    </button>
     <button class="tone-btn" style="border-color:#F5A96E;color:var(--orange)" onclick="setMode('challenging')">
       <span class="tone-icon">🌊</span>
       <div>
@@ -4723,7 +4732,53 @@ function renderTone(c) {
 
 function setMode(m) {
   state.mode = m;
-  state.step = 1;
+  if (m === 'comum') {
+    state.emotion = 'Dia comum';
+    state.eventText = 'Dia comum';
+    state.step = 0.5;
+  } else {
+    state.step = 1;
+  }
+  render();
+}
+
+// ── TERCEIRA PORTA: DIA COMUM (28/12/2026, ?v=87) ─────
+// Feedback da Franciele: opções "8 ou 80" não encaixavam num
+// dia comum/exausto. Porta curta, mas não vazia: corpo +
+// necessidade pequena em toque, cuidado e gratidão.
+function renderComumCorpo(c) {
+  const opcoes = ['Cansado','Tranquilo','Tenso','Pesado'];
+  c.innerHTML = `
+    ${dot(1)}
+    <h2 class="card-title">Como tá teu corpo hoje?</h2>
+    <p class="card-sub">Dia comum também conta. Toca no que parece contigo.</p>
+    ${opcoes.map(o => `<button class="tone-btn" style="border-color:${state.bodyText === o ? accent() : 'var(--border-input)'}" onclick="escolherComumCorpo('${o}')"><div><div class="tone-label" style="color:var(--text-primary)">${o}</div></div></button>`).join('')}
+    <div class="nav-row"><button class="btn-back" onclick="goTo(0)">← Voltar</button></div>
+  `;
+}
+function escolherComumCorpo(o) {
+  state.bodyText = o;
+  state.step = 0.6;
+  render();
+}
+function renderComumPrecisando(c) {
+  const opcoes = [
+    ['Descansar','Corpo'],['Comer direito','Corpo'],['Um pouco de silêncio','Segurança'],
+    ['Conversar com alguém','Conexões'],['Nada, tô bem','Corpo']
+  ];
+  c.innerHTML = `
+    ${dot(2)}
+    <h2 class="card-title">O que tu tava precisando hoje?</h2>
+    <p class="card-sub">Necessidade pequena também é necessidade.</p>
+    ${opcoes.map(([rotulo, need]) => `<button class="tone-btn" style="border-color:${state.comumPrecisando === rotulo ? accent() : 'var(--border-input)'}" onclick="escolherComumPrecisando('${rotulo}','${need}')"><div><div class="tone-label" style="color:var(--text-primary)">${rotulo}</div></div></button>`).join('')}
+    <div class="nav-row"><button class="btn-back" onclick="goTo(0.5)">← Voltar</button></div>
+  `;
+}
+function escolherComumPrecisando(rotulo, need) {
+  state.comumPrecisando = rotulo;
+  state.chosenNeed = need;
+  state.diagNeed = { primary: need, secondary: null };
+  state.step = 6;
   render();
 }
 
@@ -5395,7 +5450,7 @@ function renderAction(c) {
       Escolhe ou escreve um cuidado pra continuar
     </p>
     <div class="nav-row" style="margin-top:6px">
-      <button class="btn-back" onclick="goTo(5)">← Voltar</button>
+      <button class="btn-back" onclick="goTo(state.mode === 'comum' ? 0.6 : 5)">← Voltar</button>
     </div>
   `;
 
@@ -5583,6 +5638,7 @@ function finish() {
 
 function renderComplete(c) {
   const isPos = state.mode === 'positive';
+  const isComum = state.mode === 'comum';
   const finalAction = state.action || state.customAction || '—';
   const nk = needKey();
   const nk2 = needKey2();
@@ -5593,16 +5649,16 @@ function renderComplete(c) {
     : '';
 
   c.innerHTML = `
-    <span class="complete-icon">${isPos ? '🌟' : '🌱'}</span>
-    <h2 class="complete-title" style="color:${accent()}">${isPos ? 'Que bom que tu parou pra celebrar! 🧡' : 'Obrigada por cuidar de ti. 🧡'}</h2>
+    <span class="complete-icon">${isPos ? '🌟' : (isComum ? '🍃' : '🌱')}</span>
+    <h2 class="complete-title" style="color:${accent()}">${isPos ? 'Que bom que tu parou pra celebrar! 🧡' : (isComum ? 'Dia comum registrado. 🧡' : 'Obrigada por cuidar de ti. 🧡')}</h2>
     <p class="complete-text">${isPos
       ? 'Reconhecer o que tá bem é tão importante quanto entender o que dói. Tu merece esse momento.'
-      : 'Tu deu nome ao que sente e escolheu um cuidado pra ti. Isso já é muito.'
+      : (isComum ? 'Nem todo dia precisa ser grande pra contar. Tu olhou pra ti hoje, e isso já é prática.' : 'Tu deu nome ao que sente e escolheu um cuidado pra ti. Isso já é muito.')
     }</p>
     <div class="summary-box" style="background:${bg}">
       <p class="summary-label">Teu registro</p>
-      <p class="summary-row"><strong>O que tu sentiu:</strong> ${state.emotion}</p>
-      <p class="summary-row"><strong>${isPos?'O que te fez bem':'O que tu precisava'}:</strong> ${NEED_FRASE[nk]} <span style="color:var(--text-tertiary)">(${nk})</span></p>
+      <p class="summary-row"><strong>O que tu sentiu:</strong> ${state.emotion}${isComum && state.bodyText ? ` · corpo ${state.bodyText.toLowerCase()}` : ''}</p>
+      <p class="summary-row"><strong>${isPos?'O que te fez bem':'O que tu precisava'}:</strong> ${isComum && state.comumPrecisando ? state.comumPrecisando : NEED_FRASE[nk]} <span style="color:var(--text-tertiary)">(${nk})</span></p>
       ${secondNeedLine}
       ${state.pensamentoRegistro ? `<p class="summary-row"><strong>Pensamento que apareceu:</strong> “${diarioEscapar(state.pensamentoRegistro)}”${state.provaPensamentoRegistro ? `<br><strong>O que a câmera registraria:</strong> ${diarioEscapar(state.provaPensamentoRegistro)}` : ''}</p>` : ''}
       <p class="summary-row" style="margin:0"><strong>Hoje eu vou:</strong> ${finalAction}</p>
@@ -5741,7 +5797,7 @@ function renderWeek() {
       </p>
     </div>
   ` + entries.map((entry, idx) => {
-    const modeLabel = entry.mode === 'positive' ? '🌱 Positivo' : '🌊 Desafio';
+    const modeLabel = entry.mode === 'positive' ? '🌱 Positivo' : (entry.mode === 'comum' ? '🍃 Dia comum' : '🌊 Desafio');
     const modeBg    = entry.mode === 'positive' ? 'var(--green-light)' : 'var(--orange-pale)';
     const modeColor = entry.mode === 'positive' ? 'var(--green)' : 'var(--orange)';
     const action    = entry.action || '—';
