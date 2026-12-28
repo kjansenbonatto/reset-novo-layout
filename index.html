@@ -3460,6 +3460,7 @@ window.aplicarLembreteSalvoGoogle = function(completo) {
   const banner = document.getElementById('landing-banner-horario');
   if (!completo) { if (banner) banner.style.display = 'none'; return; }
   restaurarLembreteLocal();
+  if (typeof sincronizarHorarioLembrete === 'function') sincronizarHorarioLembrete();
   if (sessionStorage.getItem('re-onboarding-visto') === '1') {
     // Já escolheu/pulou: fecha qualquer tela de onboarding que a
     // sessão antiga possa ter aberto e volta pra tela inicial
@@ -3491,6 +3492,7 @@ function preencherSessao(json) {
     horarioValido(json.horarioLembrete) ? String(json.horarioLembrete).trim() : horarioLocal);
   salvarLembreteLocal(sessionStorage.getItem('re-horario-lembrete') || '',
                      sessionStorage.getItem('re-onboarding-visto') === '1');
+  if (typeof sincronizarHorarioLembrete === 'function') sincronizarHorarioLembrete();
 }
 
 // Confere em segundo plano se o código salvo ainda vale
@@ -6650,12 +6652,53 @@ oneSignalReady(async function(OneSignal) {
   } catch(e) { console.error('Erro ao iniciar OneSignal:', e); }
 });
 
-// Vincula o aparelho atual ao token da pessoa (External ID no OneSignal)
+// Identidade da notificação: UMA só, sempre a mesma. O envio diário
+// (Apps Script, de madrugada) mira o token gravado na planilha; quem
+// entra com Google não tem token e usa o e-mail. Antes, quem tinha os
+// dois alternava o vínculo (token numa abertura, e-mail em outra) e o
+// lembrete mirava um nome enquanto o aparelho estava no outro.
+function identidadeNotificacao() {
+  return sessionStorage.getItem('re-token') ||
+         (sessionStorage.getItem('re-email') || '').trim().toLowerCase() || '';
+}
+
+// Vincula o aparelho atual à identidade da pessoa (External ID) e
+// confere a assinatura: permissão concedida no navegador NÃO garante
+// assinatura ativa no OneSignal (opt-out antigo, troca de aparelho,
+// service worker refeito). Sem assinatura, a tela dizia "ativas" e
+// nada chegava. Se a permissão já foi dada, reativa sozinho.
 function vincularOneSignal(token) {
-  if (!token) return;
+  const id = token || identidadeNotificacao();
+  if (!id) return;
   oneSignalReady(async function(OneSignal) {
-    try { await OneSignal.login(token); } catch(e) { console.error('Erro ao vincular OneSignal:', e); }
+    try {
+      const sub = OneSignal.User && OneSignal.User.PushSubscription;
+      if (sub && !sub.optedIn && 'Notification' in window && Notification.permission === 'granted') {
+        try { await sub.optIn(); } catch(e) {}
+      }
+      await OneSignal.login(id);
+    } catch(e) { console.error('Erro ao vincular OneSignal:', e); }
   });
+}
+
+// Reenvia o horário guardado neste aparelho pro servidor, 1x por
+// sessão. Se o salvamento original falhou em silêncio (sem rede no
+// momento), o horário nunca chegava na planilha e o lembrete diário
+// não era agendado — mesmo com a tela dizendo "ativo".
+function sincronizarHorarioLembrete() {
+  const horario = sessionStorage.getItem('re-horario-lembrete') || '';
+  const token = sessionStorage.getItem('re-token') || '';
+  const email = (sessionStorage.getItem('re-email') || '').trim().toLowerCase();
+  if (!horarioValido(horario) || (!token && !email)) return;
+  const marca = 're-horario-sincronizado:' + horario;
+  if (sessionStorage.getItem(marca) === '1') return;
+  sessionStorage.setItem(marca, '1');
+  try {
+    fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      body: JSON.stringify({ acao: 'salvarHorarioLembrete', token, email, horario })
+    }).catch(function(){ sessionStorage.removeItem(marca); });
+  } catch(_) { sessionStorage.removeItem(marca); }
 }
 
 // ── NOVO v10.2 · ESTADO DA PERMISSÃO ─────────────────────
@@ -6695,6 +6738,13 @@ async function pedirPermissaoNotificacao() {
     oneSignalReady(async function(OneSignal) {
       try { await OneSignal.Notifications.requestPermission(); }
       catch(e) { console.error('Erro ao pedir permissão:', e); }
+      // Permissão dada ≠ assinatura ativa: garante o opt-in e o vínculo
+      try {
+        const sub = OneSignal.User && OneSignal.User.PushSubscription;
+        if (sub && !sub.optedIn && Notification.permission === 'granted') await sub.optIn();
+        const id = identidadeNotificacao();
+        if (id) await OneSignal.login(id);
+      } catch(e) {}
       finalizar();
     });
 
@@ -6743,7 +6793,7 @@ function passosLiberarPermissao() {
     return 'No iPhone: abra os <strong>Ajustes</strong> do aparelho → <strong>Notificações</strong> → procure <strong>Reset Emocional</strong> → ligue <strong>Permitir notificações</strong>.';
   }
   if (isAndroid) {
-    return 'No Android: toque no <strong>cadeado</strong> ao lado do endereço → <strong>Permissões</strong> → <strong>Notificações</strong> → <strong>Permitir</strong>.<br><br>Se você instalou o app na tela de início: <strong>Configurações do celular</strong> → <strong>Apps</strong> → <strong>Reset Emocional</strong> → <strong>Notificações</strong>.';
+    return 'No Android: toque no <strong>cadeado</strong> ao lado do endereço → <strong>Permissões</strong> → <strong>Notificações</strong> → <strong>Permitir</strong>.<br><br>Se você instalou o app na tela de início: <strong>Configurações do celular</strong> → <strong>Apps</strong> → <strong>Reset Emocional</strong> → <strong>Notificações</strong> → permitir.<br><br>Se a notificação às vezes atrasa ou não vem: no mesmo lugar, toque em <strong>Bateria</strong> e escolha <strong>Sem restrições</strong> (a economia de bateria do celular segura o aviso).';
   }
   return 'No computador: clique no <strong>cadeado</strong> na barra de endereço → <strong>Notificações</strong> → <strong>Permitir</strong>. Depois recarregue a página.';
 }
@@ -6928,11 +6978,12 @@ async function confirmarHorarioOnboarding() {
   // NOVO v10.2: o horário é salvo ANTES de pedir a permissão. Ele vale
   // por si só — se a pessoa negar o aviso e liberar depois, o lembrete
   // já está configurado e passa a funcionar sozinho.
-  if (token) {
+  const emailOnb = (sessionStorage.getItem('re-email') || '').trim().toLowerCase();
+  if (token || emailOnb) {
     try {
       await fetch(APPS_SCRIPT_URL, {
         method: 'POST',
-        body: JSON.stringify({ acao: 'salvarHorarioLembrete', token, horario })
+        body: JSON.stringify({ acao: 'salvarHorarioLembrete', token, email: emailOnb, horario })
       });
     } catch(e) {}
   }
@@ -7151,10 +7202,11 @@ async function salvarHorarioConfig() {
   if (btn) { btn.disabled = true; btn.textContent = 'Salvando...'; }
 
   try {
-    if (token) {
+    const emailCfg = (sessionStorage.getItem('re-email') || '').trim().toLowerCase();
+    if (token || emailCfg) {
       await fetch(APPS_SCRIPT_URL, {
         method: 'POST',
-        body: JSON.stringify({ acao: 'salvarHorarioLembrete', token, horario })
+        body: JSON.stringify({ acao: 'salvarHorarioLembrete', token, email: emailCfg, horario })
       });
     }
     salvarLembreteLocal(horario, true);
@@ -8413,7 +8465,7 @@ onAuthStateChanged(auth, async function(user){
     const email = user.email || '';
     sessionStorage.setItem('re-google', 'ok');
     if (email) sessionStorage.setItem('re-email', email);
-    if (email && typeof vincularOneSignal === 'function') vincularOneSignal(email);
+    if (email && typeof vincularOneSignal === 'function') vincularOneSignal(sessionStorage.getItem('re-token') || email);
     if (user.displayName) sessionStorage.setItem('re-nome', user.displayName);
     if (email) { try { await setDoc(doc(db, 'interessadas', email), { nome: user.displayName || '', email: email, ultimoAcesso: serverTimestamp() }, { merge: true }); } catch(_) {} }
     let completo = false;
