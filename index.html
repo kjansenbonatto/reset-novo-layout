@@ -8316,30 +8316,7 @@ function verificarBotaoRodaLanding() {
   // Esta função existe para extensões futuras.
 }
 </script>
-<script>
-// Fileira da comunidade: rola sozinha em loop, pausa ao tocar
-(function () {
-  var trilho = document.getElementById('fileira-comunidade');
-  if (!trilho) return;
-  var pausado = false, retomar = null;
-  function pausar() { pausado = true; clearTimeout(retomar); }
-  function agendar() { clearTimeout(retomar); retomar = setTimeout(function(){ pausado = false; }, 2500); }
-  ['touchstart','mousedown','wheel'].forEach(function(ev){ trilho.addEventListener(ev, pausar, {passive:true}); });
-  ['touchend','mouseup','mouseleave'].forEach(function(ev){ trilho.addEventListener(ev, agendar, {passive:true}); });
-  // Movimento bem lento e suave (pedido dela 28/12: mexia rápido demais
-  // e incomodava). Anda com fração de pixel acumulada, sem trancos.
-  var posicao = 0;
-  setInterval(function () {
-    if (pausado || document.hidden) return;
-    var tela = document.getElementById('screen-landing');
-    if (!tela || !tela.classList.contains('active')) return;
-    posicao += 0.12;
-    var terco = trilho.scrollWidth / 3;
-    if (posicao >= terco) posicao -= terco;
-    trilho.scrollLeft = posicao;
-  }, 30);
-})();
-</script>
+<!-- Fileira da comunidade: totalmente parada (decisão da Kamila 28/12/2026, ao apresentar na aula recap). Só rola manualmente, arrastando. -->
 <script>
 // ── ENTRADA: VISITANTE, CONVITE E CADEADOS ──
 function atualizarCadeados(){
