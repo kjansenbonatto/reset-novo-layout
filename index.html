@@ -8742,6 +8742,12 @@ var EMOCOES = {
 "Não dou conta":{q:"É muita coisa ao mesmo tempo, ou uma coisa só que pesa?",opts:["Muita coisa","Uma coisa só","Não sei"],emo:"Desalento ou tensão",def:"Desalento é a falta de ânimo ao perceber o cansaço e que a meta não vai ser tão fácil.",fonte:"Emocionário",perg:"Qual é a única coisa de agora?"},
 "Culpada":{q:"Tu sabe que fez algo errado, ou só acha que fez?",opts:["Sei que errei","Só acho","Não sei"],emo:"Culpa ou remorso",def:"Culpa é acreditar que tu fez algo ruim — termômetro da consciência. Remorso é quando tu sabe que errou.",fonte:"Emocionário",perg:"Isso é um fato ou uma cobrança tua contigo?"},
 "Ansiosa":{q:"Isso já aconteceu ou tu tá imaginando o que pode acontecer?",opts:["Já aconteceu","Tô imaginando","Os dois"],emo:"Medo / ansiedade",def:"A ansiedade fica na família do medo: preocupação com o que ainda não aconteceu, medo de que algo ruim aconteça.",fonte:"Goleman",perg:"O que é fato hoje, e o que é imaginação?"},
+"Tranquila":{q:"Essa calma vem mais de onde?",opts:["Corpo descansado","Cabeça quieta","Nada pesando agora"],emo:"Tranquilidade / serenidade",def:"Serenidade é a calma de quem não tá em alerta: o corpo entende que tá tudo bem e a cabeça desacelera.",fonte:"Emocionário",perg:"O que te ajuda a ficar assim?"},
+"Aliviada":{q:"O que saiu das tuas costas?",opts:["Resolvi algo","Disse o que eu precisava","Passou o que pesava"],emo:"Alívio",def:"Alívio é a sensação de que um peso saiu: a tensão que tava segurando o corpo começa a soltar.",fonte:"Emocionário",perg:"O que tu fez que trouxe esse alívio?"},
+"Leve":{q:"A leveza é mais no corpo ou na cabeça?",opts:["No corpo","Na cabeça","Nos dois"],emo:"Leveza / serenidade",def:"Leveza é quando nada tá pesando: corpo solto, cabeça sem repassar tudo o tempo todo.",fonte:"Emocionário",perg:"O que tu soltou pra ficar leve?"},
+"Contente":{q:"O que te deixou contente?",opts:["Algo bom aconteceu","Consegui algo","Só tô bem hoje"],emo:"Alegria",def:"Alegria é a energia que sobe quando algo faz bem — e ela também merece ser registrada, não só o que pesa.",fonte:"Emocionário",perg:"O que tu quer guardar desse momento?"},
+"Orgulhosa de mim":{q:"Do que tu tá orgulhosa?",opts:["Disse não / me posicionei","Fiz o que eu precisava","Cuidei de mim"],emo:"Orgulho / satisfação",def:"Orgulho de si é reconhecer o que tu fez por ti. É a prova, no teu dia, de que saber tá virando viver.",fonte:"Emocionário",perg:"O que isso mostra sobre ti?"},
+"Dia comum":{q:"Como tá teu corpo hoje?",opts:["Cansado","Tranquilo","Tenso"],emo:"Dia comum — e tá tudo bem",def:"Nem todo dia é problema, nem todo dia é vitória. Dia comum também conta: é nele que a tua vida acontece, e uma necessidade pequena continua sendo necessidade.",fonte:"Emocionário",perg:"O que tu tava precisando hoje, mesmo sendo um dia comum?"},
 "Tô assim":{q:"Onde tu sente mais no corpo?",opts:["Peito apertado","Cabeça pesada","Ombros tensos","Vontade de chorar"],emo:"Confusão",def:"Confusão é uma mistura de sentimentos, sem saber ao certo o que tu sente. O primeiro passo é descobrir quais emoções estão presentes.",fonte:"Emocionário",perg:"Se fosse dar um nome, qual palavra chega mais perto?"},
 "Não sei":{q:"Onde tu sente mais no corpo?",opts:["Peito apertado","Cabeça pesada","Ombros tensos","Vontade de chorar"],emo:"Confusão",def:"Confusão é uma mistura de sentimentos, sem saber ao certo o que tu sente. O primeiro passo é descobrir quais emoções estão presentes.",fonte:"Emocionário",perg:"Se fosse dar um nome, qual palavra chega mais perto?"}
 };
@@ -8805,13 +8811,14 @@ function reiniciarEmocoes(){
 }
 function guardarEmocaoNoDiario(){
   var d = EMOCOES[emoPalavra] || {};
-  var mapa = {"Cansada":"Tristeza","Me cobrando":"Culpa","Me comparando":"Inveja","Pesada":"Tristeza","Cabeça que não para":"Ansiedade","Vazia":"Tristeza","Culpada":"Culpa","Ansiosa":"Ansiedade"};
+  var mapa = {"Cansada":"Tristeza","Me cobrando":"Culpa","Me comparando":"Inveja","Pesada":"Tristeza","Cabeça que não para":"Ansiedade","Vazia":"Tristeza","Culpada":"Culpa","Ansiosa":"Ansiedade","Tranquila":"Serenidade","Aliviada":"Serenidade","Leve":"Serenidade","Contente":"Alegria","Orgulhosa de mim":"Satisfação","Dia comum":"Serenidade"};
+  var palavrasPositivas = ["Tranquila","Aliviada","Leve","Contente","Orgulhosa de mim","Dia comum"];
   document.getElementById('screen-emocoes').classList.remove('active');
   startDiary();
   var marcada = mapa[emoPalavra] || null;
   if (emoPalavra === 'Cansada' && emoResposta === 'Sono / corpo') marcada = 'Tédio (sem vontade de nada, tudo parece igual)';
   if (emoPalavra === 'Me cobrando' && emoResposta === 'Dos outros') marcada = 'Vergonha';
-  state = { step: 3, mode: 'challenging', emotion: marcada, refinedNeed: null, eventText: '', bodyText: '', celebrateText: '', action: null, customAction: '', diagRespostas: {}, diagVariantes: {}, diagNeed: null, chosenNeed: emoNecessidade || null, pastEntry: null, _shortcutOpen: !!emoNecessidade, gratidoes: ['', '', ''], pensamentoRegistro: '', provaPensamentoRegistro: '', pensamentoRegistroUltimaEtapa: 1.5, emoFerramenta: { palavra: emoPalavra, resposta: emoResposta, emocao: d.emo || '', necessidade: emoNecessidade || '', necessidadeRotulo: emoNecessidadeRotulo || '' } };
+  state = { step: 3, mode: palavrasPositivas.indexOf(emoPalavra) >= 0 ? 'positive' : 'challenging', emotion: marcada, refinedNeed: null, eventText: '', bodyText: '', celebrateText: '', action: null, customAction: '', diagRespostas: {}, diagVariantes: {}, diagNeed: null, chosenNeed: emoNecessidade || null, pastEntry: null, _shortcutOpen: !!emoNecessidade, gratidoes: ['', '', ''], pensamentoRegistro: '', provaPensamentoRegistro: '', pensamentoRegistroUltimaEtapa: 1.5, emoFerramenta: { palavra: emoPalavra, resposta: emoResposta, emocao: d.emo || '', necessidade: emoNecessidade || '', necessidadeRotulo: emoNecessidadeRotulo || '' } };
   render();
   window.scrollTo(0,0);
 }
