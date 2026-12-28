@@ -2584,6 +2584,38 @@ body.theme-aquarela:not(.theme-light) #ciclo-acao-card .ciclo-pergunta,body.them
 body.theme-aquarela:not(.theme-light) #ciclo-acao-card .ciclo-opcao{color:#F4ECDF !important;border-color:rgba(244,236,223,.3) !important;}
 body.theme-aquarela:not(.theme-light) #ciclo-acao-card .ciclo-campo{background:#1B1712 !important;color:#F4ECDF !important;border-color:rgba(244,236,223,.2) !important;}
 body.theme-aquarela:not(.theme-light) #ciclo-acao-card .ciclo-fechar{color:rgba(244,236,223,.55) !important;}
+
+/* Horário da preocupação dentro do Desacelera (28/12/2026, só app de teste) */
+.preoc-intro{font-family:'Lora',serif;font-style:italic;font-size:15px;color:var(--text-secondary);line-height:1.65;margin:0 0 22px;text-align:center;}
+.preoc-box{background:#FFF9F1;border:1.5px solid rgba(73,94,61,.18);border-radius:20px;padding:18px;margin:0 0 16px;box-shadow:0 6px 22px rgba(120,80,40,.07);font-family:'Poppins',sans-serif;}
+.preoc-box.revisao{border-color:rgba(232,96,28,.45);background:rgba(232,96,28,.07);}
+.preoc-rotulo{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#E8601C;font-weight:600;margin:0 0 8px;}
+.preoc-pergunta{font-family:'Playfair Display',serif;font-size:21px;line-height:1.35;color:#231E18;margin:0 0 14px;}
+.preoc-texto{font-size:13.5px;line-height:1.65;color:rgba(35,30,24,.68);margin:0 0 14px;}
+.preoc-campo{width:100%;box-sizing:border-box;border:1.5px solid rgba(73,94,61,.25);border-radius:16px;background:#F4ECDF;padding:15px 16px;font-family:'Poppins',sans-serif;font-size:16px;line-height:1.5;color:#231E18;margin:0 0 12px;}
+.preoc-btn{display:block;width:100%;box-sizing:border-box;padding:15px;border-radius:999px;border:none;background:#E8601C;color:#fff;font-family:'Poppins',sans-serif;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 10px 26px rgba(232,96,28,.24);}
+.preoc-btn.secundario{background:transparent;color:#495E3D;border:1.5px solid rgba(73,94,61,.35);box-shadow:none;margin-top:10px;}
+.preoc-lista{display:flex;flex-direction:column;gap:10px;margin:0 0 16px;}
+.preoc-item{display:flex;gap:10px;align-items:flex-start;background:#FFF9F1;border:1.5px solid rgba(73,94,61,.18);border-left:4px solid #495E3D;border-radius:16px;padding:14px 16px;font-family:'Poppins',sans-serif;box-shadow:0 5px 18px rgba(120,80,40,.06);}
+.preoc-item-corpo{flex:1;min-width:0;}
+.preoc-item-texto{display:block;font-size:15px;line-height:1.55;color:#231E18;overflow-wrap:anywhere;}
+.preoc-item-meta{display:block;font-size:12px;line-height:1.5;color:rgba(35,30,24,.58);margin-top:4px;}
+.preoc-apagar{flex:0 0 auto;background:none;border:none;color:rgba(35,30,24,.48);font-family:'Poppins',sans-serif;font-size:12px;cursor:pointer;padding:4px;text-decoration:underline;}
+.preoc-horario-linha{display:flex;align-items:center;justify-content:space-between;gap:14px;}
+.preoc-horario{box-sizing:border-box;border:1.5px solid rgba(73,94,61,.28);border-radius:14px;background:#F4ECDF;padding:11px 12px;font-family:'Poppins',sans-serif;font-size:16px;color:#231E18;}
+.preoc-opcoes{display:flex;gap:10px;margin:0 0 14px;}
+.preoc-opcao{flex:1;padding:14px 8px;border-radius:999px;border:1.5px solid rgba(73,94,61,.32);background:transparent;color:#231E18;font-family:'Poppins',sans-serif;font-size:15px;font-weight:600;cursor:pointer;}
+.preoc-opcao.sel{background:#E8601C;border-color:#E8601C;color:#fff;}
+.preoc-agora-nao{display:block;margin:14px auto 0;background:none;border:none;color:var(--text-tertiary);font-family:'Poppins',sans-serif;font-size:13px;cursor:pointer;padding:6px;text-decoration:underline;}
+.preoc-vazio{font-size:14px;line-height:1.65;color:rgba(35,30,24,.62);text-align:center;margin:0 0 18px;font-family:'Poppins',sans-serif;}
+body.theme-aquarela:not(.theme-light) .preoc-box,body.theme-aquarela:not(.theme-light) .preoc-item{background:#2A231B !important;border-color:rgba(244,236,223,.16) !important;}
+body.theme-aquarela:not(.theme-light) .preoc-box.revisao{background:rgba(217,122,61,.12) !important;border-color:rgba(217,122,61,.45) !important;}
+body.theme-aquarela:not(.theme-light) .preoc-pergunta,body.theme-aquarela:not(.theme-light) .preoc-item-texto{color:#F4ECDF !important;}
+body.theme-aquarela:not(.theme-light) .preoc-texto,body.theme-aquarela:not(.theme-light) .preoc-item-meta,body.theme-aquarela:not(.theme-light) .preoc-vazio{color:rgba(244,236,223,.68) !important;}
+body.theme-aquarela:not(.theme-light) .preoc-campo,body.theme-aquarela:not(.theme-light) .preoc-horario{background:#1B1712 !important;color:#F4ECDF !important;border-color:rgba(244,236,223,.2) !important;}
+body.theme-aquarela:not(.theme-light) .preoc-btn.secundario,body.theme-aquarela:not(.theme-light) .preoc-opcao{color:#F4ECDF !important;border-color:rgba(244,236,223,.32) !important;}
+body.theme-aquarela:not(.theme-light) .preoc-opcao.sel{background:#E8601C !important;border-color:#E8601C !important;color:#fff !important;}
+body.theme-aquarela:not(.theme-light) .preoc-apagar{color:rgba(244,236,223,.58) !important;}
 </style></head>
 <body class="theme-aquarela">
 
@@ -2917,6 +2949,15 @@ body.theme-aquarela:not(.theme-light) #ciclo-acao-card .ciclo-fechar{color:rgba(
       <div class="exercise-card-body">
         <div class="exercise-card-title">Reset nos Pensamentos</div>
         <div class="exercise-card-desc">Use o frio para interromper pensamentos acelerados</div>
+      </div>
+      <div class="exercise-card-arrow">›</div>
+    </div>
+
+    <div class="exercise-card" id="card-horario-preocupacao" onclick="openExercise('preocupacao')">
+      <div class="exercise-card-icon" style="background:rgba(232,96,26,0.12);"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#495E3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2"/><path d="M12 2.8v1.7M21.2 12h-1.7" stroke="#E8601C"/></svg></div>
+      <div class="exercise-card-body">
+        <div class="exercise-card-title">Horário da preocupação</div>
+        <div class="exercise-card-desc">Estaciona agora, olha na hora marcada</div>
       </div>
       <div class="exercise-card-arrow">›</div>
     </div>
@@ -5769,6 +5810,8 @@ function abrirPratica() {
   document.querySelectorAll('#screen-exercises .exercise-card').forEach(function(c){ c.style.display=''; });
   var diario=document.getElementById('card-meu-reset-diario');
   if (diario) diario.style.display = sessionStorage.getItem('re-auth')==='ok' ? '' : 'none';
+  var preoc=document.getElementById('card-horario-preocupacao');
+  if (preoc) preoc.style.display = 'none'; // Horário da preocupação mora no Desacelera
   var titulo=document.querySelector('#screen-exercises .exercises-title');
   if (titulo) titulo.innerHTML='<em>Prática</em>';
   openExercises();
@@ -5835,6 +5878,7 @@ function renderExercise(type) {
   else if (type === 'cold') renderCold(c);
   else if (type === 'letter') renderLetter(c);
   else if (type === 'escrita') renderEscritaTerapeutica(c);
+  else if (type === 'preocupacao') renderPreocupacao(c);
 }
 
 // ── EXERCÍCIO 1: RESETA E RESPIRA ─────────────────────
@@ -6594,7 +6638,8 @@ const EXERCICIO_NOMES = {
   sensory: 'Reset na Ansiedade',
   cold:    'Reset nos Pensamentos',
   letter:  'Carta para o Futuro',
-  escrita: 'Resetando'
+  escrita: 'Resetando',
+  preocupacao: 'Horário da preocupação'
 };
 
 async function registrarUsoExercicio(tipo) {
@@ -9105,6 +9150,274 @@ function guardarCiclo(){
     setTimeout(function(){ card.style.display = 'none'; }, 3500);
   }
   cicloRegistroAtual = null; cicloResultado = '';
+}
+</script>
+
+
+<script>
+// ── HORÁRIO DA PREOCUPAÇÃO (dentro do Desacelera) ─────
+// 28/12/2026 (?v=74), só no app de teste, decisão da Kamila.
+// Estaciona em 10 segundos e olha na hora marcada. Sem
+// cobrança: não revisar não vira pendência. O envio pra
+// planilha fica preparado (salvarPreocupacao); o script
+// atual ignora até a migração pro original.
+var preocupacaoFila = [];
+var preocupacaoIndice = 0;
+var preocupacaoEscolha = '';
+
+function preocChave(){
+  var id = (sessionStorage.getItem('re-email') || sessionStorage.getItem('re-token') || 'default').toLowerCase();
+  return 're-preocupacoes-' + id;
+}
+function preocCarregar(){
+  var dados = null;
+  try { dados = JSON.parse(localStorage.getItem(preocChave()) || 'null'); } catch(_){}
+  if (!dados || typeof dados !== 'object') dados = {};
+  if (!/^\d{2}:\d{2}$/.test(dados.horario || '')) dados.horario = '18:00';
+  if (!Array.isArray(dados.estacionadas)) dados.estacionadas = [];
+  if (!Array.isArray(dados.historico)) dados.historico = [];
+  return dados;
+}
+function preocSalvar(dados){
+  try { localStorage.setItem(preocChave(), JSON.stringify(dados)); } catch(_){}
+}
+function preocRevisarEm(quando, horario){
+  var d = new Date(quando);
+  var partes = String(horario || '18:00').split(':');
+  var alvo = new Date(d.getFullYear(), d.getMonth(), d.getDate(), parseInt(partes[0],10)||18, parseInt(partes[1],10)||0, 0, 0);
+  if (alvo.getTime() <= d.getTime()) alvo.setDate(alvo.getDate() + 1);
+  return alvo.toISOString();
+}
+function preocDevidas(dados){
+  var agora = Date.now();
+  return dados.estacionadas.filter(function(item){
+    var quando = item.revisarEm ? new Date(item.revisarEm).getTime() : 0;
+    return quando && quando <= agora;
+  });
+}
+function preocDataHora(iso){
+  try {
+    var d = new Date(iso);
+    return d.toLocaleDateString('pt-BR', { weekday:'long', day:'2-digit', month:'long' }) +
+      ' às ' + d.toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit' });
+  } catch(_){ return ''; }
+}
+function preocEscapar(t){
+  return (typeof diarioEscapar === 'function') ? diarioEscapar(t) : String(t || '');
+}
+function preocSync(){
+  try { if (window.__reAgendarSync) window.__reAgendarSync(); } catch(_){}
+}
+function preocEnviarPlanilha(item, resultado, passo, horario){
+  try {
+    if (typeof APPS_SCRIPT_URL === 'undefined' || APPS_SCRIPT_URL.startsWith('COLE')) return;
+    fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      body: JSON.stringify({
+        acao: 'salvarPreocupacao',
+        token: sessionStorage.getItem('re-token') || '',
+        email: sessionStorage.getItem('re-email') || '',
+        nome: sessionStorage.getItem('re-nome') || '',
+        preocupacao: item.texto || '',
+        resultado: resultado,
+        passo: passo || '',
+        horario: horario || '',
+        preocupacaoId: item.id || '',
+        estacionadaEm: item.quando || '',
+        revisadaEm: new Date().toISOString()
+      })
+    }).catch(function(){});
+  } catch(_){}
+}
+
+function renderPreocupacao(c){
+  c = c || document.getElementById('exercise-detail-content');
+  if (!c) return;
+  var titulo = document.getElementById('exercise-detail-title');
+  if (titulo) titulo.textContent = 'Horário da preocupação';
+  var dados = preocCarregar();
+  var devidas = preocDevidas(dados);
+
+  if (exerciseStep === 2) {
+    c.innerHTML =
+      '<p class="preoc-intro">Horário da preocupação 🧡</p>' +
+      '<h2 class="emo-titulo">Pronto por <em>hoje</em>.</h2>' +
+      '<div class="emo-divisor"></div>' +
+      '<p class="emo-sub">Tu olhou o que tava estacionado e decidiu o que fazer com cada coisa. O resto pode descansar.</p>' +
+      '<button class="preoc-btn" onclick="preocVoltarPrincipal()">Estacionar outra preocupação</button>' +
+      '<button class="preoc-btn secundario" onclick="backToExercises()">Voltar pro Desacelera</button>';
+    return;
+  }
+
+  if (exerciseStep === 1) {
+    if (!preocupacaoFila.length) preocupacaoFila = devidas.map(function(item){ return item.id; });
+    var atualId = preocupacaoFila[preocupacaoIndice];
+    var atual = dados.estacionadas.filter(function(item){ return item.id === atualId; })[0];
+    if (!atual) {
+      if (preocupacaoIndice < preocupacaoFila.length - 1) {
+        preocupacaoIndice++; preocupacaoEscolha = ''; renderPreocupacao(c); return;
+      }
+      exerciseStep = 2; renderPreocupacao(c); preocSync(); return;
+    }
+    var total = preocupacaoFila.length;
+    c.innerHTML =
+      '<p class="preoc-intro">Teu horário da preocupação chegou 🧡<br>' + (preocupacaoIndice + 1) + ' de ' + total + '</p>' +
+      '<div class="preoc-box revisao">' +
+        '<p class="preoc-rotulo">Tu estacionou</p>' +
+        '<p class="preoc-pergunta">“' + preocEscapar(atual.texto) + '”</p>' +
+        '<p class="preoc-texto">Dá pra fazer alguma coisa sobre isso?</p>' +
+        '<div class="preoc-opcoes">' +
+          '<button class="preoc-opcao' + (preocupacaoEscolha === 'sim' ? ' sel' : '') + '" onclick="preocEscolher(\'sim\')">Sim</button>' +
+          '<button class="preoc-opcao' + (preocupacaoEscolha === 'nao' ? ' sel' : '') + '" onclick="preocEscolher(\'nao\')">Não</button>' +
+        '</div>' +
+        (preocupacaoEscolha === 'sim'
+          ? '<p class="preoc-texto">Qual é um passo pequeno?</p>' +
+            '<input class="preoc-campo" id="preoc-passo" type="text" placeholder="Um passo pequeno, se quiser escrever…" autocomplete="off">' +
+            '<button class="preoc-btn" onclick="preocConcluirRevisao()">Guardar este passo 🧡</button>'
+          : '') +
+        (preocupacaoEscolha === 'nao'
+          ? '<p class="preoc-texto">Então solta por hoje. Não é desistir — é não carregar o que não tá nas tuas mãos agora.</p>' +
+            '<button class="preoc-btn" onclick="preocConcluirRevisao()">Soltar por hoje 🧡</button>'
+          : '') +
+      '</div>' +
+      '<button class="preoc-agora-nao" onclick="preocVoltarPrincipal()">Agora não</button>';
+    return;
+  }
+
+  exerciseStep = 0;
+  var lista = dados.estacionadas.length
+    ? '<h3 class="pens-hist-titulo">Estacionadas</h3><div class="preoc-lista">' + dados.estacionadas.map(function(item){
+        var devida = devidas.some(function(d){ return d.id === item.id; });
+        return '<div class="preoc-item"><div class="preoc-item-corpo">' +
+          '<span class="preoc-item-texto">“' + preocEscapar(item.texto) + '”</span>' +
+          '<span class="preoc-item-meta">' + (devida ? 'Hora de olhar: agora' : 'Hora de olhar: ' + preocEscapar(preocDataHora(item.revisarEm))) + '</span>' +
+          '</div><button class="preoc-apagar" onclick="preocApagar(\'' + preocEscapar(item.id) + '\')">apagar</button></div>';
+      }).join('') + '</div>'
+    : '<p class="preoc-vazio">Nada estacionado agora. Quando uma preocupação apertar, deixa ela aqui e volta pra teu dia. 🧡</p>';
+
+  var historico = dados.historico.length
+    ? '<h3 class="pens-hist-titulo">O que tu já olhou</h3>' + dados.historico.slice(0, 10).map(function(h){
+        return '<div class="pens-hist-item"><span class="pens-hist-data">' + preocEscapar(preocDataHora(h.quando)) + '</span>' +
+          '<span class="pens-hist-pens">“' + preocEscapar(h.texto) + '”</span>' +
+          '<span class="pens-hist-prova">' + (h.resultado === 'passo'
+            ? 'Passo pequeno: ' + preocEscapar(h.passo || 'decidiu agir, sem escrever o passo')
+            : 'Soltou por aquele dia') + '</span></div>';
+      }).join('')
+    : '';
+
+  c.innerHTML =
+    '<p class="preoc-intro">A preocupação não precisa morar o dia todo na tua cabeça. Estaciona agora e olha só na hora marcada.</p>' +
+    (devidas.length
+      ? '<div class="preoc-box revisao"><p class="preoc-rotulo">Chegou a hora 🧡</p>' +
+        '<p class="preoc-pergunta">Teu horário da preocupação chegou.</p>' +
+        '<p class="preoc-texto">' + devidas.length + (devidas.length === 1 ? ' preocupação estacionada' : ' preocupações estacionadas') + ' pra olhar, uma de cada vez. Se agora não der, tá tudo bem — ela espera, sem cobrança.</p>' +
+        '<button class="preoc-btn" onclick="preocComecarRevisao()">Olhar agora</button></div>'
+      : '') +
+    '<div class="preoc-box">' +
+      '<p class="preoc-rotulo">Estacionar agora</p>' +
+      '<p class="preoc-pergunta">O que tá te preocupando?</p>' +
+      '<input class="preoc-campo" id="preoc-nova" type="text" placeholder="Escreve em poucas palavras…" autocomplete="off" onkeydown="if(event.key===\'Enter\')preocEstacionar()">' +
+      '<button class="preoc-btn" onclick="preocEstacionar()">Estacionar 🧡</button>' +
+    '</div>' +
+    lista +
+    '<div class="preoc-box"><div class="preoc-horario-linha"><div>' +
+      '<p class="preoc-rotulo">Hora marcada</p>' +
+      '<p class="preoc-texto" style="margin:0">Todo dia, neste horário, tu olha o que estacionou.</p></div>' +
+      '<input class="preoc-horario" id="preoc-horario" type="time" value="' + preocEscapar(dados.horario) + '" onchange="preocMudarHorario(this.value)">' +
+    '</div></div>' +
+    historico;
+}
+
+function preocEstacionar(){
+  var campo = document.getElementById('preoc-nova');
+  var texto = campo ? campo.value.trim() : '';
+  if (!texto) { if (campo) campo.focus(); return; }
+  var dados = preocCarregar();
+  var agora = new Date();
+  dados.estacionadas.push({
+    id: (typeof gerarId === 'function') ? gerarId() : String(Date.now()),
+    texto: texto,
+    quando: agora.toISOString(),
+    revisarEm: preocRevisarEm(agora, dados.horario)
+  });
+  preocSalvar(dados);
+  exerciseStep = 0;
+  renderPreocupacao();
+  window.scrollTo(0, 0);
+}
+function preocApagar(id){
+  var dados = preocCarregar();
+  dados.estacionadas = dados.estacionadas.filter(function(item){ return item.id !== id; });
+  preocSalvar(dados);
+  renderPreocupacao();
+}
+function preocMudarHorario(valor){
+  if (!/^\d{2}:\d{2}$/.test(valor || '')) return;
+  var dados = preocCarregar();
+  dados.horario = valor;
+  // Quem ainda não chegou na hora passa a olhar no novo horário;
+  // quem já estava na hora continua esperando, sem cobrança.
+  var agora = Date.now();
+  dados.estacionadas.forEach(function(item){
+    if (!item.revisarEm || new Date(item.revisarEm).getTime() > agora) {
+      item.revisarEm = preocRevisarEm(new Date(), valor);
+    }
+  });
+  preocSalvar(dados);
+  renderPreocupacao();
+}
+function preocComecarRevisao(){
+  var dados = preocCarregar();
+  preocupacaoFila = preocDevidas(dados).map(function(item){ return item.id; });
+  preocupacaoIndice = 0;
+  preocupacaoEscolha = '';
+  if (!preocupacaoFila.length) { renderPreocupacao(); return; }
+  exerciseStep = 1;
+  renderPreocupacao();
+  preocSync();
+  window.scrollTo(0, 0);
+}
+function preocEscolher(escolha){
+  preocupacaoEscolha = escolha;
+  renderPreocupacao();
+}
+function preocConcluirRevisao(){
+  var dados = preocCarregar();
+  var atualId = preocupacaoFila[preocupacaoIndice];
+  var atual = dados.estacionadas.filter(function(item){ return item.id === atualId; })[0];
+  if (!atual || !preocupacaoEscolha) return;
+  var campo = document.getElementById('preoc-passo');
+  var passo = (preocupacaoEscolha === 'sim' && campo) ? campo.value.trim() : '';
+  var resultado = preocupacaoEscolha === 'sim' ? 'passo' : 'soltou';
+  dados.estacionadas = dados.estacionadas.filter(function(item){ return item.id !== atualId; });
+  dados.historico.unshift({
+    id: atual.id, texto: atual.texto, resultado: resultado, passo: passo,
+    quando: new Date().toISOString(), estacionadaEm: atual.quando || ''
+  });
+  dados.historico = dados.historico.slice(0, 60);
+  preocSalvar(dados);
+  preocEnviarPlanilha(atual, resultado, passo, dados.horario);
+  preocupacaoEscolha = '';
+  if (preocupacaoIndice < preocupacaoFila.length - 1) {
+    preocupacaoIndice++;
+    exerciseStep = 1;
+  } else {
+    preocupacaoFila = [];
+    preocupacaoIndice = 0;
+    exerciseStep = 2;
+  }
+  renderPreocupacao();
+  preocSync();
+  window.scrollTo(0, 0);
+}
+function preocVoltarPrincipal(){
+  preocupacaoFila = [];
+  preocupacaoIndice = 0;
+  preocupacaoEscolha = '';
+  exerciseStep = 0;
+  renderPreocupacao();
+  preocSync();
+  window.scrollTo(0, 0);
 }
 </script>
 
