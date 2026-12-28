@@ -8450,8 +8450,10 @@ function renderMeuDiario(){
       (diarioFotoTemp
         ? '<img class="md-foto-previa" src="' + diarioFotoTemp + '" alt="Foto do momento">' +
           '<button class="md-foto-remover" onclick="diarioRemoverFoto()">Tirar essa foto</button>'
-        : '<label class="md-foto-btn" for="md-foto-input">📷 Adicionar uma foto do momento</label>') +
+        : '<label class="md-foto-btn" for="md-foto-input">📷 Adicionar uma foto do momento</label>' +
+          '<label class="md-foto-btn" for="md-camera-input">📸 Tirar uma foto agora</label>') +
       '<input type="file" id="md-foto-input" accept="image/*" style="display:none" onchange="diarioFotoEscolhida(this)">' +
+      '<input type="file" id="md-camera-input" accept="image/*" capture="environment" style="display:none" onchange="diarioFotoEscolhida(this)">' +
       (diarioMidiaTemp
         ? (diarioMidiaTemp.tipo === 'video'
             ? '<video class="md-midia" src="' + diarioMidiaTemp.url + '" controls playsinline></video>'
