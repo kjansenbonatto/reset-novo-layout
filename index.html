@@ -2650,6 +2650,23 @@ body.theme-aquarela:not(.theme-light) .nao-opcao,body.theme-aquarela:not(.theme-
 body.theme-aquarela:not(.theme-light) .nao-opcao.sel{background:#E8601C !important;border-color:#E8601C !important;color:#fff !important;}
 body.theme-aquarela:not(.theme-light) .rev-frase{border-left-color:#A9C29A !important;}
 body.theme-aquarela:not(.theme-light) .nao-resumo{background:rgba(169,194,154,.14) !important;color:#F4ECDF !important;}
+/* Treina teu não ampliado: minha frase, contraproposta, medo x fato, mini-trilha (28/12/2026, só app de teste) */
+.nao-minha{background:rgba(232,96,28,.08);border:1.5px solid rgba(232,96,28,.4);border-radius:18px;padding:16px 18px;margin:0 0 14px;text-align:center;}
+.nao-minha-rotulo{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#E8601C;font-weight:600;margin:0 0 8px;font-family:'Poppins',sans-serif;}
+.nao-minha-frase{font-family:'Playfair Display',serif;font-size:20px;line-height:1.4;color:#231E18;margin:0 0 10px;}
+.nao-aviso{font-family:'Poppins',sans-serif;font-size:13.5px;line-height:1.6;color:rgba(35,30,24,.68);margin:-2px 0 12px;}
+.nao-trocar{background:none;border:none;padding:2px 0;font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;color:#E8601C;cursor:pointer;text-decoration:underline;}
+.nao-dia{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;text-align:left;background:#FFF9F1;border:1.5px solid rgba(73,94,61,.25);border-radius:16px;padding:14px 16px;margin:0 0 10px;cursor:pointer;font-family:'Poppins',sans-serif;color:#231E18;}
+.nao-dia-num{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:rgba(73,94,61,.14);color:#495E3D;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;}
+.nao-dia.feito{border-color:rgba(232,96,28,.55);}
+.nao-dia.feito .nao-dia-num{background:#E8601C;color:#fff;}
+.nao-dia-txt{font-size:15px;font-weight:600;line-height:1.4;}
+.nao-dia-sub{font-size:12.5px;font-weight:400;color:rgba(35,30,24,.6);line-height:1.45;}
+body.theme-aquarela:not(.theme-light) .nao-minha{background:rgba(217,122,61,.12) !important;}
+body.theme-aquarela:not(.theme-light) .nao-minha-frase{color:#F4ECDF !important;}
+body.theme-aquarela:not(.theme-light) .nao-aviso{color:rgba(244,236,223,.68) !important;}
+body.theme-aquarela:not(.theme-light) .nao-dia{background:#2A231B !important;color:#F4ECDF !important;border-color:rgba(244,236,223,.2) !important;}
+body.theme-aquarela:not(.theme-light) .nao-dia-sub{color:rgba(244,236,223,.62) !important;}
 </style></head>
 <body class="theme-aquarela">
 
@@ -9807,7 +9824,10 @@ function escadaTrancadoHtml(rotulo, meses, oQueE){
 var FRASES_NAO = [
   { grupo: 'Pra ganhar tempo', frases: [
     'Preciso olhar minha agenda e te respondo amanhã.',
-    'Deixa eu pensar e te falo mais tarde, tá?'
+    'Deixa eu pensar e te falo mais tarde, tá?',
+    'Agora eu não consigo te responder. Te falo ainda hoje.',
+    'Preciso pensar antes de dizer sim. Te respondo depois.',
+    'Deixa eu ver como tá meu dia e já te digo.'
   ]},
   { grupo: 'Família pedindo favor', frases: [
     'Hoje eu não consigo, mas obrigada por pensar em mim.',
@@ -9826,13 +9846,55 @@ var FRASES_NAO = [
   { grupo: 'Convite que tu não quer', frases: [
     'Obrigada pelo convite, mas dessa vez eu vou passar.',
     'Hoje eu preciso ficar em casa e descansar. A gente se vê na próxima.'
+  ]},
+  { grupo: 'Nem sim, nem não — contraproposta',
+    aviso: 'Contraproposta só quando tu quer de verdade — não por medo da pessoa ficar brava.',
+    frases: [
+    'Quatro horas eu não consigo, mas consigo ficar uma.',
+    'Hoje não dá pra mim. Amanhã de manhã eu consigo.',
+    'Não consigo fazer tudo, mas consigo fazer essa parte.',
+    'Dessa vez eu não vou, mas quero te ver outro dia. Que tal sábado?'
+  ]},
+  { grupo: 'Se a pessoa insistir', frases: [
+    'Eu entendo que tu tá precisando, e mesmo assim hoje eu não consigo.',
+    'Eu sei que tu contava comigo. Dessa vez não vai dar pra mim.',
+    'Entendo tua pressa, mas eu preciso olhar minha agenda antes de responder.',
+    'Eu ouvi teu pedido, e minha resposta continua sendo que hoje eu não consigo.'
+  ]},
+  { grupo: 'Quando jogam um problema pra ti resolver', frases: [
+    'Eu te ajudo a pensar, mas resolver por ti eu não consigo.',
+    'O que tu já tentou fazer sobre isso?',
+    'Posso te ouvir agora. A decisão precisa ser tua.'
+  ]},
+  { grupo: 'Pedir ajuda e delegar', frases: [
+    'Tu consegue fazer isso hoje? Eu tô sobrecarregada.',
+    'Preciso que tu assuma essa parte. Sozinha eu não dou conta.',
+    'Me ajuda com isso? Não precisa ser do meu jeito, só precisa ser feito.'
   ]}
 ];
-var naoEtapa = 0; // 0 início/frases · 1 ensaiar · 2 depois · 3 guardado · 4 trancado
+// Mini-trilha de 7 dias dentro do Treina teu não: leve, no ritmo
+// dela, sem sequência punitiva — pode pular e voltar quando quiser.
+var TRILHA_NAO = [
+  { titulo: 'Escolhe tua frase pra ganhar tempo', sub: 'A frase que sai antes do sim automático' },
+  { titulo: 'Treina repetir quando insistirem', sub: 'Acolher e repetir, sem desculpa nova' },
+  { titulo: 'Monta uma contraproposta', sub: 'Nem tudo, nem nada: o meio que cabe em ti' },
+  { titulo: 'Diz não sem se desculpar demais', sub: 'Agradecer e dizer não, sem explicação longa' },
+  { titulo: 'Reconhece o pensamento “eu devo agradar”', sub: 'Só reconhecer, sem escrever nada' },
+  { titulo: 'Testa: medo x fato', sub: 'O que tu imagina x o que acontece de verdade' },
+  { titulo: 'Revisa teus nãos da semana 🧡', sub: 'Olhar o que tu já viveu, sem cobrança' }
+];
+var NAO_RESULTADOS = ['Disse não', 'Fiz uma contraproposta', 'Ganhei tempo e decidi depois', 'Disse sim querendo dizer não'];
+var NAO_MEDO_OPCOES = ['Vai ficar brava comigo', 'Vai me achar egoísta', 'Vai se afastar', 'Não sei'];
+var NAO_FATO_OPCOES = ['Ficou tudo bem', 'Ficou chateada, mas passou', 'Ficou brava mesmo', 'Ainda não sei'];
+var naoEtapa = 0; // 0 início/frases · 1 ensaiar · 2 depois · 3 guardado · 4 trancado · 5 minha frase · 6 mini-trilha · 7 dia da trilha
 var naoFraseEscolhida = '';
 var naoResultado = '';
 var naoSentiu = '';
+var naoMedo = '';
+var naoFato = '';
 var naoGuardadoTipo = '';
+var naoTrilhaDia = 0;
+var naoTrilhaEscolha = '';
 
 function naoChave(){
   return 're-treino-nao-' + escadaId();
@@ -9843,6 +9905,9 @@ function naoCarregar(){
   if (!dados || typeof dados !== 'object') dados = {};
   if (!Array.isArray(dados.ensaios)) dados.ensaios = [];
   if (!Array.isArray(dados.registros)) dados.registros = [];
+  if (typeof dados.minhaFrase !== 'string') dados.minhaFrase = '';
+  if (!dados.trilha || typeof dados.trilha !== 'object') dados.trilha = {};
+  if (!dados.trilha.feitos || typeof dados.trilha.feitos !== 'object') dados.trilha.feitos = {};
   return dados;
 }
 function naoSalvar(dados){
@@ -9855,15 +9920,23 @@ function naoNaoDoMes(dados){
     return r.resultado === 'Disse não' && d.getMonth() === agora.getMonth() && d.getFullYear() === agora.getFullYear();
   }).length;
 }
+function naoContaMes(dados, resultado){
+  var agora = new Date();
+  return dados.registros.filter(function(r){
+    var d = new Date(r.quando);
+    return r.resultado === resultado && d.getMonth() === agora.getMonth() && d.getFullYear() === agora.getFullYear();
+  }).length;
+}
 function abrirTreinoNao(){
   document.querySelectorAll('.screen.active').forEach(function(el){ el.classList.remove('active'); });
   document.getElementById('screen-treino-nao').classList.add('active');
   naoEtapa = escadaLiberado(ESCADA_TEMPOS.treinoNao) ? 0 : 4;
-  naoResultado = ''; naoSentiu = '';
+  naoResultado = ''; naoSentiu = ''; naoMedo = ''; naoFato = ''; naoTrilhaEscolha = '';
   renderTreinoNao();
   window.scrollTo(0, 0);
 }
 function voltarTreinoNao(){
+  if (naoEtapa === 7) { naoEtapa = 6; renderTreinoNao(); window.scrollTo(0, 0); return; }
   if (naoEtapa !== 0 && naoEtapa !== 4) { naoEtapa = 0; renderTreinoNao(); window.scrollTo(0, 0); return; }
   document.getElementById('screen-treino-nao').classList.remove('active');
   document.getElementById('screen-landing').classList.add('active');
@@ -9895,22 +9968,88 @@ function naoEscolherSentiu(sentiu){
   naoSentiu = sentiu;
   renderTreinoNao();
 }
+function naoEscolherMedo(medo){
+  naoMedo = (naoMedo === medo) ? '' : medo;
+  renderTreinoNao();
+}
+function naoEscolherFato(fato){
+  naoFato = (naoFato === fato) ? '' : fato;
+  renderTreinoNao();
+}
 function naoGuardarDepois(){
   if (!naoResultado) return;
   var dados = naoCarregar();
-  dados.registros.unshift({ resultado: naoResultado, sentiu: naoSentiu || '', quando: new Date().toISOString() });
+  dados.registros.unshift({ resultado: naoResultado, sentiu: naoSentiu || '', medo: naoMedo || '', fato: naoFato || '', quando: new Date().toISOString() });
   dados.registros = dados.registros.slice(0, 90);
   naoSalvar(dados);
-  escadaEnviarPlanilha({ acao: 'salvarTreinoNao', tipo: 'depois', frase: '', resultado: naoResultado, sentiu: naoSentiu || '' });
+  escadaEnviarPlanilha({ acao: 'salvarTreinoNao', tipo: 'depois', frase: '', resultado: naoResultado, sentiu: naoSentiu || '', medo: naoMedo || '', fato: naoFato || '' });
   naoGuardadoTipo = naoResultado;
-  naoResultado = ''; naoSentiu = '';
+  naoResultado = ''; naoSentiu = ''; naoMedo = ''; naoFato = '';
   naoIrPara(3);
+}
+function naoGuardarMinhaFrase(frase){
+  frase = String(frase || '').trim();
+  if (!frase) return;
+  var dados = naoCarregar();
+  dados.minhaFrase = frase;
+  naoSalvar(dados);
+  escadaEnviarPlanilha({ acao: 'salvarTreinoNao', tipo: 'minha-frase', frase: frase, resultado: '', sentiu: '' });
+  naoGuardadoTipo = 'minha-frase';
+  naoIrPara(3);
+}
+function naoGuardarMinhaFraseCampo(){
+  var campo = document.getElementById('nao-minha-campo');
+  naoGuardarMinhaFrase(campo ? campo.value : '');
+}
+function naoUsarModeloEnsaio(){
+  var campo = document.getElementById('nao-ensaio-campo');
+  if (campo) { campo.value = 'Obrigada por pensar em mim. Dessa vez eu não consigo.'; campo.focus(); }
+}
+function naoAbrirDiaTrilha(dia){
+  naoTrilhaDia = dia;
+  naoTrilhaEscolha = '';
+  naoIrPara(7);
+}
+function naoTrilhaEscolherFrase(grupo, indice){
+  var g = FRASES_NAO[grupo];
+  naoTrilhaEscolher((g && g.frases[indice]) || '');
+}
+function naoTrilhaEscolher(valor){
+  naoTrilhaEscolha = (naoTrilhaEscolha === valor) ? '' : valor;
+  renderTreinoNao();
+}
+function naoConcluirDiaTrilha(){
+  var dados = naoCarregar();
+  var dia = naoTrilhaDia;
+  var detalhe = naoTrilhaEscolha || '';
+  // Dia 1: a escolha vira a frase dela. Dias 3 e 4: o que ela
+  // escreveu vira ensaio guardado. Dia 6: medo x fato dela.
+  if (dia === 0 && detalhe) dados.minhaFrase = detalhe;
+  if ((dia === 2 || dia === 3)) {
+    var campo = document.getElementById('nao-trilha-campo');
+    var texto = campo ? campo.value.trim() : '';
+    if (texto) {
+      dados.ensaios.unshift({ frase: texto, quando: new Date().toISOString() });
+      dados.ensaios = dados.ensaios.slice(0, 30);
+      detalhe = texto;
+    }
+  }
+  if (dia === 5) {
+    dados.trilha.medoFato = { medo: naoMedo || '', fato: naoFato || '', quando: new Date().toISOString() };
+    detalhe = (naoMedo || '') + ' | ' + (naoFato || '');
+    naoMedo = ''; naoFato = '';
+  }
+  dados.trilha.feitos[dia] = new Date().toISOString();
+  naoSalvar(dados);
+  escadaEnviarPlanilha({ acao: 'salvarTreinoNao', tipo: 'trilha', dia: dia + 1, frase: detalhe, resultado: 'Dia ' + (dia + 1) + ' feito', sentiu: '' });
+  naoTrilhaEscolha = '';
+  naoIrPara(6);
 }
 function renderTreinoNao(){
   var corpo = document.getElementById('nao-corpo');
   if (!corpo) return;
   var voltarBtn = document.getElementById('nao-voltar-btn');
-  if (voltarBtn) voltarBtn.textContent = (naoEtapa === 0 || naoEtapa === 4) ? '← Voltar' : '← Treina teu não';
+  if (voltarBtn) voltarBtn.textContent = (naoEtapa === 0 || naoEtapa === 4) ? '← Voltar' : (naoEtapa === 7 ? '← Mini-trilha' : '← Treina teu não');
   var esc = escadaEscapar;
   escadaSync();
 
@@ -9925,7 +10064,11 @@ function renderTreinoNao(){
       '<h2 class="emo-titulo">Ensaiar tua frase</h2>' +
       '<div class="emo-divisor"></div>' +
       '<p class="emo-sub">Ajusta do teu jeito e lê em voz alta, como se a pessoa tivesse na tua frente. Ensaiar antes é o que quebra o piloto automático na hora.</p>' +
+      '<p class="nao-aviso">Um jeito simples de montar: agradecer + dizer não. Não precisa se desculpar dez vezes nem explicar demais — explicação longa vira brecha pra pessoa negociar.</p>' +
       '<textarea class="pens-campo" id="nao-ensaio-campo" rows="3" placeholder="Escreve tua frase do teu jeito…">' + esc(naoFraseEscolhida) + '</textarea>' +
+      '<div class="nao-menu">' +
+      '<button class="nao-opcao" onclick="naoUsarModeloEnsaio()">Usar o modelo: “Obrigada por pensar em mim. Dessa vez eu não consigo.”</button>' +
+      '</div>' +
       '<button class="md-escrever" onclick="naoGuardarEnsaio()">Guardar meu ensaio 🧡</button>';
     return;
   }
@@ -9937,8 +10080,22 @@ function renderTreinoNao(){
       '<div class="emo-divisor"></div>' +
       '<p class="emo-sub">Sem bronca, tá? Disse sim querendo dizer não, só registra — reconhecer já é prática.</p>' +
       '<div class="nao-opcoes">' +
-      '<button class="nao-opcao' + (naoResultado === 'Disse não' ? ' sel' : '') + '" onclick="naoEscolherResultado(\'Disse não\')">Disse não 🧡</button>' +
-      '<button class="nao-opcao' + (naoResultado === 'Disse sim querendo dizer não' ? ' sel' : '') + '" onclick="naoEscolherResultado(\'Disse sim querendo dizer não\')">Disse sim querendo dizer não</button>' +
+      NAO_RESULTADOS.map(function(r){
+        var rotulo = (r === 'Disse sim querendo dizer não') ? r : r + ' 🧡';
+        return '<button class="nao-opcao' + (naoResultado === r ? ' sel' : '') + '" onclick="naoEscolherResultado(\'' + r + '\')">' + rotulo + '</button>';
+      }).join('') +
+      '</div>' +
+      '<p class="nao-grupo">O que tu imaginou que ia acontecer?</p>' +
+      '<div class="nao-sentiu">' +
+      NAO_MEDO_OPCOES.map(function(o){
+        return '<button class="nao-opcao' + (naoMedo === o ? ' sel' : '') + '" onclick="naoEscolherMedo(\'' + o + '\')">' + o + '</button>';
+      }).join('') +
+      '</div>' +
+      '<p class="nao-grupo">E o que aconteceu de verdade?</p>' +
+      '<div class="nao-sentiu">' +
+      NAO_FATO_OPCOES.map(function(o){
+        return '<button class="nao-opcao' + (naoFato === o ? ' sel' : '') + '" onclick="naoEscolherFato(\'' + o + '\')">' + o + '</button>';
+      }).join('') +
       '</div>' +
       '<p class="nao-grupo">Como tu se sentiu depois?</p>' +
       '<div class="nao-sentiu">' +
@@ -9950,11 +10107,15 @@ function renderTreinoNao(){
     return;
   }
   if (naoEtapa === 3) {
-    var msg = naoGuardadoTipo === 'ensaio'
-      ? 'Ensaio guardado. Quando a conversa vier, tua frase já tá pronta na tua boca. 🧡'
-      : (naoGuardadoTipo === 'Disse não'
-        ? 'Tu disse não. 🧡 Isso é viver o que tu entende, na prática.'
-        : 'Guardado. Tu reconheceu o sim que era não — e reconhecer é o primeiro passo pra próxima vez ser diferente. 🧡');
+    var msgs = {
+      'ensaio': 'Ensaio guardado. Quando a conversa vier, tua frase já tá pronta na tua boca. 🧡',
+      'minha-frase': 'Tua frase tá guardada. Treina ela em voz alta, firme e sem raiva — na hora do pedido, ela sai antes do sim automático. 🧡',
+      'Disse não': 'Tu disse não. 🧡 Isso é viver o que tu entende, na prática.',
+      'Fiz uma contraproposta': 'Tu fez uma contraproposta. 🧡 Nem tudo, nem nada: coube em ti e tu seguiu presente.',
+      'Ganhei tempo e decidi depois': 'Tu ganhou tempo e decidiu depois. 🧡 Responder com calma já quebra o piloto automático.'
+    };
+    var msg = msgs[naoGuardadoTipo] ||
+      'Guardado. Tu reconheceu o sim que era não — e reconhecer é o primeiro passo pra próxima vez ser diferente. 🧡';
     corpo.innerHTML =
       '<p class="md-rotulo" style="text-align:center">Treina teu não 🧡</p>' +
       '<h2 class="emo-titulo">Guardado. 🧡</h2>' +
@@ -9963,23 +10124,144 @@ function renderTreinoNao(){
       '<button class="md-escrever" onclick="voltarTreinoNao()">Voltar</button>';
     return;
   }
-  // etapa 0: menu + frases prontas + resumo
+  if (naoEtapa === 5) {
+    var ganharTempo = FRASES_NAO[0].frases;
+    corpo.innerHTML =
+      '<p class="md-rotulo" style="text-align:center">Treina teu não 🧡</p>' +
+      '<h2 class="emo-titulo">Tua frase pra ganhar tempo</h2>' +
+      '<div class="emo-divisor"></div>' +
+      '<p class="emo-sub">Escolhe uma só — a tua. É ela que tu treina em voz alta, firme e sem raiva, pra sair no automático na hora do pedido, antes do sim.</p>' +
+      '<div class="pens-lista">' +
+      ganharTempo.map(function(f){
+        return '<button class="pens-opcao" onclick="naoGuardarMinhaFrase(FRASES_NAO[0].frases[' + ganharTempo.indexOf(f) + '])">“' + esc(f) + '”</button>';
+      }).join('') +
+      '</div>' +
+      '<p class="nao-grupo">Ou escreve a tua</p>' +
+      '<textarea class="pens-campo" id="nao-minha-campo" rows="2" placeholder="Do teu jeito, em poucas palavras…"></textarea>' +
+      '<button class="md-escrever" onclick="naoGuardarMinhaFraseCampo()">Guardar minha frase 🧡</button>';
+    return;
+  }
+  if (naoEtapa === 6) {
+    var dadosTrilha = naoCarregar();
+    var feitos = TRILHA_NAO.filter(function(_, i){ return dadosTrilha.trilha.feitos[i]; }).length;
+    corpo.innerHTML =
+      '<p class="md-rotulo" style="text-align:center">Treina teu não 🧡</p>' +
+      '<h2 class="emo-titulo">Mini-trilha de <em>7 dias</em></h2>' +
+      '<div class="emo-divisor"></div>' +
+      '<p class="emo-sub">Dois minutinhos por dia, no teu ritmo. Pode pular, pode atrasar, pode voltar — sem cobrança. O que importa é praticar.</p>' +
+      (feitos > 0 ? '<div class="nao-resumo">' + feitos + ' de 7 dias feitos 🧡</div>' : '') +
+      '<div style="margin-top:16px">' +
+      TRILHA_NAO.map(function(d, i){
+        var feito = !!dadosTrilha.trilha.feitos[i];
+        return '<button class="nao-dia' + (feito ? ' feito' : '') + '" onclick="naoAbrirDiaTrilha(' + i + ')">' +
+          '<span class="nao-dia-num">' + (feito ? '✓' : (i + 1)) + '</span>' +
+          '<span><span class="nao-dia-txt">Dia ' + (i + 1) + ' — ' + esc(d.titulo) + '</span><br>' +
+          '<span class="nao-dia-sub">' + esc(d.sub) + '</span></span></button>';
+      }).join('') +
+      '</div>';
+    return;
+  }
+  if (naoEtapa === 7) {
+    var dia = TRILHA_NAO[naoTrilhaDia];
+    var dadosDia = naoCarregar();
+    var miolo = '';
+    function listaFrases(grupoIdx, aoTocar){
+      return '<div class="pens-lista">' + FRASES_NAO[grupoIdx].frases.map(function(f, fi){
+        return '<button class="pens-opcao' + (naoTrilhaEscolha === f ? ' sel' : '') + '" onclick="' + aoTocar + '(' + grupoIdx + ',' + fi + ')">“' + esc(f) + '”</button>';
+      }).join('') + '</div>';
+    }
+    if (naoTrilhaDia === 0) {
+      miolo = '<p class="emo-sub">Toca na frase que mais combina contigo. Ela vira a tua frase pra ganhar tempo — a que tu treina em voz alta pra sair antes do sim automático.</p>' +
+        (dadosDia.minhaFrase ? '<div class="nao-minha"><p class="nao-minha-rotulo">Tua frase hoje</p><p class="nao-minha-frase">“' + esc(dadosDia.minhaFrase) + '”</p></div>' : '') +
+        listaFrases(0, 'naoTrilhaEscolherFrase');
+    } else if (naoTrilhaDia === 1) {
+      miolo = '<p class="emo-sub">Quando a pessoa insiste, o truque é simples: acolher o sentimento dela e repetir a mesma resposta, sem inventar desculpa nova. Lê cada uma em voz alta, duas vezes.</p>' +
+        listaFrases(6, 'naoTrilhaEscolherFrase');
+    } else if (naoTrilhaDia === 2) {
+      miolo = '<p class="emo-sub">Nem sim pra tudo, nem não pra tudo: existe o meio que cabe em ti. Contraproposta só quando tu quer de verdade — não por medo da pessoa ficar brava.</p>' +
+        listaFrases(5, 'naoTrilhaEscolherFrase') +
+        '<p class="nao-grupo">Monta a tua, se quiser</p>' +
+        '<textarea class="pens-campo" id="nao-trilha-campo" rows="2" placeholder="Ex.: Hoje não consigo, mas consigo…"></textarea>';
+    } else if (naoTrilhaDia === 3) {
+      miolo = '<p class="emo-sub">Agradecer + dizer não. Não precisa se desculpar dez vezes nem explicar demais — explicação longa vira brecha pra pessoa negociar. Lê em voz alta:</p>' +
+        '<div class="nao-minha"><p class="nao-minha-frase">“Obrigada por pensar em mim. Dessa vez eu não consigo.”</p></div>' +
+        '<p class="nao-grupo">Do teu jeito, se quiser</p>' +
+        '<textarea class="pens-campo" id="nao-trilha-campo" rows="2" placeholder="Obrigada por… Dessa vez eu…"></textarea>';
+    } else if (naoTrilhaDia === 4) {
+      var pensamentos = ['Eu devo agradar', 'Se eu disser não, vão me achar egoísta', 'Preciso agradar pra ser amada', 'Não sei o que eu tô pensando'];
+      miolo = '<p class="emo-sub">Qual desses pensamentos mais passa na tua cabeça quando tu pensa em dizer não? Só toca — sem escrever nada. Reconhecer ele chegando já muda a conversa.</p>' +
+        '<div class="pens-lista">' + pensamentos.map(function(t){
+          return '<button class="pens-opcao' + (naoTrilhaEscolha === t ? ' sel' : '') + '" onclick="naoTrilhaEscolher(\'' + t + '\')">“' + esc(t) + '”</button>';
+        }).join('') + '</div>' +
+        '<p class="nao-aviso" style="margin-top:14px">E se uma câmera estivesse filmando o que aconteceu, o que ela registraria? Fato é uma coisa; o pensamento é outra.</p>';
+    } else if (naoTrilhaDia === 5) {
+      miolo = '<p class="emo-sub">Pensa na última vez que tu disse não — ou que quis dizer. Confere o medo com o fato:</p>' +
+        '<p class="nao-grupo">O que tu imaginou que ia acontecer?</p>' +
+        '<div class="nao-sentiu">' + NAO_MEDO_OPCOES.map(function(o){
+          return '<button class="nao-opcao' + (naoMedo === o ? ' sel' : '') + '" onclick="naoEscolherMedo(\'' + o + '\')">' + o + '</button>';
+        }).join('') + '</div>' +
+        '<p class="nao-grupo">E o que aconteceu de verdade?</p>' +
+        '<div class="nao-sentiu">' + NAO_FATO_OPCOES.map(function(o){
+          return '<button class="nao-opcao' + (naoFato === o ? ' sel' : '') + '" onclick="naoEscolherFato(\'' + o + '\')">' + o + '</button>';
+        }).join('') + '</div>' +
+        '<p class="nao-aviso">Na maioria das vezes, o medo era maior que o fato. É essa prova, na tua vida, que enfraquece o piloto automático.</p>';
+    } else {
+      var semanaAtras = Date.now() - 7 * 24 * 60 * 60 * 1000;
+      var daSemana = dadosDia.registros.filter(function(r){ return new Date(r.quando).getTime() >= semanaAtras; });
+      function contaSemana(res){ return daSemana.filter(function(r){ return r.resultado === res; }).length; }
+      var linhas = [];
+      if (contaSemana('Disse não')) linhas.push('Tu disse não <strong>' + contaSemana('Disse não') + (contaSemana('Disse não') === 1 ? ' vez' : ' vezes') + '</strong>.');
+      if (contaSemana('Fiz uma contraproposta')) linhas.push('Tu fez contraproposta <strong>' + contaSemana('Fiz uma contraproposta') + (contaSemana('Fiz uma contraproposta') === 1 ? ' vez' : ' vezes') + '</strong>.');
+      if (contaSemana('Ganhei tempo e decidi depois')) linhas.push('Tu ganhou tempo e decidiu depois <strong>' + contaSemana('Ganhei tempo e decidi depois') + (contaSemana('Ganhei tempo e decidi depois') === 1 ? ' vez' : ' vezes') + '</strong>.');
+      if (contaSemana('Disse sim querendo dizer não')) linhas.push('Tu reconheceu o sim que era não <strong>' + contaSemana('Disse sim querendo dizer não') + (contaSemana('Disse sim querendo dizer não') === 1 ? ' vez' : ' vezes') + '</strong> — reconhecer também é prática.');
+      miolo = '<p class="emo-sub">Olha o que tu já viveu essa semana, sem cobrança:</p>' +
+        (linhas.length
+          ? linhas.map(function(l){ return '<div class="rev-frase">' + l + ' 🧡</div>'; }).join('')
+          : '<div class="rev-frase">Ainda não tem registro dessa semana — e tá tudo bem. Da próxima vez que tiver uma conversa, registra aqui como foi. 🧡</div>') +
+        (dadosDia.minhaFrase ? '<div class="nao-minha"><p class="nao-minha-rotulo">Tua frase pra ganhar tempo</p><p class="nao-minha-frase">“' + esc(dadosDia.minhaFrase) + '”</p></div>' : '');
+    }
+    corpo.innerHTML =
+      '<p class="md-rotulo" style="text-align:center">Mini-trilha · Dia ' + (naoTrilhaDia + 1) + ' de 7 🧡</p>' +
+      '<h2 class="emo-titulo">' + esc(dia.titulo) + '</h2>' +
+      '<div class="emo-divisor"></div>' + miolo +
+      '<button class="md-escrever" onclick="naoConcluirDiaTrilha()">Fiz o dia ' + (naoTrilhaDia + 1) + ' 🧡</button>' +
+      '<div class="nao-menu" style="margin-top:10px"><button class="nao-opcao" onclick="naoIrPara(6)">Pular por hoje</button></div>';
+    return;
+  }
+  // etapa 0: menu + minha frase + frases prontas + resumo
   var dados = naoCarregar();
   var doMes = naoNaoDoMes(dados);
-  var resumo = doMes > 0
-    ? '<div class="nao-resumo">Esse mês tu disse não <strong>' + doMes + (doMes === 1 ? ' vez' : ' vezes') + '</strong>. 🧡</div>'
+  var contraMes = naoContaMes(dados, 'Fiz uma contraproposta');
+  var tempoMes = naoContaMes(dados, 'Ganhei tempo e decidi depois');
+  var partesResumo = [];
+  if (doMes > 0) partesResumo.push('tu disse não <strong>' + doMes + (doMes === 1 ? ' vez' : ' vezes') + '</strong>');
+  if (contraMes > 0) partesResumo.push('fez contraproposta <strong>' + contraMes + (contraMes === 1 ? ' vez' : ' vezes') + '</strong>');
+  if (tempoMes > 0) partesResumo.push('ganhou tempo e decidiu depois <strong>' + tempoMes + (tempoMes === 1 ? ' vez' : ' vezes') + '</strong>');
+  var resumo = partesResumo.length
+    ? '<div class="nao-resumo">Esse mês ' + partesResumo.join(', ') + '. 🧡</div>'
     : '';
+  var minhaFraseHtml = dados.minhaFrase
+    ? '<div class="nao-minha"><p class="nao-minha-rotulo">Minha frase pra ganhar tempo 🧡</p>' +
+      '<p class="nao-minha-frase">“' + esc(dados.minhaFrase) + '”</p>' +
+      '<button class="nao-trocar" onclick="naoIrPara(5)">Trocar minha frase</button></div>'
+    : '';
+  var feitosTrilha = TRILHA_NAO.filter(function(_, i){ return dados.trilha.feitos[i]; }).length;
   corpo.innerHTML =
     '<p class="md-rotulo" style="text-align:center">Treina teu não 🧡</p>' +
     '<h2 class="emo-titulo">Dizer não se <em>treina</em></h2>' +
     '<div class="emo-divisor"></div>' +
     '<p class="emo-sub">Na hora do pedido tu trava porque a frase não tá pronta. Aqui tu escolhe uma, ensaia antes e registra depois.</p>' +
+    minhaFraseHtml +
     '<div class="nao-menu">' +
+    '<button class="nao-opcao" onclick="naoIrPara(6)">Mini-trilha de 7 dias' + (feitosTrilha > 0 ? ' · ' + feitosTrilha + ' de 7 feitos 🧡' : '') + '</button>' +
+    (dados.minhaFrase ? '' : '<button class="nao-opcao" onclick="naoIrPara(5)">Escolher minha frase pra ganhar tempo</button>') +
     '<button class="nao-opcao" onclick="naoFraseEscolhida=\'\';naoIrPara(1)">Ensaiar minha frase</button>' +
     '<button class="nao-opcao" onclick="naoIrPara(2)">Já tive a conversa — registrar</button>' +
     '</div>' + resumo +
     FRASES_NAO.map(function(g, gi){
-      return '<p class="nao-grupo">' + esc(g.grupo) + '</p><div class="pens-lista">' +
+      return '<p class="nao-grupo">' + esc(g.grupo) + '</p>' +
+        (g.aviso ? '<p class="nao-aviso">' + esc(g.aviso) + '</p>' : '') +
+        '<div class="pens-lista">' +
         g.frases.map(function(f, fi){
           return '<button class="pens-opcao" onclick="naoEscolherFrase(' + gi + ',' + fi + ')">“' + esc(f) + '”</button>';
         }).join('') + '</div>';
@@ -10136,7 +10418,7 @@ function renderRevisaoPadrao(){
       else if (ativa.id === 'screen-emocoes') sub = String(emoEtapa) + ':' + emoPalavra;
       else if (ativa.id === 'screen-meu-diario') sub = diarioEtapa + ':' + (diarioAtualId || '');
       else if (ativa.id === 'screen-pensamento') sub = String(pensamentoEtapa);
-      else if (ativa.id === 'screen-treino-nao') sub = String(naoEtapa);
+      else if (ativa.id === 'screen-treino-nao') sub = String(naoEtapa) + (naoEtapa === 7 ? ':' + String(naoTrilhaDia) : '');
       else if (ativa.id === 'screen-revisao') sub = String(revisaoEtapa);
     } catch(_){}
     return { tela: ativa.id, sub: sub };
@@ -10241,7 +10523,9 @@ function renderRevisaoPadrao(){
         if (pensamentoEtapa === 1 && !pensamentoEscolhido) pensamentoEtapa = 0;
         renderPensamento();
       } else if (e.tela === 'screen-treino-nao') {
-        naoEtapa = parseInt(e.sub, 10) || 0;
+        var partesNao = String(e.sub).split(':');
+        naoEtapa = parseInt(partesNao[0], 10) || 0;
+        if (partesNao[1]) naoTrilhaDia = parseInt(partesNao[1], 10) || 0;
         renderTreinoNao();
       } else if (e.tela === 'screen-revisao') {
         revisaoEtapa = parseInt(e.sub, 10) || 0;
