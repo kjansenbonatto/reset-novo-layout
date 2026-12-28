@@ -2552,6 +2552,9 @@ body.theme-aquarela:not(.theme-light) .md-leitura{color:rgba(244,236,223,.85) !i
 .pens-opcao{display:block;width:100%;box-sizing:border-box;text-align:left;background:#FFF9F1;border:1.5px solid rgba(73,94,61,.18);border-left:4px solid #E8601C;border-radius:16px;padding:16px 18px;cursor:pointer;font-family:'Playfair Display',serif;font-size:17px;line-height:1.35;color:#231E18;box-shadow:0 5px 18px rgba(120,80,40,.06);}
 .pens-opcao:active{border-color:#E8601C;background:rgba(232,96,28,.08);}
 .pens-naosei{border-left-color:#495E3D;font-family:'Poppins',sans-serif;font-size:15px;color:rgba(35,30,24,.72);}
+.pens-opcao.sel{border-color:#E8601C;background:rgba(232,96,28,.10);}
+.pens-registro-lista{display:flex;flex-direction:column;gap:10px;margin-bottom:18px;}
+.pens-pular{display:block;margin:14px auto 0;background:none;border:none;color:var(--text-tertiary);font-family:'Poppins',sans-serif;font-size:13px;cursor:pointer;padding:6px;text-decoration:underline;}
 .pens-escolhido{background:rgba(73,94,61,.1);border-radius:16px;padding:16px 18px;margin:0 0 18px;font-family:'Playfair Display',serif;font-size:18px;line-height:1.4;color:#231E18;text-align:center;}
 .pens-campo{width:100%;box-sizing:border-box;border:1.5px solid rgba(73,94,61,.25);border-radius:16px;background:#FFF9F1;padding:15px 16px;font-family:'Poppins',sans-serif;font-size:16px;line-height:1.6;color:#231E18;margin:0 0 14px;}
 .pens-hist-titulo{font-family:'Playfair Display',serif;font-size:20px;font-weight:500;color:#231E18;margin:26px 0 12px;}
@@ -4090,7 +4093,7 @@ function restoreState() {
     if (!raw) return false;
     const saved = JSON.parse(raw);
     // Só restaura se estava no meio de um fluxo válido (step entre 1 e 6)
-    const stepsValidos = [1, 2, 3, 3.5, 3.6, 3.8, 4.1, 4.2, 4.3, 4.4, 4.5, 4.7, 5, 5.5, 6, 6.5];
+    const stepsValidos = [1, 1.5, 1.6, 1.7, 2, 3, 3.5, 3.6, 3.8, 4.1, 4.2, 4.3, 4.4, 4.5, 4.7, 5, 5.5, 6, 6.5];
     if (!saved || !stepsValidos.includes(saved.step)) return false;
     if (!saved.mode) return false; // precisa ter modo definido
     // Garante que campos essenciais existam
@@ -4099,6 +4102,9 @@ function restoreState() {
     saved.diagNeed = saved.diagNeed || null;
     saved.chosenNeed = saved.chosenNeed || null;
     saved.pastEntry = saved.pastEntry || null;
+    saved.pensamentoRegistro = saved.pensamentoRegistro || '';
+    saved.provaPensamentoRegistro = saved.provaPensamentoRegistro || '';
+    saved.pensamentoRegistroUltimaEtapa = saved.pensamentoRegistroUltimaEtapa || 1.5;
     state = saved;
     return true;
   } catch(_) { return false; }
@@ -4333,7 +4339,8 @@ let state = {
   chosenNeed: null,    // necessidade escolhida pela pessoa em caso de empate
   pastEntry: null,     // registro anterior da mesma combinação (releitura do passado)
   _shortcutOpen: false, // se a pessoa abriu o atalho de necessidade
-  gratidoes: ['', '', ''] // 3 pontos de gratidão
+  gratidoes: ['', '', ''], // 3 pontos de gratidão
+  pensamentoRegistro: '', provaPensamentoRegistro: '', pensamentoRegistroUltimaEtapa: 1.5
 };
 
 function getEmotionData() {
@@ -4432,7 +4439,7 @@ function goToLanding() {
   document.getElementById('screen-landing').classList.add('active');
   try { verificarCicloAcao(); } catch(_){}
   clearStateCache();
-  state = { step: 0, mode: null, emotion: null, refinedNeed: null, eventText: '', bodyText: '', celebrateText: '', action: null, customAction: '', diagRespostas: {}, diagVariantes: {}, diagNeed: null, chosenNeed: null, pastEntry: null, _shortcutOpen: false, gratidoes: ['', '', ''] };
+  state = { step: 0, mode: null, emotion: null, refinedNeed: null, eventText: '', bodyText: '', celebrateText: '', action: null, customAction: '', diagRespostas: {}, diagVariantes: {}, diagNeed: null, chosenNeed: null, pastEntry: null, _shortcutOpen: false, gratidoes: ['', '', ''], pensamentoRegistro: '', provaPensamentoRegistro: '', pensamentoRegistroUltimaEtapa: 1.5 };
 }
 
 // ── INIT ──────────────────────────────────────────────
@@ -4444,7 +4451,7 @@ function startDiary() {
   // Restaura rascunho se houver progresso salvo
   const hadDraft = restoreState();
   if (!hadDraft) {
-    state = { step: 0, mode: null, emotion: null, refinedNeed: null, eventText: '', bodyText: '', celebrateText: '', action: null, customAction: '', diagRespostas: {}, diagVariantes: {}, diagNeed: null, chosenNeed: null, pastEntry: null, _shortcutOpen: false, gratidoes: ['', '', ''] };
+    state = { step: 0, mode: null, emotion: null, refinedNeed: null, eventText: '', bodyText: '', celebrateText: '', action: null, customAction: '', diagRespostas: {}, diagVariantes: {}, diagNeed: null, chosenNeed: null, pastEntry: null, _shortcutOpen: false, gratidoes: ['', '', ''], pensamentoRegistro: '', provaPensamentoRegistro: '', pensamentoRegistroUltimaEtapa: 1.5 };
   }
 
   setTab('inicio');
@@ -4460,6 +4467,9 @@ function render() {
   try {
     if      (s === 0)   renderTone(c);
     else if (s === 1)   renderEvent(c);
+    else if (s === 1.5) renderPensamentoRegistro(c);
+    else if (s === 1.6) renderProvaPensamentoRegistro(c);
+    else if (s === 1.7) renderNaoSeiPensamentoRegistro(c);
     else if (s === 2)   renderBody(c);
     else if (s === 3)   renderEmotion(c);
     else if (s === 3.5) renderRefine(c);
@@ -4493,7 +4503,7 @@ function render() {
 function updateProgress() {
   const fill = document.getElementById('progress-fill');
   // mapeamos os steps para 0–100%
-  const stepMap = { 0:0, 1:10, 2:20, 3:30, 3.5:35, 3.6:37, 3.8:40, 4.1:48, 4.2:56, 4.3:62, 4.4:68, 4.5:74, 4.7:78, 5:82, 5.5:86, 6:90, 6.5:95, 7:100 };
+  const stepMap = { 0:0, 1:8, 1.5:13, 1.6:16, 1.7:16, 2:20, 3:30, 3.5:35, 3.6:37, 3.8:40, 4.1:48, 4.2:56, 4.3:62, 4.4:68, 4.5:74, 4.7:78, 5:82, 5.5:86, 6:90, 6.5:95, 7:100 };
   const pct = stepMap[state.step] !== undefined ? stepMap[state.step] : 100;
   fill.style.width = pct + '%';
   fill.style.background = state.mode === 'positive' ? green() : orange();
@@ -4536,7 +4546,7 @@ function renderEvent(c) {
     <h2 class="card-title">O que aconteceu?</h2>
     <p class="card-sub">${isPos ? 'Conta rapidinho o que aconteceu de bom.' : 'Conta rapidinho o que aconteceu.'}</p>
     <textarea id="ta-event" placeholder="${isPos ? 'Ex: Terminei um projeto importante, recebi um elogio, me conectei com alguém…' : 'Ex: Tive uma discussão, recebi uma notícia, fiquei sozinha…'}">${state.eventText}</textarea>
-    ${navRow(0, 2, false)}
+    ${navRow(0, isPos ? 2 : 1.5, false)}
   `;
   document.getElementById('ta-event').addEventListener('input', e => state.eventText = e.target.value);
 }
@@ -4548,9 +4558,101 @@ function renderBody(c) {
     <h2 class="card-title">Onde tu sente isso no corpo?</h2>
     <p class="card-sub">${isPos ? 'Leveza? Calor no peito? Energia? Relaxamento?' : 'Aperto no peito? Cansaço? Agitação? Vazio?'}</p>
     <textarea id="ta-body" placeholder="${isPos ? 'Ex: Sinto leveza, meus ombros estão relaxados, tenho energia…' : 'Ex: Sinto um nó no estômago, meus ombros estão tensos…'}">${state.bodyText}</textarea>
-    ${navRow(1, 3, false)}
+    ${navRow(isPos ? 1 : (state.pensamentoRegistroUltimaEtapa || 1.5), 3, false)}
   `;
   document.getElementById('ta-body').addEventListener('input', e => state.bodyText = e.target.value);
+}
+
+// ── STEP 1.5/1.6/1.7 — Pensamento dentro do registro (28/12/2026, ?v=73) ──
+// Mesmo desenho leve do card da fileira, a pedido dela dentro do
+// Meu Reset Diário: reconhecer tocando numa frase pronta e só
+// perguntar a frase dela: "Se uma câmera estivesse filmando o que aconteceu, o que ela registraria?"
+// Sem frase de reconhecimento, sem interpretação, e pulável.
+// Só no registro difícil; o positivo segue direto pro corpo.
+function renderPensamentoRegistro(c) {
+  const esc = (typeof diarioEscapar === 'function') ? diarioEscapar : (t => String(t || ''));
+  const lista = (typeof PENSAMENTOS_PRONTOS !== 'undefined') ? PENSAMENTOS_PRONTOS : [];
+  const opcoes = lista.map((p, i) => `
+    <button class="pens-opcao ${state.pensamentoRegistro === p ? 'sel' : ''}" onclick="escolherPensamentoRegistro(${i})">“${esc(p)}”</button>
+  `).join('');
+  c.innerHTML = `
+    ${dot(2)}
+    <h2 class="card-title">O que passou na tua cabeça?</h2>
+    <p class="card-sub">Toca na frase que parece contigo agora. Não precisa escrever nada.</p>
+    <div class="pens-registro-lista">
+      ${opcoes}
+      <button class="pens-opcao pens-naosei ${state.pensamentoRegistro === 'Não sei o que eu tô pensando' ? 'sel' : ''}" onclick="pensamentoRegistroNaoSei()">Não sei o que eu tô pensando</button>
+    </div>
+    <div class="nav-row">
+      <button class="btn-back" onclick="goTo(1)">← Voltar</button>
+    </div>
+    <button class="pens-pular" onclick="pularPensamentoRegistro()">Pular esta parte</button>
+  `;
+}
+
+function escolherPensamentoRegistro(i) {
+  const lista = (typeof PENSAMENTOS_PRONTOS !== 'undefined') ? PENSAMENTOS_PRONTOS : [];
+  const escolhido = lista[i] || '';
+  if (state.pensamentoRegistro !== escolhido) state.provaPensamentoRegistro = '';
+  state.pensamentoRegistro = escolhido;
+  state.pensamentoRegistroUltimaEtapa = 1.6;
+  goTo(1.6);
+}
+
+function pensamentoRegistroNaoSei() {
+  state.pensamentoRegistro = 'Não sei o que eu tô pensando';
+  state.provaPensamentoRegistro = '';
+  state.pensamentoRegistroUltimaEtapa = 1.7;
+  goTo(1.7);
+}
+
+function pularPensamentoRegistro() {
+  state.pensamentoRegistro = '';
+  state.provaPensamentoRegistro = '';
+  state.pensamentoRegistroUltimaEtapa = 1.5;
+  goTo(2);
+}
+
+function renderProvaPensamentoRegistro(c) {
+  const esc = (typeof diarioEscapar === 'function') ? diarioEscapar : (t => String(t || ''));
+  if (!state.pensamentoRegistro || state.pensamentoRegistro === 'Não sei o que eu tô pensando') {
+    state.step = 1.5; render(); return;
+  }
+  c.innerHTML = `
+    ${dot(2)}
+    <div class="pens-escolhido">“${esc(state.pensamentoRegistro)}”</div>
+    <h2 class="card-title">Se uma câmera estivesse filmando o que aconteceu, o que ela registraria?</h2>
+    <p class="card-sub">Se quiser, escreve uma linha. Se não quiser, só pensa e continua — tá tudo bem.</p>
+    <input class="pens-campo" id="pens-registro-prova" type="text" placeholder="O que a câmera registraria…" autocomplete="off" value="${esc(state.provaPensamentoRegistro || '')}">
+    <div class="nav-row">
+      <button class="btn-back" onclick="goTo(1.5)">← Pensamentos</button>
+      <button class="btn-next" style="background:${accent()}" onclick="continuarPensamentoRegistro()">Continuar →</button>
+    </div>
+    <button class="pens-pular" onclick="pularPensamentoRegistro()">Pular esta parte</button>
+  `;
+  document.getElementById('pens-registro-prova').addEventListener('input', e => {
+    state.provaPensamentoRegistro = e.target.value;
+    persistState();
+  });
+}
+
+function continuarPensamentoRegistro() {
+  const campo = document.getElementById('pens-registro-prova');
+  state.provaPensamentoRegistro = campo ? campo.value.trim() : (state.provaPensamentoRegistro || '');
+  state.pensamentoRegistroUltimaEtapa = 1.6;
+  goTo(2);
+}
+
+function renderNaoSeiPensamentoRegistro(c) {
+  c.innerHTML = `
+    ${dot(2)}
+    <h2 class="card-title">Tudo bem não saber agora.</h2>
+    <p class="card-sub">Nem sempre a gente sabe o que tá pensando. Segue teu registro, sem pressa. 🧡</p>
+    <div class="nav-row">
+      <button class="btn-back" onclick="goTo(1.5)">← Pensamentos</button>
+      <button class="btn-next" style="background:${accent()}" onclick="goTo(2)">Continuar →</button>
+    </div>
+  `;
 }
 
 function renderEmotion(c) {
@@ -5225,6 +5327,8 @@ function finish() {
     bodyText: state.bodyText,
     celebrateText: state.celebrateText,
     gratidoes: [...gratidoes],
+    pensamentoRegistro: state.pensamentoRegistro || '',
+    provaPensamentoRegistro: state.provaPensamentoRegistro || '',
     emoFerramenta: state.emoFerramenta || null,
     rating: null,
     registroId
@@ -5258,6 +5362,15 @@ function finish() {
         o_que_te_fez_bem: state.celebrateText || ''
       })
     }).catch(() => {});
+  }
+
+  // Pensamento do registro vai pra aba Pensamentos (28/12/2026, ?v=73),
+  // com o registroId como referência. O script publicado ainda não
+  // conhece a ação e ignora sem quebrar; o app só envia.
+  if (state.pensamentoRegistro && typeof pensGuardar === 'function') {
+    pensGuardar(state.pensamentoRegistro, state.provaPensamentoRegistro || '', {
+      id: registroId, registroId: registroId, origem: 'registro'
+    });
   }
 
   // Salva as gratidões no Sheets
@@ -5302,6 +5415,7 @@ function renderComplete(c) {
       <p class="summary-row"><strong>O que tu sentiu:</strong> ${state.emotion}</p>
       <p class="summary-row"><strong>${isPos?'O que te fez bem':'O que tu precisava'}:</strong> ${NEED_FRASE[nk]} <span style="color:var(--text-tertiary)">(${nk})</span></p>
       ${secondNeedLine}
+      ${state.pensamentoRegistro ? `<p class="summary-row"><strong>Pensamento que apareceu:</strong> “${diarioEscapar(state.pensamentoRegistro)}”${state.provaPensamentoRegistro ? `<br><strong>O que a câmera registraria:</strong> ${diarioEscapar(state.provaPensamentoRegistro)}` : ''}</p>` : ''}
       <p class="summary-row" style="margin:0"><strong>Hoje eu vou:</strong> ${finalAction}</p>
     </div>
 ${(() => {
@@ -5541,7 +5655,7 @@ function goTo(s) { state.step = s; render(); }
 
 function resetDiary() {
   clearStateCache();
-  state = { step: 0, mode: null, emotion: null, refinedNeed: null, eventText: '', bodyText: '', celebrateText: '', action: null, customAction: '', diagRespostas: {}, diagVariantes: {}, diagNeed: null, chosenNeed: null, pastEntry: null, _shortcutOpen: false, gratidoes: ['', '', ''] };
+  state = { step: 0, mode: null, emotion: null, refinedNeed: null, eventText: '', bodyText: '', celebrateText: '', action: null, customAction: '', diagRespostas: {}, diagVariantes: {}, diagNeed: null, chosenNeed: null, pastEntry: null, _shortcutOpen: false, gratidoes: ['', '', ''], pensamentoRegistro: '', provaPensamentoRegistro: '', pensamentoRegistroUltimaEtapa: 1.5 };
   render();
 }
 const THEME_KEY = 're-theme';
@@ -8349,7 +8463,7 @@ function guardarEmocaoNoDiario(){
   var marcada = mapa[emoPalavra] || null;
   if (emoPalavra === 'Cansada' && emoResposta === 'Sono / corpo') marcada = 'Tédio (sem vontade de nada, tudo parece igual)';
   if (emoPalavra === 'Me cobrando' && emoResposta === 'Dos outros') marcada = 'Vergonha';
-  state = { step: 3, mode: 'challenging', emotion: marcada, refinedNeed: null, eventText: '', bodyText: '', celebrateText: '', action: null, customAction: '', diagRespostas: {}, diagVariantes: {}, diagNeed: null, chosenNeed: emoNecessidade || null, pastEntry: null, _shortcutOpen: !!emoNecessidade, gratidoes: ['', '', ''], emoFerramenta: { palavra: emoPalavra, resposta: emoResposta, emocao: d.emo || '', necessidade: emoNecessidade || '', necessidadeRotulo: emoNecessidadeRotulo || '' } };
+  state = { step: 3, mode: 'challenging', emotion: marcada, refinedNeed: null, eventText: '', bodyText: '', celebrateText: '', action: null, customAction: '', diagRespostas: {}, diagVariantes: {}, diagNeed: null, chosenNeed: emoNecessidade || null, pastEntry: null, _shortcutOpen: !!emoNecessidade, gratidoes: ['', '', ''], pensamentoRegistro: '', provaPensamentoRegistro: '', pensamentoRegistroUltimaEtapa: 1.5, emoFerramenta: { palavra: emoPalavra, resposta: emoResposta, emocao: d.emo || '', necessidade: emoNecessidade || '', necessidadeRotulo: emoNecessidadeRotulo || '' } };
   render();
   window.scrollTo(0,0);
 }
@@ -8736,10 +8850,10 @@ function diarioApagar(id){
 // ── QUESTIONA TEU PENSAMENTO + FECHAR O CICLO DA AÇÃO ──
 // 28/12/2026 (?v=72), só no app de teste. Versão leve dela:
 // reconhecer o pensamento tocando numa frase pronta e só
-// perguntar "Que provas tu tem de que isso é verdade?".
+// perguntar a frase dela: "Se uma câmera estivesse filmando o que aconteceu, o que ela registraria?"
 // Sem frase de reconhecimento, sem interpretação do app.
 // Minhas Memórias e escrita terapêutica NÃO vão pra planilha.
-var pensamentoEtapa = 0; // 0 lista · 1 provas · 2 não sei · 3 guardado
+var pensamentoEtapa = 0; // 0 lista · 1 câmera · 2 não sei · 3 guardado
 var pensamentoEscolhido = '';
 
 var PENSAMENTOS_PRONTOS = [
@@ -8759,7 +8873,7 @@ function pensChaveHistorico(){
 function pensCarregarHistorico(){
   try { return JSON.parse(localStorage.getItem(pensChaveHistorico()) || '[]'); } catch(_){ return []; }
 }
-function pensEnviarPlanilha(pensamento, prova, pensamentoId){
+function pensEnviarPlanilha(pensamento, prova, pensamentoId, registroId, origem){
   try {
     if (typeof APPS_SCRIPT_URL === 'undefined' || APPS_SCRIPT_URL.startsWith('COLE')) return;
     fetch(APPS_SCRIPT_URL, {
@@ -8771,17 +8885,20 @@ function pensEnviarPlanilha(pensamento, prova, pensamentoId){
         nome: sessionStorage.getItem('re-nome') || '',
         pensamento: pensamento,
         provas: prova || '',
-        pensamentoId: pensamentoId || ''
+        pensamentoId: pensamentoId || '',
+        registroId: registroId || '',
+        origem: origem || 'card'
       })
     }).catch(function(){});
   } catch(_){}
 }
-function pensGuardar(pensamento, prova){
-  var id = (typeof gerarId === 'function') ? gerarId() : String(Date.now());
+function pensGuardar(pensamento, prova, opcoes){
+  opcoes = opcoes || {};
+  var id = opcoes.id || ((typeof gerarId === 'function') ? gerarId() : String(Date.now()));
   var hist = pensCarregarHistorico();
-  hist.unshift({ id: id, pensamento: pensamento, prova: prova || '', quando: new Date().toISOString() });
+  hist.unshift({ id: id, pensamento: pensamento, prova: prova || '', quando: new Date().toISOString(), registroId: opcoes.registroId || '', origem: opcoes.origem || 'card' });
   try { localStorage.setItem(pensChaveHistorico(), JSON.stringify(hist.slice(0, 60))); } catch(_){}
-  pensEnviarPlanilha(pensamento, prova, id);
+  pensEnviarPlanilha(pensamento, prova, id, opcoes.registroId || '', opcoes.origem || 'card');
 }
 function pensDataBonita(iso){
   try {
@@ -8834,10 +8951,10 @@ function renderPensamento(){
     corpo.innerHTML =
       '<p class="md-rotulo" style="text-align:center">Questiona teu pensamento 🧡</p>' +
       '<div class="pens-escolhido">“' + esc(pensamentoEscolhido) + '”</div>' +
-      '<h2 class="emo-titulo">Que provas tu tem de que isso é <em>verdade</em>?</h2>' +
+      '<h2 class="emo-titulo">Se uma câmera estivesse filmando o que aconteceu, o que ela registraria?</h2>' +
       '<div class="emo-divisor"></div>' +
       '<p class="emo-sub">Se quiser, escreve uma linha. Se não quiser, só pensa e conclui — tá tudo bem.</p>' +
-      '<input class="pens-campo" id="pens-prova" type="text" placeholder="Uma prova, se tu tiver…" autocomplete="off">' +
+      '<input class="pens-campo" id="pens-prova" type="text" placeholder="O que a câmera registraria…" autocomplete="off">' +
       '<button class="md-escrever" onclick="concluirPensamento()">Concluir 🧡</button>';
     return;
   }
@@ -8866,7 +8983,7 @@ function renderPensamento(){
     histHtml = '<h3 class="pens-hist-titulo">Pensamentos que já apareceram</h3>' + hist.slice(0, 10).map(function(h){
       return '<div class="pens-hist-item"><span class="pens-hist-data">' + esc(pensDataBonita(h.quando)) + '</span>' +
         '<span class="pens-hist-pens">“' + esc(h.pensamento) + '”</span>' +
-        (h.prova ? '<span class="pens-hist-prova">Provas: ' + esc(h.prova) + '</span>' : '') + '</div>';
+        (h.prova ? '<span class="pens-hist-prova">O que a câmera registraria: ' + esc(h.prova) + '</span>' : '') + '</div>';
     }).join('');
   }
   corpo.innerHTML =
