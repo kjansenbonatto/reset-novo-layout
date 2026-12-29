@@ -4285,7 +4285,7 @@ function restoreState() {
     if (!raw) return false;
     const saved = JSON.parse(raw);
     // Só restaura se estava no meio de um fluxo válido (step entre 1 e 6)
-    const stepsValidos = [1, 1.5, 1.6, 1.7, 2, 3, 3.5, 3.6, 3.8, 4.1, 4.2, 4.3, 4.4, 4.5, 4.7, 5, 5.5, 6, 6.5];
+    const stepsValidos = [1, 1.5, 1.6, 1.7, 2, 3, 3.5, 3.6, 3.8, 4.1, 4.2, 4.3, 4.4, 4.5, 4.7, 5, 5.1, 5.5, 6, 6.5];
     if (!saved || !stepsValidos.includes(saved.step)) return false;
     if (!saved.mode) return false; // precisa ter modo definido
     // Garante que campos essenciais existam
@@ -4540,6 +4540,11 @@ function getEmotionData() {
   return EMOTIONS[state.mode].find(e => e.name === state.emotion);
 }
 function needKey() {
+  // 29/12/2026 (?v=92): registro positivo não pergunta necessidade
+  // (categorias abstratas travavam até a Kamila). Vai vazia pra
+  // planilha/histórico; sugestões de cuidado usam o padrão da emoção
+  // só internamente, em getActions.
+  if (state.mode === 'positive') return null;
   // Prioridade: escolha manual no empate > diagnóstico > refinamento > emoção padrão
   if (state.chosenNeed) return state.chosenNeed;
   if (state.diagNeed && state.diagNeed.primary) return state.diagNeed.primary;
@@ -4655,6 +4660,9 @@ function render() {
   persistState();
   const c = document.getElementById('card-content');
   c.innerHTML = '';
+  // Rascunho antigo positivo parado numa tela de necessidade/diagnóstico
+  // cai direto no fluxo novo (?v=92), sem a tela que travava.
+  if (state.mode === 'positive' && [3.5,3.6,3.8,4.1,4.2,4.3,4.4,4.5,4.7,5,5.5].includes(state.step)) state.step = 5.1;
   const s = state.step;
   try {
     if      (s === 0)   renderTone(c);
@@ -4676,6 +4684,7 @@ function render() {
     else if (s === 4.5) renderDiagGroup(c, 4);
     else if (s === 4.7) renderNeedChoice(c);
     else if (s === 5)   renderNeed(c);
+    else if (s === 5.1) renderCelebratePositive(c);
     else if (s === 5.5) renderPastReread(c);
     else if (s === 6)   renderAction(c);
     else if (s === 6.5) renderGratidao(c);
@@ -4697,7 +4706,9 @@ function render() {
 function updateProgress() {
   const fill = document.getElementById('progress-fill');
   // mapeamos os steps para 0–100%
-  const stepMap = { 0:0, 0.5:20, 0.6:45, 1:8, 1.5:13, 1.6:16, 1.7:16, 2:20, 3:30, 3.5:35, 3.6:37, 3.8:40, 4.1:48, 4.2:56, 4.3:62, 4.4:68, 4.5:74, 4.7:78, 5:82, 5.5:86, 6:90, 6.5:95, 7:100 };
+  const stepMap = state.mode === 'positive'
+    ? { 0:0, 1:15, 2:30, 3:45, 5.1:62, 6.5:80, 6:94, 7:100 }
+    : { 0:0, 0.5:20, 0.6:45, 1:8, 1.5:13, 1.6:16, 1.7:16, 2:20, 3:30, 3.5:35, 3.6:37, 3.8:40, 4.1:48, 4.2:56, 4.3:62, 4.4:68, 4.5:74, 4.7:78, 5:82, 5.5:86, 6:90, 6.5:95, 7:100 };
   const pct = stepMap[state.step] !== undefined ? stepMap[state.step] : 100;
   fill.style.width = pct + '%';
   fill.style.background = (state.mode === 'positive' || state.mode === 'comum') ? green() : orange();
@@ -4936,11 +4947,35 @@ function selectEmotion(name) {
 }
 
 function advanceFromEmotion() {
-  // Novo step 3.6: pergunta se a pessoa já sabe a necessidade.
+  // 29/12/2026 (?v=92): positivo não passa por necessidade nem
+  // diagnóstico. Emoção → o que te fez bem → gratidões → cuidado opcional.
+  if (state.mode === 'positive') {
+    state.chosenNeed = null; state.diagNeed = null; state.refinedNeed = null;
+    state._shortcutOpen = false;
+    state.step = 5.1;
+    render();
+    return;
+  }
+  // Difícil: step 3.6 pergunta se a pessoa já sabe a necessidade.
   // Vindo da ferramenta, a necessidade já vem marcada e a lista abre pra trocar.
   if (state.chosenNeed) state._shortcutOpen = true;
   state.step = 3.6;
   render();
+}
+
+// ── STEP 5.1 — O que te fez bem (só positivo, ?v=92) ──
+function renderCelebratePositive(c) {
+  c.innerHTML = `
+    ${dot(4)}
+    <h2 class="card-title">O que te fez bem agora?</h2>
+    <p class="card-sub" style="margin-bottom:14px">Guarda esse momento: o que tu fez, percebeu ou recebeu que te fez bem?</p>
+    <textarea id="ta-celebrate" placeholder="Ex: Eu me dediquei, confiei em mim, pedi ajuda, mantive minha rotina…">${state.celebrateText || ''}</textarea>
+    <div class="nav-row">
+      <button class="btn-back" onclick="goTo(3)">← Voltar</button>
+      <button class="btn-next" style="background:${accent()}" onclick="goTo(6.5)">Continuar →</button>
+    </div>
+  `;
+  document.getElementById('ta-celebrate').addEventListener('input', e => { state.celebrateText = e.target.value; persistState(); });
 }
 
 const NEED_FRASE = { Corpo:'Descansar / cuidar do corpo', 'Segurança':'Me sentir segura / ter chão', 'Conexões':'Conversar / me sentir acompanhada', Valor:'Me sentir suficiente / respeitada', Crescimento:'Me reencontrar / ter sentido' };
@@ -5392,7 +5427,7 @@ function renderAction(c) {
   const isPos = state.mode === 'positive';
 
   // Carrega ranking da comunidade em background e re-renderiza quando chegar
-  if (!rankingComunidade[nk] && !rankingTentado[nk]) {
+  if (nk && !rankingComunidade[nk] && !rankingTentado[nk]) {
     rankingTentado[nk] = true;
     carregarRanking(nk).then(() => {
       const currentC = document.getElementById('card-content');
@@ -5436,9 +5471,9 @@ function renderAction(c) {
 
   c.innerHTML = `
     ${dot(5)}
-    <h2 class="card-title">O que posso fazer hoje por mim?</h2>
+    <h2 class="card-title">${isPos ? 'Qual cuidado tu gostaria de ter contigo hoje?' : 'O que posso fazer hoje por mim?'}</h2>
     <p class="card-sub">${isPos
-      ? 'Um cuidado pequeno pra guardar esse momento bom.'
+      ? 'Se quiser, escolhe um cuidado concreto pra hoje. Se não quiser, pode pular — sem cobrança. 🧡'
       : 'Um cuidado pequeno e concreto pra ti hoje.'
     }</p>
     ${btns}
@@ -5447,14 +5482,15 @@ function renderAction(c) {
     <p class="card-sub" style="margin-top:14px;margin-bottom:6px">Ou escreve a tua:</p>
     <textarea id="ta-action" placeholder="Hoje eu vou…" style="min-height:60px">${state.customAction}</textarea>
 
-    <button class="btn-finish" id="btn-next-action" style="background:${accent()};margin-top:20px" onclick="goTo(6.5)">
-      Próximo →
+    <button class="btn-finish" id="btn-next-action" style="background:${accent()};margin-top:20px" onclick="${isPos ? 'finish()' : 'goTo(6.5)'}">
+      ${isPos ? 'Celebrar esse momento ✨' : 'Próximo →'}
     </button>
+    ${isPos ? `<button class="action-btn" style="text-align:center;margin-top:10px" onclick="pularCuidadoPositivo()">Pular o cuidado e registrar</button>` : ''}
     <p id="action-hint" style="font-size:11px;color:var(--text-tertiary);font-family:'Poppins',sans-serif;text-align:center;margin-top:6px;margin-bottom:4px">
       Escolhe ou escreve um cuidado pra continuar
     </p>
     <div class="nav-row" style="margin-top:6px">
-      <button class="btn-back" onclick="goTo(state.mode === 'comum' ? 0.6 : 5)">← Voltar</button>
+      <button class="btn-back" onclick="goTo(state.mode === 'comum' ? 0.6 : (state.mode === 'positive' ? 6.5 : 5))">← Voltar</button>
     </div>
   `;
 
@@ -5474,15 +5510,22 @@ function temAcaoEscolhida() {
   return !!(state.action || (state.customAction || '').trim());
 }
 
+function pularCuidadoPositivo() {
+  state.action = null;
+  state.customAction = '';
+  finish();
+}
+
 function checarAcao() {
-  const ok = temAcaoEscolhida();
+  // Positivo (?v=92): cuidado é opcional, botão sempre liberado.
+  const ok = state.mode === 'positive' ? true : temAcaoEscolhida();
   const btn  = document.getElementById('btn-next-action');
   const hint = document.getElementById('action-hint');
   if (!btn) return;
   btn.disabled = !ok;
   btn.style.opacity = ok ? '1' : '0.35';
   btn.style.cursor  = ok ? 'pointer' : 'not-allowed';
-  if (hint) hint.style.display = ok ? 'none' : 'block';
+  if (hint) hint.style.display = (ok || state.mode === 'positive') ? 'none' : 'block';
 }
 
 // ── STEP 6.5 — Gratidão ──────────────────────────────
@@ -5498,14 +5541,14 @@ function renderGratidao(c) {
     <textarea id="ta-grat-2" class="ta-grat" placeholder="2. Agradeço por… porque…" style="min-height:52px;margin-bottom:8px">${g[1]}</textarea>
     <textarea id="ta-grat-3" class="ta-grat" placeholder="3. Agradeço por… porque…" style="min-height:52px;margin-bottom:0">${g[2]}</textarea>
 
-    <button class="btn-finish" id="btn-finish-action" style="background:${accent()};margin-top:20px;opacity:0.35;cursor:not-allowed" disabled onclick="finish()">
-      ${isPos ? 'Celebrar esse momento ✨' : 'Registrar e cuidar de mim →'}
+    <button class="btn-finish" id="btn-finish-action" style="background:${accent()};margin-top:20px;opacity:0.35;cursor:not-allowed" disabled onclick="${isPos ? 'goTo(6)' : 'finish()'}">
+      ${isPos ? 'Continuar →' : 'Registrar e cuidar de mim →'}
     </button>
     <p id="finish-hint" style="font-size:11px;color:var(--text-tertiary);font-family:'Poppins',sans-serif;text-align:center;margin-top:6px;margin-bottom:4px">
       Escreve as 3 pra finalizar
     </p>
     <div class="nav-row" style="margin-top:6px">
-      <button class="btn-back" onclick="goTo(6)">← Voltar</button>
+      <button class="btn-back" onclick="goTo(${isPos ? 5.1 : 6})">← Voltar</button>
     </div>
   `;
 
@@ -5529,7 +5572,7 @@ function renderGratidao(c) {
 function checarGratidoes() {
   const g = state.gratidoes || ['','',''];
   const temGratidoes = g[0].trim().length > 0 && g[1].trim().length > 0 && g[2].trim().length > 0;
-  const ok = temGratidoes && temAcaoEscolhida(); // sem ação o registro não é enviado
+  const ok = temGratidoes && (state.mode === 'positive' || temAcaoEscolhida()); // positivo: cuidado vem depois e é opcional (?v=92)
   const btn  = document.getElementById('btn-finish-action');
   const hint = document.getElementById('finish-hint');
   if (!btn) return;
@@ -5538,7 +5581,7 @@ function checarGratidoes() {
   btn.style.cursor  = ok ? 'pointer' : 'not-allowed';
   if (hint) {
     hint.style.display = ok ? 'none' : 'block';
-    hint.textContent = temGratidoes ? 'Volta e escolhe um cuidado pra finalizar'
+    hint.textContent = temGratidoes ? (state.mode === 'positive' ? '' : 'Volta e escolhe um cuidado pra finalizar')
       : 'Escreve os 3 motivos, com o porquê, pra finalizar';
   }
 }
@@ -5569,7 +5612,7 @@ function finish() {
     mode: state.mode,
     emotion: state.emotion,
     emotionIcon: emData ? emData.icon : '',
-    need: nk,
+    need: nk || '',
     action: finalAction,
     eventText: state.eventText,
     bodyText: state.bodyText,
@@ -5589,7 +5632,7 @@ function finish() {
   const token = sessionStorage.getItem("re-token") || "";
 
   // Envia dados do registro para o Sheets
-  if (!APPS_SCRIPT_URL.startsWith("COLE") && finalAction) {
+  if (!APPS_SCRIPT_URL.startsWith("COLE")) { // envia mesmo sem cuidado (positivo pulado, ?v=92)
     fetch(APPS_SCRIPT_URL, {
       method: "POST",
       body: JSON.stringify({
@@ -5598,9 +5641,9 @@ function finish() {
         registroId,
         modo:          state.mode,
         emocao:        state.emotion,
-        necessidade1:  nk,
+        necessidade1:  nk || '',
         necessidade2:  state.diagNeed ? state.diagNeed.secondary : null,
-        acao_escolhida: finalAction,
+        acao_escolhida: finalAction || '',
         estrelas:      null,
         // 28/12/2026 (?v=72): registro completo pra planilha (só Meu Reset Diário)
         email:         (sessionStorage.getItem('re-email') || ''),
@@ -5662,10 +5705,12 @@ function renderComplete(c) {
     <div class="summary-box" style="background:${bg}">
       <p class="summary-label">Teu registro</p>
       <p class="summary-row"><strong>O que tu sentiu:</strong> ${state.emotion}${isComum && state.bodyText ? ` · corpo ${state.bodyText.toLowerCase()}` : ''}</p>
-      <p class="summary-row"><strong>${isPos?'O que te fez bem':'O que tu precisava'}:</strong> ${isComum && state.comumPrecisando ? state.comumPrecisando : NEED_FRASE[nk]} <span style="color:var(--text-tertiary)">(${nk})</span></p>
+      ${isPos
+        ? (state.celebrateText ? `<p class="summary-row"><strong>O que te fez bem:</strong> ${diarioEscapar(state.celebrateText)}</p>` : '')
+        : `<p class="summary-row"><strong>O que tu precisava:</strong> ${isComum && state.comumPrecisando ? state.comumPrecisando : NEED_FRASE[nk]} <span style="color:var(--text-tertiary)">(${nk})</span></p>`}
       ${secondNeedLine}
       ${state.pensamentoRegistro ? `<p class="summary-row"><strong>Pensamento que apareceu:</strong> “${diarioEscapar(state.pensamentoRegistro)}”${state.provaPensamentoRegistro ? `<br><strong>O que a câmera registraria:</strong> ${diarioEscapar(state.provaPensamentoRegistro)}` : ''}</p>` : ''}
-      <p class="summary-row" style="margin:0"><strong>Hoje eu vou:</strong> ${finalAction}</p>
+      <p class="summary-row" style="margin:0">${finalAction !== '—' ? `<strong>Hoje eu vou:</strong> ${diarioEscapar(finalAction)}` : '<strong>Cuidado de hoje:</strong> não escolhi agora, e tá tudo bem 🧡'}</p>
     </div>
 ${(() => {
     const entries = loadHistory();
@@ -8828,19 +8873,31 @@ function responderEmocao(resposta){
   emoResposta = resposta; emoEtapa = 2;
   renderEmocoes(); window.scrollTo(0,0);
 }
+var EMO_PALAVRAS_LEVES = ["Tranquila","Aliviada","Leve","Contente","Orgulhosa de mim","Dia comum"];
 function confirmarEmocao(){
-  emoEtapa = 3;
+  // 29/12/2026 (?v=92): palavra leve não cai na tela de necessidades
+  // abstratas que travava. Registra direto, sem necessidade.
+  if (EMO_PALAVRAS_LEVES.indexOf(emoPalavra) >= 0) {
+    emoNecessidade = ''; emoNecessidadeRotulo = '';
+    salvarEmocaoRegistro();
+    emoEtapa = 4;
+  } else {
+    emoEtapa = 3;
+  }
   renderEmocoes(); window.scrollTo(0,0);
 }
-function escolherNecessidadeEmocao(necessidade, rotulo){
-  emoNecessidade = necessidade;
-  emoNecessidadeRotulo = rotulo;
+function salvarEmocaoRegistro(){
   var d = EMOCOES[emoPalavra];
   try {
     var lista = JSON.parse(localStorage.getItem('re-emocoes-registros') || '[]');
     lista.push({ palavra: emoPalavra, resposta: emoResposta, emocao: d.emo, necessidade: emoNecessidade, quando: new Date().toISOString() });
     localStorage.setItem('re-emocoes-registros', JSON.stringify(lista));
   } catch(_){}
+}
+function escolherNecessidadeEmocao(necessidade, rotulo){
+  emoNecessidade = necessidade;
+  emoNecessidadeRotulo = rotulo;
+  salvarEmocaoRegistro();
   emoEtapa = 4;
   renderEmocoes(); window.scrollTo(0,0);
 }
@@ -8857,7 +8914,7 @@ function guardarEmocaoNoDiario(){
   var marcada = mapa[emoPalavra] || null;
   if (emoPalavra === 'Cansada' && emoResposta === 'Sono / corpo') marcada = 'Tédio (sem vontade de nada, tudo parece igual)';
   if (emoPalavra === 'Me cobrando' && emoResposta === 'Dos outros') marcada = 'Vergonha';
-  state = { step: 3, mode: palavrasPositivas.indexOf(emoPalavra) >= 0 ? 'positive' : 'challenging', emotion: marcada, refinedNeed: null, eventText: '', bodyText: '', celebrateText: '', action: null, customAction: '', diagRespostas: {}, diagVariantes: {}, diagNeed: null, chosenNeed: emoNecessidade || null, pastEntry: null, _shortcutOpen: !!emoNecessidade, gratidoes: ['', '', ''], pensamentoRegistro: '', provaPensamentoRegistro: '', pensamentoRegistroUltimaEtapa: 1.5, emoFerramenta: { palavra: emoPalavra, resposta: emoResposta, emocao: d.emo || '', necessidade: emoNecessidade || '', necessidadeRotulo: emoNecessidadeRotulo || '' } };
+  state = { step: 3, mode: palavrasPositivas.indexOf(emoPalavra) >= 0 ? 'positive' : 'challenging', emotion: marcada, refinedNeed: null, eventText: '', bodyText: '', celebrateText: '', action: null, customAction: '', diagRespostas: {}, diagVariantes: {}, diagNeed: null, chosenNeed: (palavrasPositivas.indexOf(emoPalavra) >= 0 ? null : (emoNecessidade || null)), pastEntry: null, _shortcutOpen: (palavrasPositivas.indexOf(emoPalavra) >= 0 ? false : !!emoNecessidade), gratidoes: ['', '', ''], pensamentoRegistro: '', provaPensamentoRegistro: '', pensamentoRegistroUltimaEtapa: 1.5, emoFerramenta: { palavra: emoPalavra, resposta: emoResposta, emocao: d.emo || '', necessidade: (palavrasPositivas.indexOf(emoPalavra) >= 0 ? '' : (emoNecessidade || '')), necessidadeRotulo: (palavrasPositivas.indexOf(emoPalavra) >= 0 ? '' : (emoNecessidadeRotulo || '')) } };
   render();
   window.scrollTo(0,0);
 }
@@ -8919,7 +8976,9 @@ function renderEmocoes(){
       '<h2 class="emo-titulo">Registrado 🧡</h2>' +
       '<div class="emo-divisor"></div>' +
       '<p class="emo-sub">Nomear o que tu sente já muda tua relação com a emoção.<br>— Daniel Goleman</p>' +
-      (emoNecessidade ? '<div class="emo-pergunta"><strong>Guardado: ' + EMOCOES[emoPalavra].emo + ' · ' + emoNecessidadeRotulo + '</strong><span>Emoção e necessidade já vão marcadas pro teu registro.</span></div>' : '') +
+      (emoNecessidade
+        ? '<div class="emo-pergunta"><strong>Guardado: ' + EMOCOES[emoPalavra].emo + ' · ' + emoNecessidadeRotulo + '</strong><span>Emoção e necessidade já vão marcadas pro teu registro.</span></div>'
+        : '<div class="emo-pergunta"><strong>Guardado: ' + EMOCOES[emoPalavra].emo + '</strong><span>A emoção já vai marcada pro teu registro.</span></div>') +
       extra +
       '<div class="emo-acoes" style="margin-top:16px"><button class="emo-nao" onclick="reiniciarEmocoes()">Começar de novo</button></div>';
   }
