@@ -2660,6 +2660,18 @@ body.theme-aquarela:not(.theme-light) .aula-tema{color:#F4ECDF !important;}
 body.theme-aquarela:not(.theme-light) .aula-quando{color:rgba(244,236,223,.72) !important;}
 body.theme-aquarela:not(.theme-light) .aula-selo.foi{background:rgba(169,194,154,.2) !important;color:#A9C29A !important;}
 body.theme-aquarela:not(.theme-light) .aula-hoje p{color:#F4ECDF !important;}
+.boas-vindas{background:#F4ECDF;border:2px solid #495E3D;border-radius:20px;padding:20px 18px;margin:18px 0 4px;text-align:left;}
+.boas-vindas h3{font-family:'Playfair Display',serif;font-size:22px;line-height:1.3;color:#231E18;margin:0 0 8px;}
+.boas-vindas p{font-family:'Poppins',sans-serif;font-size:15px;line-height:1.55;color:#231E18;margin:0 0 10px;}
+.boas-vindas ol{font-family:'Poppins',sans-serif;font-size:15px;line-height:1.6;color:#231E18;margin:0 0 14px;padding-left:22px;}
+.boas-vindas li{margin:0 0 6px;}
+.boas-vindas .bv-grupo{display:block;width:100%;box-sizing:border-box;text-align:center;background:linear-gradient(135deg,#F0904A,#E8601A);color:#fff;border:none;border-radius:999px;padding:15px;font-family:'Poppins',sans-serif;font-size:15.5px;font-weight:700;cursor:pointer;margin:0 0 10px;}
+.boas-vindas .bv-fechar{display:block;width:100%;box-sizing:border-box;text-align:center;background:transparent;color:#495E3D;border:1.5px solid rgba(73,94,61,.45);border-radius:999px;padding:12px;font-family:'Poppins',sans-serif;font-size:15px;font-weight:600;cursor:pointer;}
+body.theme-aquarela:not(.theme-light) .boas-vindas{background:#2A231B !important;}
+body.theme-aquarela:not(.theme-light) .boas-vindas h3,body.theme-aquarela:not(.theme-light) .boas-vindas p,body.theme-aquarela:not(.theme-light) .boas-vindas ol{color:#F4ECDF !important;}
+body.theme-aquarela:not(.theme-light) .boas-vindas .bv-fechar{color:#A9C29A !important;border-color:rgba(169,194,154,.5) !important;}
+.grupo-comunidade{border-color:rgba(232,96,28,.55);}
+.grupo-comunidade h3{font-size:20px;}
 #screen-treino-nao,#screen-revisao{flex-direction:column;align-items:center;padding:28px 22px 60px;min-height:100vh;box-sizing:border-box;background:#F4ECDF;overflow-x:hidden;}
 .nao-menu{display:flex;flex-direction:column;gap:10px;margin:0 0 8px;}
 .nao-grupo{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#E8601C;font-weight:600;margin:22px 0 10px;font-family:'Poppins',sans-serif;}
@@ -2824,6 +2836,14 @@ body.theme-aquarela:not(.theme-light) .nao-dia-sub{color:rgba(244,236,223,.62) !
     </span>
   </button>
 
+  <div id="boas-vindas-aviso" style="display:none"></div>
+  <div id="grupo-comunidade-cartao">
+    <div class="boas-vindas grupo-comunidade">
+      <h3>Grupo da Comunidade <em>Emocionadas</em> 🧡</h3>
+      <p>Já faz parte da comunidade, ou esse é teu primeiro acesso pra fazer parte? Esse é o nosso grupo do WhatsApp — acessa por aqui.</p>
+      <button class="bv-grupo" onclick="openComunidade()">Acessar o grupo</button>
+    </div>
+  </div>
   <div id="aula-hoje-aviso" style="display:none"></div>
   <div id="acesso-vencendo-aviso" style="display:none"></div>
 
@@ -3488,6 +3508,7 @@ function preencherSessao(json) {
   if (json.nome) sessionStorage.setItem('re-nome', json.nome);
   else sessionStorage.removeItem('re-nome');
   try { var _entrada = json.dataEntrada || json.desde; if (_entrada && typeof escadaRegistrarEntrada === 'function') escadaRegistrarEntrada(_entrada); } catch(_){}
+  try { var _de = json.dataEntrada || json.desde; if (_de) sessionStorage.setItem('re-data-entrada', String(_de)); else sessionStorage.removeItem('re-data-entrada'); } catch(_){}
   // CORRIGIDO (layout novo): o servidor não apaga a escolha já feita
   // neste aparelho. Valor vazio de lá não desfaz horário/onboarding
   // que a pessoa já escolheu aqui.
@@ -7450,6 +7471,62 @@ function verificarAcessoVencendo(){
     'Quer continuar? Teu lugar é na <a href="https://kjansenbonatto.github.io/reset-novo-layout/entrar.html" target="_blank" rel="noopener">Comunidade Emocionadas</a>.</p></div>';
   box.style.display = '';
 }
+// Boas-vindas da aluna nova (30/12/2026, pedido dela): depois que ela
+// paga e o acesso é liberado, os primeiros passos aparecem direto no
+// app — ela não depende de olhar uma aula pra achar o grupo.
+// Só aparece com dataEntrada vinda do acesso (Firestore/token) e
+// recente (até 14 dias). Assinante antiga sem dataEntrada NÃO vê:
+// sem data, não dá pra saber se é novata, e incomodar quem já usa
+// é pior que não mostrar. Fechou ("Já entrei no grupo"), não volta
+// (localStorage por e-mail/token). Visitante e Kamila não veem.
+function boasVindasDeveMostrar(temAcesso, email, jaViu, dataEntradaIso, agoraMs){
+  if (!temAcesso || jaViu) return false;
+  if ((email || '').toLowerCase() === 'kjansenbonatto@gmail.com') return false;
+  if (!dataEntradaIso) return false;
+  var t = new Date(dataEntradaIso).getTime();
+  if (isNaN(t)) return false;
+  var idadeDias = (agoraMs - t) / 86400000;
+  return idadeDias >= -1 && idadeDias <= 14;
+}
+function boasVindasChave(){
+  return 're-boas-vindas-visto-' + (sessionStorage.getItem('re-email') || sessionStorage.getItem('re-token') || 'default').toLowerCase();
+}
+function verificarBoasVindas(){
+  var box = document.getElementById('boas-vindas-aviso');
+  if (!box) return;
+  var jaViu = false;
+  try { jaViu = localStorage.getItem(boasVindasChave()) === '1'; } catch(_){}
+  var mostrar = boasVindasDeveMostrar(
+    sessionStorage.getItem('re-auth') === 'ok',
+    sessionStorage.getItem('re-email') || '',
+    jaViu,
+    sessionStorage.getItem('re-data-entrada') || '',
+    Date.now()
+  );
+  var grupo = document.getElementById('grupo-comunidade-cartao');
+  if (!mostrar) { box.style.display='none'; box.innerHTML=''; if (grupo) grupo.style.display=''; return; }
+  if (grupo) grupo.style.display='none';
+  box.innerHTML = '<div class="boas-vindas">' +
+    '<h3>Bem-vinda à Comunidade <em>Emocionadas</em> 🧡</h3>' +
+    '<p>Que bom te ter aqui com a gente. Pra tu começar sem se perder, é só seguir esses passos:</p>' +
+    '<ol>' +
+    '<li>Entra no nosso grupo do WhatsApp — é lá que a gente se fala todo dia.</li>' +
+    '<li>As aulas gravadas ficam aqui no app, no card <strong>Aulas gravadas</strong>.</li>' +
+    '<li>Tem aula ao vivo todo mês — dia e horário tu vê no card <strong>Agenda da comunidade</strong>.</li>' +
+    '<li>Hoje ainda, faz teu primeiro <strong>Meu Reset Diário</strong>. É rapidinho, e é assim que começa.</li>' +
+    '</ol>' +
+    '<button class="bv-grupo" onclick="openComunidade()">Acessar o grupo 🧡</button>' +
+    '<button class="bv-fechar" onclick="fecharBoasVindas()">Já entrei no grupo</button>' +
+    '</div>';
+  box.style.display = '';
+}
+function fecharBoasVindas(){
+  try { localStorage.setItem(boasVindasChave(), '1'); } catch(_){}
+  var box = document.getElementById('boas-vindas-aviso');
+  if (box) { box.style.display='none'; box.innerHTML=''; }
+  var grupo = document.getElementById('grupo-comunidade-cartao');
+  if (grupo) grupo.style.display='';
+}
 function openComunidade() {
   window.open('https://chat.whatsapp.com/KxjYx5QkRAeGoccwlsXLLD', '_blank');
 }
@@ -8397,6 +8474,7 @@ function atualizarCadeados(){
   try { if (typeof atualizarEscada === 'function') atualizarEscada(); } catch(_){}
   try { if (typeof verificarAulaHoje === 'function') verificarAulaHoje(); } catch(_){}
   try { if (typeof verificarAcessoVencendo === 'function') verificarAcessoVencendo(); } catch(_){}
+  try { if (typeof verificarBoasVindas === 'function') verificarBoasVindas(); } catch(_){}
 }
 function mostrarLanding(){
   document.getElementById('screen-login').style.display='none';
@@ -8608,10 +8686,22 @@ onAuthStateChanged(auth, async function(user){
     }
     if (completo) {
       sessionStorage.setItem('re-auth', 'ok');
+      // Boas-vindas da aluna nova: só a dataEntrada do doc acessos conta.
+      try {
+        if (entradaAcesso) {
+          let _t = null;
+          if (typeof entradaAcesso === 'string') _t = new Date(entradaAcesso);
+          else if (typeof entradaAcesso.toDate === 'function') _t = entradaAcesso.toDate();
+          else if (typeof entradaAcesso.seconds === 'number') _t = new Date(entradaAcesso.seconds*1000);
+          if (_t && !isNaN(_t)) sessionStorage.setItem('re-data-entrada', _t.toISOString());
+          else sessionStorage.removeItem('re-data-entrada');
+        } else sessionStorage.removeItem('re-data-entrada');
+      } catch(_){}
       try { if (entradaAcesso && window.escadaRegistrarEntrada) window.escadaRegistrarEntrada(entradaAcesso); } catch(_){}
       sessionStorage.removeItem('re-visitante');
     } else {
       sessionStorage.removeItem('re-auth');
+      sessionStorage.removeItem('re-data-entrada');
       sessionStorage.setItem('re-visitante', 'ok');
     }
     // So entra sozinha se estiver na tela de entrada (abertura ou pos-login)
