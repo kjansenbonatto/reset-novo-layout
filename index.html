@@ -2837,7 +2837,7 @@ body.theme-aquarela:not(.theme-light) .nao-dia-sub{color:rgba(244,236,223,.62) !
     <span>
       <span class="bc-rotulo">Comunidade Emocionadas</span>
       <span class="bc-titulo" style="display:block">Saber não é viver</span>
-      <span class="bc-texto" style="display:block">Pra entender quem tu vira nas tuas relações, com aula ao vivo todo mês e o aplicativo completo. A partir de R$ 39,90/mês.</span>
+      <span class="bc-texto" style="display:block">Pra parar de saber o que precisa mudar e começar a viver diferente: aula ao vivo todo mês, Meu Reset Diário, Treina teu não, Minhas Memórias e o grupo no WhatsApp. A partir de R$ 49,90/mês.</span>
       <span class="bc-botao">Quero entrar 🧡</span>
     </span>
   </button>
@@ -8516,8 +8516,8 @@ function pedirCodigo(){
   var txt=document.getElementById('convite-texto');
   if(txt && document.documentElement.classList.contains('app-android')) txt.textContent = logada ? 'Tu já entrou com o Google, mas essa parte é de quem faz parte da Comunidade Emocionadas: Meu Reset Diário, Roda da Vida e as aulas.' : 'Meu Reset Diário, Roda da Vida e as aulas são de quem faz parte da Comunidade Emocionadas. Se tu já faz parte, entra com o Google que destranca sozinho.';
   else if(txt) txt.textContent = logada
-    ? 'Tu já entrou com o Google, mas essa parte é de quem faz parte da Comunidade Emocionadas: Meu Reset Diário, Roda da Vida e as aulas, com aula ao vivo todo mês e o aplicativo completo. A partir de R$ 39,90/mês.'
-    : 'Meu Reset Diário, Roda da Vida e as aulas fazem parte da Comunidade Emocionadas, com aula ao vivo todo mês e o aplicativo completo. A partir de R$ 39,90/mês. Se tu já faz parte, entra com o Google que destranca sozinho.';
+    ? 'Tu já entrou com o Google, mas essa parte é de quem faz parte da Comunidade Emocionadas: Meu Reset Diário, Roda da Vida e as aulas, com aula ao vivo todo mês e o aplicativo completo. A partir de R$ 49,90/mês.'
+    : 'Meu Reset Diário, Roda da Vida e as aulas fazem parte da Comunidade Emocionadas, com aula ao vivo todo mês e o aplicativo completo. A partir de R$ 49,90/mês. Se tu já faz parte, entra com o Google que destranca sozinho.';
   var bg=document.getElementById('convite-google');
   if(bg) bg.style.display = logada ? 'none' : '';
   var m=document.getElementById('convite-comunidade');
@@ -8555,7 +8555,7 @@ window.sairFirebase = function(){ return Promise.resolve(); };
   <div id="convite-card" style="background:#FFF9F1;border-radius:28px;padding:30px 24px 24px;max-width:380px;width:100%;text-align:center;font-family:'Poppins',sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.35);">
     <p style="font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#E8601C;font-weight:600;margin:0 0 10px;">Comunidade Emocionadas</p>
     <h2 style="font-family:'Playfair Display',serif;font-size:26px;font-weight:500;line-height:1.2;color:#231E18;margin:0 0 12px;">Essa parte é da comunidade 🧡</h2>
-    <p id="convite-texto" style="font-size:14px;line-height:1.65;color:rgba(35,30,24,.68);font-weight:300;margin:0 0 22px;">Meu Reset Diário, Roda da Vida e as aulas fazem parte da Comunidade Emocionadas, com aula ao vivo todo mês e o aplicativo completo. A partir de R$ 39,90/mês.</p>
+    <p id="convite-texto" style="font-size:14px;line-height:1.65;color:rgba(35,30,24,.68);font-weight:300;margin:0 0 22px;">Meu Reset Diário, Roda da Vida e as aulas fazem parte da Comunidade Emocionadas, com aula ao vivo todo mês e o aplicativo completo. A partir de R$ 49,90/mês.</p>
     <button class="so-web" onclick="window.open('https://kjansenbonatto.github.io/reset-novo-layout/comunidade.html','_blank')" style="width:100%;padding:16px;border-radius:18px;border:none;background:#E8601C;color:#fff;font-family:'Poppins',sans-serif;font-size:16px;font-weight:600;cursor:pointer;">Quero conhecer a comunidade</button>
     <button id="convite-google" onclick="fecharConvite();entrarComGoogle();" style="width:100%;padding:14px;border-radius:18px;border:1.5px solid rgba(73,94,61,.35);background:transparent;color:#495E3D;font-family:'Poppins',sans-serif;font-size:15px;font-weight:600;cursor:pointer;margin-top:10px;">Já faço parte · Entrar com Google</button>
     <button onclick="fecharConvite()" style="background:none;border:none;color:rgba(35,30,24,.55);font-family:'Poppins',sans-serif;font-size:14px;cursor:pointer;margin-top:14px;padding:6px;">Agora não</button>
@@ -8748,7 +8748,7 @@ onAuthStateChanged(auth, async function(user){
     <p id="aula-parte" style="font-size:14px;color:#495E3D;font-weight:600;margin:14px 0 0;text-align:center;">Parte 1 de 3</p>
     <div style="background:#495E3D;border-radius:24px;padding:24px 22px;margin-top:28px;text-align:center;">
       <p style="font-family:'Playfair Display',serif;font-size:24px;color:#F4ECDF;margin:0 0 8px;">Saber não é viver</p>
-      <p style="font-size:15px;line-height:1.6;color:rgba(244,236,223,.85);margin:0 0 18px;">Na Comunidade Emocionadas, tu pratica isso todo mês, com aula ao vivo e o aplicativo completo.<span class="so-web"> A partir de R$ 39,90/mês.</span></p>
+      <p style="font-size:15px;line-height:1.6;color:rgba(244,236,223,.85);margin:0 0 18px;">Na Comunidade Emocionadas, tu pratica isso todo mês, com aula ao vivo e o aplicativo completo.<span class="so-web"> A partir de R$ 49,90/mês.</span></p>
       <a class="so-web" href="https://kjansenbonatto.github.io/reset-novo-layout/comunidade.html" target="_blank" rel="noopener" style="display:inline-block;background:#E8601C;color:#fff;text-decoration:none;border-radius:999px;padding:14px 28px;font-size:16px;font-weight:600;">Quero entrar 🧡</a>
     </div>
   </div>
@@ -8941,7 +8941,7 @@ function renderTesteRelacoes(){
       '<div class="teste-convite">' +
         '<p class="tc-rotulo">Comunidade Emocionadas</p>' +
         '<h3>Saber não é viver</h3>' +
-        '<p>Esse tema faz parte da trilha “Saber não é viver”: seis meses falando de relacionamentos, um tema por mês. A trilha acontece dentro da Comunidade Emocionadas, que é paga, com aula ao vivo todo mês, prática e conversa durante o mês inteiro e acesso ao aplicativo completo. Planos a partir de R$ 39,90/mês. Quer viver diferente, não só saber? 🧡</p>' +
+        '<p>Esse tema faz parte da trilha “Saber não é viver”: seis meses falando de relacionamentos, um tema por mês. A trilha acontece dentro da Comunidade Emocionadas, que é paga, com aula ao vivo todo mês, prática e conversa durante o mês inteiro e acesso ao aplicativo completo. Planos a partir de R$ 49,90/mês. Quer viver diferente, não só saber? 🧡</p>' +
         '<a href="https://kjansenbonatto.github.io/reset-novo-layout/entrar.html" target="_blank" rel="noopener">Quero entrar na comunidade</a>' +
       '</div>' +
       '<button class="teste-refazer" onclick="comecarTesteRelacoes()">Refazer o teste</button>';
@@ -9115,7 +9115,7 @@ function renderEmocoes(){
     try { completo = sessionStorage.getItem('re-auth') === 'ok'; } catch(_){}
     var extra = completo
       ? '<div class="emo-convite"><p>Quer guardar isso no teu Meu Reset Diário, junto com os teus outros registros?</p><button onclick="guardarEmocaoNoDiario()">Guardar no Meu Reset Diário</button></div>'
-      : '<div class="emo-convite so-web"><p>Na Comunidade Emocionadas tu guarda esses registros no Meu Reset Diário e acompanha o que se repete em ti, com aula ao vivo todo mês e o aplicativo completo. A partir de R$ 39,90/mês.</p><a href="https://kjansenbonatto.github.io/reset-novo-layout/entrar.html" target="_blank" rel="noopener">Quero entrar na comunidade</a></div>';
+      : '<div class="emo-convite so-web"><p>Na Comunidade Emocionadas tu guarda esses registros no Meu Reset Diário e acompanha o que se repete em ti, com aula ao vivo todo mês e o aplicativo completo. A partir de R$ 49,90/mês.</p><a href="https://kjansenbonatto.github.io/reset-novo-layout/entrar.html" target="_blank" rel="noopener">Quero entrar na comunidade</a></div>';
     corpo.innerHTML =
       '<h2 class="emo-titulo">Registrado 🧡</h2>' +
       '<div class="emo-divisor"></div>' +
