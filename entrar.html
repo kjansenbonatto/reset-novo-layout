@@ -18,7 +18,7 @@
   }
   main { width: 100%; max-width: 460px; text-align: center; }
   h1 { font-size: 34px; line-height: 1.2; margin-bottom: 14px; }
-  .frase { font-size: 19px; line-height: 1.5; margin-bottom: 22px; }
+  .frase { font-size: 18px; line-height: 1.6; color: rgba(35,30,24,.72); margin-bottom: 24px; }
   .acesso {
     list-style: none;
     text-align: left;
@@ -42,8 +42,12 @@
     padding: 20px 18px;
     margin-bottom: 16px;
   }
-  .plano .nome { font-size: 20px; font-weight: bold; color: #495E3D; }
-  .plano .valor { font-size: 28px; font-weight: bold; margin: 6px 0 14px; }
+  .plano .nome { font-size: 14px; letter-spacing: 2.5px; text-transform: uppercase; font-weight: bold; color: #495E3D; }
+  .plano .valor { font-size: 34px; font-weight: bold; margin: 8px 0 14px; }
+  .plano.destaque { border: 2.5px solid #E8601C; background: #FFF3E4; position: relative; box-shadow: 0 14px 34px rgba(232,96,28,.16); }
+  .plano.destaque .nome { color: #C24E12; }
+  .plano.destaque .valor { font-size: 42px; color: #C24E12; }
+  .selo { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: #E8601C; color: #fff; font-size: 13px; font-weight: bold; padding: 5px 16px; border-radius: 999px; white-space: nowrap; }
   .plano a {
     display: block;
     background: #E8601C;
@@ -83,7 +87,8 @@
     <a href="https://invoice.infinitepay.io/plans/kamilabonatto/24pZMNbV">Quero esse</a>
   </div>
 
-  <div class="plano">
+  <div class="plano destaque">
+    <span class="selo">Mais escolhido</span>
     <p class="nome">Anual</p>
     <p class="valor">R$ 367 por ano</p>
     <a href="https://invoice.infinitepay.io/plans/kamilabonatto/7mcEeXqKdv">Quero esse</a>

@@ -17,7 +17,7 @@ h1 em,h2 em{color:#E8601C}
 .frase{font-family:'Playfair Display',serif;font-style:italic;font-size:21px;margin:26px auto 0;max-width:480px}
 .btn{display:block;text-align:center;background:#E8601C;color:#fff;text-decoration:none;font-weight:600;font-size:17px;padding:16px 24px;border-radius:999px;margin:28px auto 0;max-width:380px;box-shadow:0 10px 26px rgba(232,96,28,.28)}
 h2{font-family:'Playfair Display',serif;font-weight:500;font-size:32px;line-height:1.15;margin:52px 0 8px}
-.intro{color:rgba(35,30,24,.72);margin-bottom:20px}
+.intro{color:rgba(35,30,24,.72);margin-bottom:20px;font-size:16.5px;line-height:1.7}
 .temas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:520px){.temas{grid-template-columns:1fr}}
 .tema{background:#FFF9F1;border:1px solid rgba(73,94,61,.14);border-radius:20px;padding:18px}
@@ -26,19 +26,21 @@ h2{font-family:'Playfair Display',serif;font-weight:500;font-size:32px;line-heig
 .recebe{background:#495E3D;color:#F4ECDF;border-radius:28px;padding:30px 26px;margin-top:52px}
 .recebe h2{margin-top:0;color:#F4ECDF}
 .recebe ul{list-style:none;margin-top:14px}
-.recebe li{padding:10px 0;border-bottom:1px solid rgba(244,236,223,.18);font-size:16px}
+.recebe li{padding:12px 0;border-bottom:1px solid rgba(244,236,223,.18);font-size:17px;line-height:1.55}
 .recebe li:last-child{border:none}
 .quem{text-align:center;margin-top:56px}
 .quem img{width:128px;height:128px;border-radius:50%;object-fit:cover;border:4px solid #FFF9F1;box-shadow:0 8px 24px rgba(120,80,40,.18)}
 .quem h2{margin-top:18px}
-.quem p{color:rgba(35,30,24,.72);max-width:500px;margin:10px auto 0}
+.quem p{color:rgba(35,30,24,.72);max-width:500px;margin:10px auto 0;font-size:16.5px;line-height:1.7}
 .planos{display:grid;gap:14px;margin-top:20px}
 .plano{background:#FFF9F1;border:1px solid rgba(73,94,61,.16);border-radius:24px;padding:26px;text-align:center}
-.plano.destaque{border:2px solid #E8601C;position:relative}
+.plano.destaque{border:2.5px solid #E8601C;position:relative;background:#FFF3E4;box-shadow:0 14px 34px rgba(232,96,28,.16)}
 .selo{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:#E8601C;color:#fff;font-size:12px;font-weight:600;padding:4px 14px;border-radius:999px;white-space:nowrap}
 .plano .nome{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:#495E3D;font-weight:600}
-.preco{font-family:'Playfair Display',serif;font-size:44px;margin:8px 0 2px}
-.ciclo{color:rgba(35,30,24,.6);font-size:14px}
+.preco{font-family:'Playfair Display',serif;font-size:48px;margin:8px 0 2px;color:#231E18}
+.ciclo{color:rgba(35,30,24,.6);font-size:14.5px}
+.plano.destaque .preco{font-size:56px;color:#C24E12}
+.plano.destaque .nome{color:#C24E12}
 .bonus{background:rgba(232,96,28,.1);border-radius:14px;padding:12px;margin-top:16px;font-size:14.5px}
 .plano .btn{margin-top:20px}
 .btn.claro{background:transparent;color:#495E3D;border:1.6px solid rgba(73,94,61,.4);box-shadow:none}
@@ -46,7 +48,7 @@ h2{font-family:'Playfair Display',serif;font-weight:500;font-size:32px;line-heig
 .pagou .btn{background:#495E3D;box-shadow:none;margin-top:18px}
 details{background:#FFF9F1;border:1px solid rgba(73,94,61,.14);border-radius:18px;padding:18px 20px;margin-bottom:10px}
 summary{font-weight:600;cursor:pointer;font-size:16px}
-details p{color:rgba(35,30,24,.72);margin-top:10px}
+details p{color:rgba(35,30,24,.72);margin-top:10px;font-size:15.5px;line-height:1.7}
 .fim{text-align:center;margin-top:56px}
 footer{text-align:center;color:rgba(35,30,24,.5);font-size:13px;margin-top:44px}
 .tema:nth-child(odd){background:#FFF9F1;border-top:4px solid #E8601C}
@@ -103,18 +105,18 @@ footer{text-align:center;color:rgba(35,30,24,.5);font-size:13px;margin-top:44px}
       <p class="ciclo">por mês</p>
       <a class="btn claro" href="https://invoice.infinitepay.io/plans/kamilabonatto/UA8VRcOxj">Começar agora</a>
     </div>
-    <div class="plano destaque">
-      <span class="selo">Mais escolhido</span>
+    <div class="plano">
       <p class="nome">Semestral</p>
       <p class="preco">R$ 247</p>
       <p class="ciclo">a cada 6 meses</p>
-      <a class="btn" href="https://invoice.infinitepay.io/plans/kamilabonatto/24pZMNbV">Quero esse plano</a>
+      <a class="btn claro" href="https://invoice.infinitepay.io/plans/kamilabonatto/24pZMNbV">Quero esse plano</a>
     </div>
-    <div class="plano">
+    <div class="plano destaque">
+      <span class="selo">Mais escolhido</span>
       <p class="nome">Anual</p>
       <p class="preco">R$ 367</p>
       <p class="ciclo">por ano</p>
-      <a class="btn claro" href="https://invoice.infinitepay.io/plans/kamilabonatto/7mcEeXqKdv">Quero o anual</a>
+      <a class="btn" href="https://invoice.infinitepay.io/plans/kamilabonatto/7mcEeXqKdv">Quero o anual</a>
     </div>
   </div>
 
