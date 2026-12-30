@@ -2652,6 +2652,7 @@ body.theme-aquarela:not(.theme-light) .rec-item.feito{background:rgba(217,122,61
 .aula-entrar{display:block;width:100%;box-sizing:border-box;text-align:center;background:linear-gradient(135deg,#F0904A,#E8601A);color:#fff;border:none;border-radius:999px;padding:16px;font-family:'Poppins',sans-serif;font-size:15.5px;font-weight:700;cursor:pointer;margin:14px 0 0;}
 .aula-hoje{background:rgba(232,96,28,.1);border:2px solid #E8601C;border-radius:20px;padding:16px 18px;margin:18px 0 4px;text-align:center;}
 .aula-hoje p{font-family:'Poppins',sans-serif;font-size:15px;line-height:1.55;color:#231E18;margin:0;}
+.aula-hoje a{color:#E8601C;font-weight:700;text-decoration:underline;}
 body.theme-aquarela:not(.theme-light) #screen-aulas{background:#1B1712 !important;}
 body.theme-aquarela:not(.theme-light) .aula-card{background:#2A231B !important;border-color:rgba(244,236,223,.2) !important;}
 body.theme-aquarela:not(.theme-light) .aula-card.proxima{border-color:#E8601C !important;background:rgba(232,96,28,.12) !important;}
@@ -2824,6 +2825,7 @@ body.theme-aquarela:not(.theme-light) .nao-dia-sub{color:rgba(244,236,223,.62) !
   </button>
 
   <div id="aula-hoje-aviso" style="display:none"></div>
+  <div id="acesso-vencendo-aviso" style="display:none"></div>
 
   <h2 class="landing-section">Exclusivo <em>Comunidade Emocionadas</em></h2>
   <div class="fileira-dica" aria-hidden="true">desliza pra ver mais <span>›</span></div>
@@ -7431,6 +7433,23 @@ function verificarAulaHoje(){
     '<button class="aula-entrar" onclick="entrarAulaZoom()">Entrar na aula 🧡</button></div>';
   box.style.display = '';
 }
+// Aviso gentil quando o acesso com prazo (validoAte) está pra vencer (até 5 dias).
+// Sem validoAte guardado (assinante normal), nunca aparece.
+function verificarAcessoVencendo(){
+  var box = document.getElementById('acesso-vencendo-aviso');
+  if (!box) return;
+  var iso = sessionStorage.getItem('re-valido-ate');
+  if (!iso || sessionStorage.getItem('re-auth') !== 'ok') { box.style.display='none'; box.innerHTML=''; return; }
+  var p = iso.split('-');
+  var vence = new Date(+p[0], +p[1]-1, +p[2]);
+  var hoje = new Date(); hoje.setHours(0,0,0,0);
+  var dias = Math.round((vence - hoje) / 86400000);
+  if (dias < 0 || dias > 5) { box.style.display='none'; box.innerHTML=''; return; }
+  var dataFmt = ('0'+vence.getDate()).slice(-2) + '/' + ('0'+(vence.getMonth()+1)).slice(-2);
+  box.innerHTML = '<div class="aula-hoje"><p>Teu acesso completo vai até <strong>' + dataFmt + '</strong> 🧡<br>' +
+    'Quer continuar? Teu lugar é na <a href="https://kjansenbonatto.github.io/reset-novo-layout/entrar.html" target="_blank" rel="noopener">Comunidade Emocionadas</a>.</p></div>';
+  box.style.display = '';
+}
 function openComunidade() {
   window.open('https://chat.whatsapp.com/KxjYx5QkRAeGoccwlsXLLD', '_blank');
 }
@@ -8377,6 +8396,7 @@ function atualizarCadeados(){
   if (semana) semana.style.display = completo ? '' : 'none';
   try { if (typeof atualizarEscada === 'function') atualizarEscada(); } catch(_){}
   try { if (typeof verificarAulaHoje === 'function') verificarAulaHoje(); } catch(_){}
+  try { if (typeof verificarAcessoVencendo === 'function') verificarAcessoVencendo(); } catch(_){}
 }
 function mostrarLanding(){
   document.getElementById('screen-login').style.display='none';
@@ -8559,6 +8579,29 @@ onAuthStateChanged(auth, async function(user){
         const snap = await getDoc(doc(db, 'acessos', email));
         const dadosAcesso = snap.exists() ? snap.data() : null;
         completo = !!dadosAcesso && dadosAcesso.ativo !== false;
+        // Acesso com prazo (ex.: 30 dias de presente): campo validoAte no doc.
+        // Aceita 'AAAA-MM-DD', ISO completo ou timestamp do Firestore.
+        // Vale até o fim daquele dia; passou, volta pra versão gratuita.
+        // Sem o campo, nada muda (assinante normal não é afetada).
+        sessionStorage.removeItem('re-valido-ate');
+        if (completo && dadosAcesso.validoAte) {
+          let v = dadosAcesso.validoAte;
+          let dt = null;
+          if (typeof v === 'string') {
+            const m = v.match(/^(\d{4})-(\d{2})-(\d{2})/);
+            if (m) dt = new Date(+m[1], +m[2]-1, +m[3]);
+            else { const t = new Date(v); if (!isNaN(t)) dt = new Date(t.getFullYear(), t.getMonth(), t.getDate()); }
+          } else if (v && typeof v.toDate === 'function') {
+            const t = v.toDate(); dt = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+          } else if (v && typeof v.seconds === 'number') {
+            const t = new Date(v.seconds*1000); dt = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+          }
+          if (dt) {
+            const hoje = new Date(); hoje.setHours(0,0,0,0);
+            if (dt < hoje) completo = false;
+            else sessionStorage.setItem('re-valido-ate', dt.getFullYear()+'-'+('0'+(dt.getMonth()+1)).slice(-2)+'-'+('0'+dt.getDate()).slice(-2));
+          }
+        }
         // Escada de liberação: data de entrada, se estiver no doc (migração preenche)
         if (dadosAcesso) entradaAcesso = dadosAcesso.dataEntrada || dadosAcesso.desde || dadosAcesso.criadoEm || dadosAcesso.inicio || dadosAcesso.entrada || null;
       } catch(_) { completo = false; }
