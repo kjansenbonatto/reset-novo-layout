@@ -9133,7 +9133,22 @@ function renderEmocoes(){
       }).join('');
   } else if (emoEtapa === 5) {
     var d5 = EMOCOES[emoPalavra];
-    var cuidado = 'Qual é a menor ação que tu pode fazer agora pra ter cinco minutos pra ti? Não precisa resolver tudo. Só cinco minutos teus.';
+    var cuidado = {
+      'Cansada':'Qual é a menor ação que tu pode fazer agora pra ter cinco minutos pra ti? Não precisa resolver tudo. Só cinco minutos teus.',
+      'Esgotada':'Qual é a menor ação que tu pode fazer agora pra ter cinco minutos pra ti? Não precisa resolver tudo. Só cinco minutos teus.',
+      'Frustrada':'O que tu consegue soltar por cinco minutos, sem resolver agora? Nem tudo precisa de resposta hoje.',
+      'Me cobrando':'Qual cobrança tu consegue adiar por cinco minutos? Tu não precisa dar conta de tudo ao mesmo tempo.',
+      'Precisando de aprovação':'Antes de mandar ou perguntar pra alguém: o que tu mesma acha? Fica cinco minutos com a tua resposta.',
+      'Me comparando':'Fecha o aplicativo por cinco minutos. A vida da outra não é a medida da tua.',
+      'Pesada':'O que tá pesando que não é teu pra carregar sozinha? Pensa em uma coisa que tu pode devolver ou pedir ajuda.',
+      'Cabeça que não para':'Escreve num papel tudo que tá girando na tua cabeça. Tirar da cabeça já acalma um pouco.',
+      'Vazia':'O que te fez bem um dia e tu parou de fazer? Pensa na menor versão disso pra hoje.',
+      'Não dou conta':'Escolhe uma coisa só pra agora. O resto espera. Uma de cada vez também é dar conta.',
+      'Culpada':'O que tu diria pra uma amiga na tua situação? Diz isso pra ti agora.',
+      'Ansiosa':'Volta pro agora: o que tá acontecendo de verdade neste momento, não no que tu tá imaginando?',
+      'Tô assim':'Coloca a mão no peito e respira devagar um pouquinho. Tu não precisa nomear tudo agora.',
+      'Não sei':'Coloca a mão no peito e respira devagar um pouquinho. Tu não precisa nomear tudo agora.'
+    }[emoPalavra] || 'Qual é a menor ação que tu pode fazer agora pra ter cinco minutos pra ti?';
     corpo.innerHTML =
       '<p class="emo-rotulo-topo">E agora...</p>' +
       '<h2 class="emo-titulo" style="font-size:25px">Por trás dessa emoção tem uma necessidade tua pedindo atenção.</h2>' +
