@@ -3692,6 +3692,10 @@ const NEEDS = {
     challenging: { label: "Preciso me sentir suficiente",     sub: "Preciso me reconhecer · colocar limite · parar de me comparar" },
     positive:    { label: "Estou me sentindo suficiente",     sub: "Reconhecida · Com limites · Valorizada" }
   },
+  Autonomia:   { icon: "🗣️", bg: "#E4EFE0", text: "#3E5A34",
+    challenging: { label: "Preciso me expressar e escolher", sub: "Dizer o que sinto · dizer não · fazer minhas escolhas" },
+    positive:    { label: "Estou me expressando e escolhendo", sub: "Me posicionando · Com limites · Sendo eu" }
+  },
   Crescimento: { icon: "🔮", bg: "#E8E2F5", text: "#4A235A",
     challenging: { label: "Estou perdida de mim mesma",       sub: "Preciso de propósito · crescimento · sentido" },
     positive:    { label: "Estou em sintonia comigo",         sub: "Com propósito · Crescendo · Com sentido" }
@@ -3706,6 +3710,7 @@ const NEED_MESSAGES = {
     Segurança:   "Tu escolheu avançar mesmo sem ter certeza de tudo. Isso é coragem de verdade.",
     Conexões:    "Tu te deixou ser vista e sentida. Conexão de verdade começa quando a gente para de se esconder.",
     Valor:       "Tu te reconheceu. E isso muda tudo — porque ninguém cuida bem do que não aprecia.",
+    Autonomia:   "Tu te expressou e escolheu por ti. Isso é viver diferente, não só saber.",
     Crescimento: "Parabéns. Tu tá caminhando. Não precisa de grandes saltos — cada passo honesto já é muito."
   },
   challenging: {
@@ -3713,6 +3718,7 @@ const NEED_MESSAGES = {
     Segurança:   "Tu tá precisando de mais estabilidade agora. É normal sentir isso, e tu não precisa resolver tudo de uma vez.",
     Conexões:    "Tu tá sentindo falta de conexão. De ser ouvida, de pertencer, de não estar sozinha nisso.",
     Valor:       "Tu tá precisando te reconhecer. Algo dentro de ti quer ser visto — e merece ser.",
+    Autonomia:   "Tu tá precisando te expressar e fazer tuas escolhas. Engolir o que tu sente cobra um preço.",
     Crescimento: "Tu tá sentindo que algo precisa mudar. Essa inquietação tem um propósito — vamos entender juntas."
   }
 };
@@ -3724,6 +3730,7 @@ const NEED_DESC_CHOICE = {
     Segurança:   "Se for segurança, tu tá se sentindo estável, protegida, com tua rotina em ordem.",
     Conexões:    "Se for conexão, tu tá se sentindo acompanhada, querida, parte de algo, próxima de quem importa.",
     Valor:       "Se for valor, tu tá se sentindo suficiente, reconhecida, orgulhosa de quem tu é.",
+    Autonomia:   "Se for autonomia, tu tá se sentindo livre pra dizer o que pensa, escolher e dizer não sem culpa.",
     Crescimento: "Se for crescimento, tu tá se sentindo com propósito, em movimento, animada com o caminho que está construindo."
   },
   challenging: {
@@ -3731,6 +3738,7 @@ const NEED_DESC_CHOICE = {
     Segurança:   "Se for segurança, tu tá se sentindo insegura, em alerta, preocupada com o que pode acontecer.",
     Conexões:    "Se for conexão, tu tá se sentindo só, distante, com saudade de companhia ou de ser compreendida.",
     Valor:       "Se for valor, tu tá se sentindo menor, insuficiente, se cobrando ou se comparando demais.",
+    Autonomia:   "Se for autonomia, tu tá engolindo o que sente, agradando todo mundo e sem espaço pras tuas escolhas.",
     Crescimento: "Se for crescimento, tu tá se sentindo travada, sem direção, como se algo precisasse mudar."
   }
 };
@@ -4264,6 +4272,17 @@ const ACTIONS_MAP = {
     "Te pergunta o que essa experiência está te mostrando.",
     "Experimenta algo diferente da tua rotina.",
     "Escolhe uma ação que te aproxime da vida que deseja.",
+  ],
+  "fallback|positive|Autonomia": [
+    "Registra uma escolha que tu fez por ti hoje.",
+    "Celebra um não que tu conseguiu dizer.",
+    "Conta pra alguém o que tu pensa, do teu jeito."
+  ],
+  "fallback|challenging|Autonomia": [
+    "Diz uma frase pronta pra ganhar tempo: 'Deixa eu ver aqui e já te respondo.'",
+    "Escolhe uma coisa pequena hoje só porque tu quer.",
+    "Escreve o que tu queria dizer e não disse. Só pra ti, por enquanto.",
+    "Diz não pra uma coisa pequena, sem se explicar demais."
   ]
 };
 
@@ -4321,7 +4340,7 @@ function restoreState() {
     if (!raw) return false;
     const saved = JSON.parse(raw);
     // Só restaura se estava no meio de um fluxo válido (step entre 1 e 6)
-    const stepsValidos = [1, 1.5, 1.6, 1.7, 2, 3, 3.5, 3.6, 3.8, 4.1, 4.2, 4.3, 4.4, 4.5, 4.7, 5, 5.1, 5.5, 6, 6.5];
+    const stepsValidos = [1, 1.5, 1.6, 1.7, 2, 3, 3.5, 3.6, 3.7, 3.8, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 5, 5.1, 5.5, 6, 6.5];
     if (!saved || !stepsValidos.includes(saved.step)) return false;
     if (!saved.mode) return false; // precisa ter modo definido
     // Garante que campos essenciais existam
@@ -4354,7 +4373,7 @@ function clearStateCache() {
 // não muda. O que muda é só o texto, para exigir leitura atenta.
 const DIAG_GROUPS = [
   {
-    key: 'Corpo', icon: '🌿', label: 'Descansar · Corpo',
+    key: 'Corpo', icon: '🌿', label: 'Corpo · descansar e cuidar',
     perguntas: [
       { pontoNao: true, variacoes: [
         'Tu dormiu bem essa noite e acordou descansada?',
@@ -4374,7 +4393,7 @@ const DIAG_GROUPS = [
     ]
   },
   {
-    key: 'Segurança', icon: '🔒', label: 'Ter chão · Segurança',
+    key: 'Segurança', icon: '🔒', label: 'Segurança · ter chão',
     perguntas: [
       { pontoNao: true, variacoes: [
         'Tu tá tranquila com o teu dinheiro hoje?',
@@ -4394,7 +4413,7 @@ const DIAG_GROUPS = [
     ]
   },
   {
-    key: 'Conexões', icon: '🤝', label: 'Me sentir acompanhada · Conexões',
+    key: 'Conexões', icon: '🤝', label: 'Amor e pertencimento · me sentir acompanhada',
     perguntas: [
       { pontoNao: true, variacoes: [
         'Tu tem alguém com quem tu pode ser tu mesma, sem te esconder?',
@@ -4414,7 +4433,7 @@ const DIAG_GROUPS = [
     ]
   },
   {
-    key: 'Valor', icon: '💛', label: 'Me sentir suficiente · Valor',
+    key: 'Valor', icon: '💛', label: 'Meu valor · me sentir suficiente',
     perguntas: [
       { pontoNao: true, variacoes: [
         'Nas últimas 24h, tu falou contigo sem te criticar?',
@@ -4434,7 +4453,27 @@ const DIAG_GROUPS = [
     ]
   },
   {
-    key: 'Crescimento', icon: '🌱', label: 'Ter sentido · Crescimento',
+    key: 'Autonomia', icon: '🗣️', label: 'Autonomia · me expressar e escolher',
+    perguntas: [
+      { pontoNao: true, variacoes: [
+        'Nas últimas 24h, tu conseguiu dizer o que tu pensa de verdade?',
+        'Tu falou o que sentia sem engolir pra não incomodar?',
+        'Hoje tu se expressou do teu jeito, sem representar um personagem?'
+      ]},
+      { pontoNao: true, variacoes: [
+        'Tu conseguiu dizer não quando precisava?',
+        'Hoje tu respeitou teu limite mesmo com medo de desagradar?',
+        'Tu fez alguma escolha hoje só porque tu queria?'
+      ]},
+      { pontoNao: true, variacoes: [
+        'Tu pediu o que tu precisava, em vez de esperar que percebessem?',
+        'Hoje tu comunicou uma necessidade tua pra alguém?',
+        'Tu confiou na tua decisão sem precisar da aprovação de todo mundo?'
+      ]}
+    ]
+  },
+  {
+    key: 'Crescimento', icon: '🌱', label: 'Crescimento e prazer · ter sentido',
     perguntas: [
       { pontoNao: true, variacoes: [
         'O que tu fez hoje combina com quem tu quer ser?',
@@ -4698,7 +4737,7 @@ function render() {
   c.innerHTML = '';
   // Rascunho antigo positivo parado numa tela de necessidade/diagnóstico
   // cai direto no fluxo novo (?v=92), sem a tela que travava.
-  if (state.mode === 'positive' && [3.5,3.6,3.8,4.1,4.2,4.3,4.4,4.5,4.7,5,5.5].includes(state.step)) state.step = 5.1;
+  if (state.mode === 'positive' && [3.5,3.6,3.8,4.1,4.2,4.3,4.4,4.5,4.6,4.7,5,5.5].includes(state.step)) state.step = 5.1;
   const s = state.step;
   try {
     if      (s === 0)   renderTone(c);
@@ -4712,12 +4751,14 @@ function render() {
     else if (s === 3)   renderEmotion(c);
     else if (s === 3.5) renderRefine(c);
     else if (s === 3.6) renderNeedShortcut(c);
+    else if (s === 3.7) renderFrasesDia(c);
     else if (s === 3.8) renderDiagIntro(c);
     else if (s === 4.1) renderDiagGroup(c, 0);
     else if (s === 4.2) renderDiagGroup(c, 1);
     else if (s === 4.3) renderDiagGroup(c, 2);
     else if (s === 4.4) renderDiagGroup(c, 3);
     else if (s === 4.5) renderDiagGroup(c, 4);
+    else if (s === 4.6) renderDiagGroup(c, 5);
     else if (s === 4.7) renderNeedChoice(c);
     else if (s === 5)   renderNeed(c);
     else if (s === 5.1) renderCelebratePositive(c);
@@ -4744,7 +4785,7 @@ function updateProgress() {
   // mapeamos os steps para 0–100%
   const stepMap = state.mode === 'positive'
     ? { 0:0, 1:15, 2:30, 3:45, 5.1:62, 6.5:80, 6:94, 7:100 }
-    : { 0:0, 0.5:20, 0.6:45, 1:8, 1.5:13, 1.6:16, 1.7:16, 2:20, 3:30, 3.5:35, 3.6:37, 3.8:40, 4.1:48, 4.2:56, 4.3:62, 4.4:68, 4.5:74, 4.7:78, 5:82, 5.5:86, 6:90, 6.5:95, 7:100 };
+    : { 0:0, 0.5:20, 0.6:45, 1:8, 1.5:13, 1.6:16, 1.7:16, 2:20, 3:30, 3.5:35, 3.6:37, 3.8:40, 4.1:48, 4.2:56, 4.3:62, 4.4:66, 4.5:71, 4.6:75, 4.7:78, 5:82, 5.5:86, 6:90, 6.5:95, 7:100 };
   const pct = stepMap[state.step] !== undefined ? stepMap[state.step] : 100;
   fill.style.width = pct + '%';
   fill.style.background = (state.mode === 'positive' || state.mode === 'comum') ? green() : orange();
@@ -5014,7 +5055,17 @@ function renderCelebratePositive(c) {
   document.getElementById('ta-celebrate').addEventListener('input', e => { state.celebrateText = e.target.value; persistState(); });
 }
 
-const NEED_FRASE = { Corpo:'Descansar / cuidar do corpo', 'Segurança':'Me sentir segura / ter chão', 'Conexões':'Conversar / me sentir acompanhada', Valor:'Me sentir suficiente / respeitada', Crescimento:'Me reencontrar / ter sentido' };
+const NEED_FRASE = { Corpo:'Descansar / cuidar do corpo', 'Segurança':'Me sentir segura / ter chão', 'Conexões':'Conversar / me sentir amada e parte', Valor:'Me sentir suficiente / respeitada', Autonomia:'Me expressar, escolher e dizer não', Crescimento:'Me reencontrar, viver com sentido e prazer' };
+const NEED_NOME = { Corpo:'Corpo', 'Segurança':'Segurança', 'Conexões':'Amor e pertencimento', Valor:'Meu valor', Autonomia:'Autonomia', Crescimento:'Crescimento e prazer' };
+const NEED_PARECE = { Corpo:'Parece comigo quando eu acordo cansada e não paro.', 'Segurança':'Parece comigo quando eu não consigo relaxar, sempre esperando algo ruim.', 'Conexões':'Parece comigo quando eu me sinto sozinha mesmo acompanhada.', Valor:'Parece comigo quando eu me critico e me comparo o dia todo.', Autonomia:'Parece comigo quando eu engulo o que queria dizer.', Crescimento:'Parece comigo quando meu dia é só obrigação, nada pra mim.' };
+const FRASES_DIA = [
+  ['Não dormi direito / acordei cansada','Corpo'],['Passei o dia sem comer direito','Corpo'],['Meu corpo tá pedindo pausa e eu não parei','Corpo'],
+  ['Fiquei preocupada com dinheiro/contas','Segurança'],['Não consegui relaxar, sempre esperando algo ruim','Segurança'],['Minha rotina desandou e eu me senti sem chão','Segurança'],
+  ['Me senti sozinha mesmo acompanhada','Conexões'],['Ninguém percebeu como eu tava','Conexões'],['Queria conversar e não tinha com quem','Conexões'],
+  ['Me critiquei o dia todo','Valor'],['Me comparei com outra mulher e me senti menor','Valor'],['Fiz tudo e mesmo assim achei que não foi suficiente','Valor'],
+  ['Engoli o que eu queria dizer','Autonomia'],['Disse sim querendo dizer não','Autonomia'],['Fiz o que os outros queriam, não o que eu queria','Autonomia'],
+  ['Meu dia foi só obrigação, nada pra mim','Crescimento'],['Não fiz nada que eu goste','Crescimento'],['Senti que tô parada no mesmo lugar','Crescimento']
+];
 // ── STEP 3.6 — Atalho de necessidade ─────────────────
 function renderNeedShortcut(c) {
   const isPos = state.mode === 'positive';
@@ -5027,13 +5078,13 @@ function renderNeedShortcut(c) {
     const bgSel = isPos ? 'rgba(74,94,66,0.18)' : 'rgba(232,96,26,0.14)';
     return `
       <button class="tone-btn need-shortcut-opt" data-need="${nk}"
-        style="border-color:${selected ? accent() : 'var(--border-input)'};background:${selected ? bgSel : 'transparent'};align-items:flex-start;display:${state._shortcutOpen ? 'flex' : 'none'}"
+        style="border-color:${selected ? accent() : 'var(--border-input)'};background:${selected ? bgSel : 'transparent'};align-items:flex-start;display:flex"
         onclick="selectNeedShortcut('${nk}')">
         <span class="tone-icon" style="font-size:24px">${n.icon}</span>
         <div>
-          <div class="tone-label" style="color:${accent()};font-size:15px;margin-bottom:3px">${NEED_FRASE[nk]}</div>
-          <div style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--text-tertiary);font-family:'Poppins',sans-serif;margin-bottom:4px">${nk}</div>
-          <div class="tone-desc" style="line-height:1.5">${descMap[nk]}</div>
+          <div class="tone-label" style="color:${accent()};font-size:17px;margin-bottom:3px">${NEED_NOME[nk]}</div>
+          <div style="font-size:12.5px;color:var(--text-tertiary);font-family:'Poppins',sans-serif;margin-bottom:4px">${NEED_FRASE[nk]}</div>
+          <div class="tone-desc" style="line-height:1.5;font-style:italic">${NEED_PARECE[nk]}</div>
         </div>
       </button>`;
   }).join('');
@@ -5041,21 +5092,13 @@ function renderNeedShortcut(c) {
   c.innerHTML = `
     ${dot(3)}
     <h2 class="card-title">O que tu tá precisando agora?</h2>
-    <p class="card-sub" style="margin-bottom:24px">Se tu já sabe, escolhe direto. Se não sabe bem, responde umas perguntinhas rápidas que a gente descobre juntas.</p>
+    <p class="card-sub" style="margin-bottom:16px">Lê com calma e toca na que mais parece contigo agora. Se não souber, toca nas frases do teu dia que a gente descobre juntas.</p>
 
-    <button class="tone-btn" style="border-color:${accent()};color:${accent()};margin-bottom:12px" onclick="irParaDiagnostico()">
+    <button class="tone-btn" style="border-color:${accent()};color:${accent()};margin-bottom:12px" onclick="state.step=3.7;render()">
       <span class="tone-icon">🔍</span>
       <div>
-        <div class="tone-label" style="color:${accent()}">Não sei bem — me ajuda a descobrir</div>
-        <div class="tone-desc">Respondo umas perguntinhas rápidas</div>
-      </div>
-    </button>
-
-    <button class="tone-btn" id="shortcut-toggle-btn" style="border-color:var(--border-input);margin-bottom:12px" onclick="abrirNeedShortcut()">
-      <span class="tone-icon">✅</span>
-      <div>
-        <div class="tone-label" style="color:var(--text-primary)">Já sei</div>
-        <div class="tone-desc">Escolho direto e vou pras sugestões</div>
+        <div class="tone-label" style="color:${accent()}">Não sei bem</div>
+        <div class="tone-desc">Toco nas frases do meu dia e a gente descobre juntas</div>
       </div>
     </button>
 
@@ -5065,7 +5108,7 @@ function renderNeedShortcut(c) {
 
     <div class="nav-row" style="margin-top:8px">
       <button class="btn-back" onclick="goTo(3)">← Voltar</button>
-      <button class="btn-next" id="shortcut-next-btn" style="background:${accent()}" ${state.chosenNeed && state._shortcutOpen ? '' : 'disabled'} onclick="confirmarNeedShortcut()">Continuar →</button>
+      <button class="btn-next" id="shortcut-next-btn" style="background:${accent()}" ${state.chosenNeed ? '' : 'disabled'} onclick="confirmarNeedShortcut()">Continuar →</button>
     </div>
   `;
 }
@@ -5119,6 +5162,45 @@ function confirmarNeedShortcut() {
   state.diagNeed = { primary: state.chosenNeed, secondary: null };
   state._shortcutOpen = false;
   state.step = 6;
+  render();
+}
+
+function renderFrasesDia(c) {
+  if (!state.frasesDia) state.frasesDia = [];
+  const btns = FRASES_DIA.map(function(par, i) {
+    const sel = state.frasesDia.indexOf(i) >= 0;
+    return '<button class="tone-btn" style="border-color:' + (sel ? accent() : 'var(--border-input)') + ';background:' + (sel ? 'rgba(232,96,26,0.14)' : 'transparent') + ';margin-bottom:8px" onclick="toggleFraseDia(' + i + ')"><div><div class="tone-label" style="font-size:14.5px;color:var(--text-primary)">' + par[0] + '</div></div></button>';
+  }).join('');
+  c.innerHTML =
+    dot(3) +
+    '<h2 class="card-title">O que aconteceu hoje?</h2>' +
+    '<p class="card-sub" style="margin-bottom:16px">Toca nas frases que parecem com o teu dia. Pode tocar em mais de uma.</p>' +
+    btns +
+    '<div class="nav-row" style="margin-top:8px">' +
+      '<button class="btn-back" onclick="goTo(3.6)">← Voltar</button>' +
+      '<button class="btn-next" style="background:' + accent() + '" ' + (state.frasesDia.length ? '' : 'disabled') + ' onclick="confirmarFrasesDia()">Continuar →</button>' +
+    '</div>';
+}
+function toggleFraseDia(i) {
+  if (!state.frasesDia) state.frasesDia = [];
+  const p = state.frasesDia.indexOf(i);
+  if (p >= 0) state.frasesDia.splice(p, 1); else state.frasesDia.push(i);
+  render();
+}
+function confirmarFrasesDia() {
+  const cont = {};
+  (state.frasesDia || []).forEach(function(i) { const nk = FRASES_DIA[i][1]; cont[nk] = (cont[nk] || 0) + 1; });
+  const ord = Object.entries(cont).sort(function(a, b) { return b[1] - a[1]; });
+  if (!ord.length) return;
+  if (ord.length > 1 && ord[1][1] === ord[0][1]) {
+    state.diagNeed = { primary: ord[0][0], secondary: ord[1][0] };
+    state.chosenNeed = null;
+    state.step = 4.7;
+  } else {
+    state.diagNeed = { primary: ord[0][0], secondary: null };
+    state.chosenNeed = ord[0][0];
+    state.step = 5;
+  }
   render();
 }
 
@@ -5179,7 +5261,7 @@ function renderDiagIntro(c) {
 }
 
 // ── DIAGNÓSTICO — telas de grupo (0–4) ────────────────
-const DIAG_STEPS = [4.1, 4.2, 4.3, 4.4, 4.5];
+const DIAG_STEPS = [4.1, 4.2, 4.3, 4.4, 4.5, 4.6];
 
 function renderDiagGroup(c, groupIdx) {
   garantirVariantesDiag(); // NOVO v10.3: trava as variações deste registro
@@ -5283,8 +5365,8 @@ function renderNeedChoice(c) {
         onclick="selectNeedChoice('${nk}')">
         <span class="tone-icon" style="font-size:26px">${n.icon}</span>
         <div>
-          <div class="tone-label" style="color:${accent()};font-size:15px;margin-bottom:3px">${NEED_FRASE[nk]}</div>
-          <div style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--text-tertiary);font-family:'Poppins',sans-serif;margin-bottom:4px">${nk}</div>
+          <div class="tone-label" style="color:${accent()};font-size:17px;margin-bottom:3px">${NEED_NOME[nk]}</div>
+          <div style="font-size:12.5px;color:var(--text-tertiary);font-family:'Poppins',sans-serif;margin-bottom:4px">${NEED_FRASE[nk]}</div>
           <div class="tone-desc" style="line-height:1.55">${descMap[nk]}</div>
         </div>
       </button>`;
@@ -5298,7 +5380,7 @@ function renderNeedChoice(c) {
     ${card(n1)}
     ${card(n2)}
     <div class="nav-row" style="margin-top:8px">
-      <button class="btn-back" onclick="goTo(4.5)">← Voltar</button>
+      <button class="btn-back" onclick="goTo(4.6)">← Voltar</button>
       <button class="btn-next" id="choice-next" style="background:${accent()}" ${state.chosenNeed ? '' : 'disabled'} onclick="confirmNeedChoice()">Continuar →</button>
     </div>
   `;
@@ -5368,7 +5450,7 @@ function renderNeed(c) {
       <p style="font-size:13.5px;color:var(--text-primary);font-family:'Poppins',sans-serif;font-weight:300;line-height:1.65;font-style:italic">${msg}</p>
     </div>` : '';
 
-  const backStep = state.chosenNeed ? 4.7 : 4.5;
+  const backStep = state.chosenNeed ? 4.7 : 4.6;
 
   c.innerHTML = `
     ${dot(4)}
@@ -5728,7 +5810,7 @@ function renderComplete(c) {
   const bg = isPos ? '#EBF2E8' : '#FAE0D0';
 
   const secondNeedLine = (!isPos && nk2)
-    ? `<p class="summary-row"><strong>Também apareceu:</strong> ${NEED_FRASE[nk2]} <span style="color:var(--text-tertiary)">(${nk2})</span></p>`
+    ? `<p class="summary-row"><strong>Também apareceu:</strong> ${NEED_NOME[nk2]} <span style="color:var(--text-tertiary)">— ${NEED_FRASE[nk2].toLowerCase()}</span></p>`
     : '';
 
   c.innerHTML = `
@@ -5743,7 +5825,7 @@ function renderComplete(c) {
       <p class="summary-row"><strong>O que tu sentiu:</strong> ${state.emotion}${isComum && state.bodyText ? ` · corpo ${state.bodyText.toLowerCase()}` : ''}</p>
       ${isPos
         ? (state.celebrateText ? `<p class="summary-row"><strong>O que te fez bem:</strong> ${diarioEscapar(state.celebrateText)}</p>` : '')
-        : `<p class="summary-row"><strong>O que tu precisava:</strong> ${isComum && state.comumPrecisando ? state.comumPrecisando : NEED_FRASE[nk]} <span style="color:var(--text-tertiary)">(${nk})</span></p>`}
+        : `<p class="summary-row"><strong>O que tu precisava:</strong> ${isComum && state.comumPrecisando ? state.comumPrecisando : NEED_NOME[nk]} <span style="color:var(--text-tertiary)">— ${NEED_FRASE[nk].toLowerCase()}</span></p>`}
       ${secondNeedLine}
       ${state.pensamentoRegistro ? `<p class="summary-row"><strong>Pensamento que apareceu:</strong> “${diarioEscapar(state.pensamentoRegistro)}”${state.provaPensamentoRegistro ? `<br><strong>O que a câmera registraria:</strong> ${diarioEscapar(state.provaPensamentoRegistro)}` : ''}</p>` : ''}
       <p class="summary-row" style="margin:0">${finalAction !== '—' ? `<strong>Hoje eu vou:</strong> ${diarioEscapar(finalAction)}` : '<strong>Cuidado de hoje:</strong> não escolhi agora, e tá tudo bem 🧡'}</p>
@@ -9002,11 +9084,12 @@ var emoResposta = '';
 var emoNecessidade = '';
 var emoNecessidadeRotulo = '';
 var EMO_NECESSIDADES = [
-  { rotulo: 'Descansar / cuidar do corpo', necessidade: 'Corpo' },
-  { rotulo: 'Me sentir segura / ter chão', necessidade: 'Segurança' },
-  { rotulo: 'Conversar / me sentir acompanhada', necessidade: 'Conexões' },
-  { rotulo: 'Me sentir suficiente / respeitada', necessidade: 'Valor' },
-  { rotulo: 'Me reencontrar / ter sentido', necessidade: 'Crescimento' }
+  { rotulo: 'Corpo — descansar / cuidar do corpo', necessidade: 'Corpo' },
+  { rotulo: 'Segurança — me sentir segura / ter chão', necessidade: 'Segurança' },
+  { rotulo: 'Amor e pertencimento — me sentir amada e parte', necessidade: 'Conexões' },
+  { rotulo: 'Meu valor — me sentir suficiente / respeitada', necessidade: 'Valor' },
+  { rotulo: 'Autonomia — me expressar, escolher e dizer não', necessidade: 'Autonomia' },
+  { rotulo: 'Crescimento e prazer — viver com sentido e prazer', necessidade: 'Crescimento' }
 ];
 
 function abrirEmocoes(){
