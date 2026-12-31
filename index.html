@@ -4619,7 +4619,7 @@ function needKey() {
   // (categorias abstratas travavam até a Kamila). Vai vazia pra
   // planilha/histórico; sugestões de cuidado usam o padrão da emoção
   // só internamente, em getActions.
-  if (state.mode === 'positive') return null;
+  if (state.mode === 'positive') return state.chosenNeed || null;
   // Prioridade: escolha manual no empate > diagnóstico > refinamento > emoção padrão
   if (state.chosenNeed) return state.chosenNeed;
   if (state.diagNeed && state.diagNeed.primary) return state.diagNeed.primary;
@@ -4762,6 +4762,7 @@ function render() {
     else if (s === 4.7) renderNeedChoice(c);
     else if (s === 5)   renderNeed(c);
     else if (s === 5.1) renderCelebratePositive(c);
+    else if (s === 5.2) renderNeedAtendida(c);
     else if (s === 5.5) renderPastReread(c);
     else if (s === 6)   renderAction(c);
     else if (s === 6.5) renderGratidao(c);
@@ -5049,7 +5050,7 @@ function renderCelebratePositive(c) {
     <textarea id="ta-celebrate" placeholder="Ex: Eu me dediquei, confiei em mim, pedi ajuda, mantive minha rotina…">${state.celebrateText || ''}</textarea>
     <div class="nav-row">
       <button class="btn-back" onclick="goTo(3)">← Voltar</button>
-      <button class="btn-next" style="background:${accent()}" onclick="goTo(6.5)">Continuar →</button>
+      <button class="btn-next" style="background:${accent()}" onclick="goTo(5.2)">Continuar →</button>
     </div>
   `;
   document.getElementById('ta-celebrate').addEventListener('input', e => { state.celebrateText = e.target.value; persistState(); });
@@ -5058,6 +5059,7 @@ function renderCelebratePositive(c) {
 const NEED_FRASE = { Corpo:'Descansar / cuidar do corpo', 'Segurança':'Me sentir segura / ter chão', 'Conexões':'Conversar / me sentir amada e parte', Valor:'Me sentir suficiente / respeitada', Autonomia:'Me expressar, escolher e dizer não', Crescimento:'Me reencontrar, viver com sentido e prazer' };
 const NEED_NOME = { Corpo:'Corpo', 'Segurança':'Segurança', 'Conexões':'Amor e pertencimento', Valor:'Meu valor', Autonomia:'Autonomia', Crescimento:'Crescimento e prazer' };
 const NEED_PARECE = { Corpo:'Parece comigo quando eu acordo cansada e não paro.', 'Segurança':'Parece comigo quando eu não consigo relaxar, sempre esperando algo ruim.', 'Conexões':'Parece comigo quando eu me sinto sozinha mesmo acompanhada.', Valor:'Parece comigo quando eu me critico e me comparo o dia todo.', Autonomia:'Parece comigo quando eu engulo o que queria dizer.', Crescimento:'Parece comigo quando meu dia é só obrigação, nada pra mim.' };
+const FRASES_BOAS = { Corpo:'Dormi bem / cuidei de mim hoje', 'Segurança':'Me senti tranquila, com a vida em ordem', 'Conexões':'Me senti amada e acompanhada', Valor:'Me reconheci, fiquei orgulhosa de mim', Autonomia:'Disse o que eu penso / disse não sem culpa', Crescimento:'Fiz algo que eu gosto / dei um passo meu' };
 const FRASES_DIA = [
   ['Não dormi direito / acordei cansada','Corpo'],['Passei o dia sem comer direito','Corpo'],['Meu corpo tá pedindo pausa e eu não parei','Corpo'],
   ['Fiquei preocupada com dinheiro/contas','Segurança'],['Não consegui relaxar, sempre esperando algo ruim','Segurança'],['Minha rotina desandou e eu me senti sem chão','Segurança'],
@@ -5589,9 +5591,9 @@ function renderAction(c) {
 
   c.innerHTML = `
     ${dot(5)}
-    <h2 class="card-title">${isPos ? 'Qual cuidado tu gostaria de ter contigo hoje?' : 'O que posso fazer hoje por mim?'}</h2>
+    <h2 class="card-title">${isPos ? 'Pra continuar bem, o que tu quer repetir?' : 'O que posso fazer hoje por mim?'}</h2>
     <p class="card-sub">${isPos
-      ? 'Se quiser, escolhe um cuidado concreto pra hoje. Se não quiser, pode pular — sem cobrança. 🧡'
+      ? 'Inteligência emocional também se desenvolve no dia bom: escolhe um cuidado pra continuar bem. Se não quiser, pode pular — sem cobrança. 🧡'
       : 'Um cuidado pequeno e concreto pra ti hoje.'
     }</p>
     ${btns}
@@ -5647,6 +5649,31 @@ function checarAcao() {
 }
 
 // ── STEP 6.5 — Gratidão ──────────────────────────────
+function renderNeedAtendida(c) {
+  const btns = Object.keys(NEEDS).map(function(nk) {
+    const n = NEEDS[nk];
+    const sel = state.chosenNeed === nk;
+    return '<button class="tone-btn" style="border-color:' + (sel ? accent() : 'var(--border-input)') + ';background:' + (sel ? 'rgba(74,94,66,0.18)' : 'transparent') + ';align-items:flex-start" onclick="selectNeedAtendida(\'' + nk + '\')">' +
+      '<span class="tone-icon" style="font-size:24px">' + n.icon + '</span><div>' +
+      '<div class="tone-label" style="color:' + accent() + ';font-size:17px;margin-bottom:3px">' + NEED_NOME[nk] + '</div>' +
+      '<div class="tone-desc" style="line-height:1.5;font-style:italic">' + FRASES_BOAS[nk] + '</div>' +
+      '</div></button>';
+  }).join('');
+  c.innerHTML = dot(4) +
+    '<h2 class="card-title">O que foi atendido em ti hoje?</h2>' +
+    '<p class="card-sub" style="margin-bottom:16px">Toca na que mais parece com o teu dia bom. É assim que tu aprende o que te faz bem — pra repetir.</p>' +
+    btns +
+    '<div class="nav-row" style="margin-top:8px">' +
+      '<button class="btn-back" onclick="goTo(5.1)">← Voltar</button>' +
+      '<button class="btn-next" style="background:' + accent() + '" ' + (state.chosenNeed ? '' : 'disabled') + ' onclick="goTo(6.5)">Continuar →</button>' +
+    '</div>';
+}
+function selectNeedAtendida(nk) {
+  state.chosenNeed = nk;
+  state.diagNeed = { primary: nk, secondary: null };
+  render();
+}
+
 function renderGratidao(c) {
   const isPos = state.mode === 'positive';
   const g = state.gratidoes || ['', '', ''];
@@ -5666,7 +5693,7 @@ function renderGratidao(c) {
       Escreve as 3 pra finalizar
     </p>
     <div class="nav-row" style="margin-top:6px">
-      <button class="btn-back" onclick="goTo(${isPos ? 5.1 : 6})">← Voltar</button>
+      <button class="btn-back" onclick="goTo(${isPos ? 5.2 : 6})">← Voltar</button>
     </div>
   `;
 
