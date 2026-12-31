@@ -9022,7 +9022,8 @@ function fecharEmocoes(){
   window.scrollTo(0,0);
 }
 function voltarEmocoes(){
-  if (emoEtapa > 0) { emoEtapa--; renderEmocoes(); window.scrollTo(0,0); }
+  if (emoEtapa === 5) { emoEtapa = 2; renderEmocoes(); window.scrollTo(0,0); }
+  else if (emoEtapa > 0) { emoEtapa--; renderEmocoes(); window.scrollTo(0,0); }
   else fecharEmocoes();
 }
 function escolherPalavraEmocao(palavra){
@@ -9042,7 +9043,11 @@ function confirmarEmocao(){
     salvarEmocaoRegistro();
     emoEtapa = 4;
   } else {
-    emoEtapa = 3;
+    var completo = false;
+    try { completo = sessionStorage.getItem('re-auth') === 'ok'; } catch(_){}
+    // 31/12/2026: no gratuito ela nomeia a emoção e sente a pista da
+    // necessidade; qual é a necessidade e o que fazer é na comunidade.
+    emoEtapa = completo ? 3 : 5;
   }
   renderEmocoes(); window.scrollTo(0,0);
 }
@@ -9126,6 +9131,17 @@ function renderEmocoes(){
       EMO_NECESSIDADES.map(function(n){
         return '<button class="emo-opcao" onclick="escolherNecessidadeEmocao(\'' + n.necessidade + '\',\'' + n.rotulo + '\')">' + n.rotulo + '</button>';
       }).join('');
+  } else if (emoEtapa === 5) {
+    var d5 = EMOCOES[emoPalavra];
+    var cuidado = 'Qual é a menor ação que tu pode fazer agora pra ter cinco minutos pra ti? Não precisa resolver tudo. Só cinco minutos teus.';
+    corpo.innerHTML =
+      '<p class="emo-rotulo-topo">E agora...</p>' +
+      '<h2 class="emo-titulo" style="font-size:25px">Por trás dessa emoção tem uma necessidade tua pedindo atenção.</h2>' +
+      '<div class="emo-pergunta"><strong>' + d5.perg + '</strong><span>Pensa um pouquinho nisso antes de seguir o dia.</span></div>' +
+      '<div class="emo-pergunta"><strong>Pra agora:</strong><span>' + cuidado + '</span></div>' +
+      '<p class="emo-sub">Toda emoção aponta pra uma necessidade. Qual é a tua agora, e o que fazer com ela no teu dia a dia, é o que a gente aprende e pratica juntas na Comunidade Emocionadas — com aula ao vivo todo mês, o Meu Reset Diário pra registrar e o aplicativo completo.</p>' +
+      '<div class="emo-convite so-web"><p>A partir de R$ 49,90/mês.</p><a href="https://kjansenbonatto.github.io/reset-novo-layout/entrar.html" target="_blank" rel="noopener">Quero entrar na comunidade</a></div>' +
+      '<div class="emo-acoes" style="margin-top:16px"><button class="emo-nao" onclick="reiniciarEmocoes()">Começar de novo</button></div>';
   } else {
     var completo = false;
     try { completo = sessionStorage.getItem('re-auth') === 'ok'; } catch(_){}
