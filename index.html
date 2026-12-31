@@ -5602,15 +5602,15 @@ function renderAction(c) {
     <p class="card-sub" style="margin-top:14px;margin-bottom:6px">Ou escreve a tua:</p>
     <textarea id="ta-action" placeholder="Hoje eu vou…" style="min-height:60px">${state.customAction}</textarea>
 
-    <button class="btn-finish" id="btn-next-action" style="background:${accent()};margin-top:20px" onclick="${isPos ? 'finish()' : 'goTo(6.5)'}">
-      ${isPos ? 'Celebrar esse momento ✨' : 'Próximo →'}
+    <button class="btn-finish" id="btn-next-action" style="background:${accent()};margin-top:20px" onclick="goTo(6.5)">
+      Continuar →
     </button>
-    ${isPos ? `<button class="action-btn" style="text-align:center;margin-top:10px" onclick="pularCuidadoPositivo()">Pular o cuidado e registrar</button>` : ''}
+    ${isPos ? `<button class="action-btn" style="text-align:center;margin-top:10px" onclick="pularCuidadoPositivo()">Pular o cuidado</button>` : ''}
     <p id="action-hint" style="font-size:11px;color:var(--text-tertiary);font-family:'Poppins',sans-serif;text-align:center;margin-top:6px;margin-bottom:4px">
       Escolhe ou escreve um cuidado pra continuar
     </p>
     <div class="nav-row" style="margin-top:6px">
-      <button class="btn-back" onclick="goTo(state.mode === 'comum' ? 0.6 : (state.mode === 'positive' ? 6.5 : 5))">← Voltar</button>
+      <button class="btn-back" onclick="goTo(state.mode === 'comum' ? 0.6 : (state.mode === 'positive' ? 5.2 : 5))">← Voltar</button>
     </div>
   `;
 
@@ -5633,7 +5633,7 @@ function temAcaoEscolhida() {
 function pularCuidadoPositivo() {
   state.action = null;
   state.customAction = '';
-  finish();
+  goTo(6.5);
 }
 
 function checarAcao() {
@@ -5665,7 +5665,7 @@ function renderNeedAtendida(c) {
     btns +
     '<div class="nav-row" style="margin-top:8px">' +
       '<button class="btn-back" onclick="goTo(5.1)">← Voltar</button>' +
-      '<button class="btn-next" style="background:' + accent() + '" ' + (state.chosenNeed ? '' : 'disabled') + ' onclick="goTo(6.5)">Continuar →</button>' +
+      '<button class="btn-next" style="background:' + accent() + '" ' + (state.chosenNeed ? '' : 'disabled') + ' onclick="goTo(6)">Continuar →</button>' +
     '</div>';
 }
 function selectNeedAtendida(nk) {
@@ -5686,14 +5686,14 @@ function renderGratidao(c) {
     <textarea id="ta-grat-2" class="ta-grat" placeholder="2. Agradeço por… porque…" style="min-height:52px;margin-bottom:8px">${g[1]}</textarea>
     <textarea id="ta-grat-3" class="ta-grat" placeholder="3. Agradeço por… porque…" style="min-height:52px;margin-bottom:0">${g[2]}</textarea>
 
-    <button class="btn-finish" id="btn-finish-action" style="background:${accent()};margin-top:20px;opacity:0.35;cursor:not-allowed" disabled onclick="${isPos ? 'goTo(6)' : 'finish()'}">
-      ${isPos ? 'Continuar →' : 'Registrar e cuidar de mim →'}
+    <button class="btn-finish" id="btn-finish-action" style="background:${accent()};margin-top:20px;opacity:0.35;cursor:not-allowed" disabled onclick="finish()">
+      ${isPos ? 'Celebrar esse momento ✨' : 'Registrar e cuidar de mim →'}
     </button>
     <p id="finish-hint" style="font-size:11px;color:var(--text-tertiary);font-family:'Poppins',sans-serif;text-align:center;margin-top:6px;margin-bottom:4px">
       Escreve as 3 pra finalizar
     </p>
     <div class="nav-row" style="margin-top:6px">
-      <button class="btn-back" onclick="goTo(${isPos ? 5.2 : 6})">← Voltar</button>
+      <button class="btn-back" onclick="goTo(6)">← Voltar</button>
     </div>
   `;
 
