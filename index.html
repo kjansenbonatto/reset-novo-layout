@@ -2349,7 +2349,7 @@ body.theme-aquarela .theme-toggle, body.theme-aquarela .settings-toggle { displa
 (function () {
   try {
     if (document.referrer.indexOf('android-app://') === 0) sessionStorage.setItem('re-android', '1');
-    if (sessionStorage.getItem('re-android') === '1' || /[?&]play=1/.test(location.search)) document.documentElement.classList.add('app-android');
+    document.documentElement.classList.add('app-android'); // 02/01/2027: teste já como ficaria na Play Store — sem banner, sem preço, sem botão de entrar/pagar
   } catch (_) {}
 })();
 </script>
@@ -4286,6 +4286,920 @@ const ACTIONS_MAP = {
   ]
 };
 
+// ── BANCO APROVADO PELA KAMILA (02/01/2027) ─────────────
+// 15 emoções × 6 necessidades: reflexão + 5 ações por combinação.
+// Fonte: emocoes-aprovadas.md (serenidade fora). Não mudar sem ela pedir.
+const BANCO_APROVADO = {
+ "challenging|Tristeza|Corpo": {
+  "reflexao": "Tá pesado hoje, e tá tudo bem tu tá assim. O que teu corpo tá pedindo agora?",
+  "acoes": [
+   "Tu levanta, lava o rosto com água fria e troca de roupa, mesmo se for pra ficar em casa.",
+   "Tu faz um lanche simples com o que tem na geladeira e come sentada, sem celular na mão.",
+   "Tu abre a janela do quarto e arruma só a cama, deixando a coberta esticada.",
+   "Tu coloca um alarme pra daqui a 20 minutos e deita no sofá até ele tocar, depois tu levanta e toma um copo d'água.",
+   "Tu escreve num papel o que tu acha que vai acontecer se tu sair da cama agora e, depois de 5 minutos em pé, escreve o que aconteceu de verdade."
+  ]
+ },
+ "challenging|Tristeza|Segurança": {
+  "reflexao": "Quando tu tá triste, o chão some um pouco. O que deixaria as próximas horas mais previsíveis pra ti?",
+  "acoes": [
+   "Tu escreve num papel os 3 próximos passos do teu dia, na ordem, e risca o primeiro quando tu faz ele.",
+   "Tu deixa separado na cadeira o que tu vai usar amanhã de manhã: roupa, bolsa e chave.",
+   "Tu confere na agenda só o compromisso de hoje e manda uma mensagem confirmando o horário, pra tu não ficar no escuro.",
+   "Tu guarda num lugar só os papéis que tão espalhados na mesa e fecha a gaveta.",
+   "Tu escreve o que tu imagina que vai dar errado hoje e do lado tu escreve um fato que tu já sabe que tá resolvido. Depois tu pergunta pra ti: \"isso que eu imaginei já aconteceu ou é a minha cabeça falando?\" e risca o que for só imaginação."
+  ]
+ },
+ "challenging|Tristeza|Conexões": {
+  "reflexao": "Tristeza pede colo, não isolamento. De quem tu sente falta de estar perto hoje?",
+  "acoes": [
+   "Tu manda um áudio curto pra uma pessoa tua dizendo: \"hoje eu tô triste, só queria te ouvir um pouquinho\".",
+   "Tu senta perto de alguém da casa por 5 minutos, mesmo sem conversar muito, com um chá ou café na mão.",
+   "Tu pede um abraço pra quem tá perto de ti e fica nele contando até 20, sem pressa de soltar.",
+   "Tu manda uma foto antiga de um momento bom pra quem tava contigo nela e pergunta se ela lembra daquele dia.",
+   "Tu escreve o que tu imagina que a pessoa vai pensar se tu pedir companhia e, depois de mandar a mensagem, escreve o que ela respondeu de verdade."
+  ]
+ },
+ "challenging|Tristeza|Valor": {
+  "reflexao": "Tu tá triste, isso não apaga o que tu já fez. O que tu fez nos últimos dias que mostra teu cuidado?",
+  "acoes": [
+   "Tu escreve 3 coisas pequenas que tu fez essa semana, mesmo triste, tipo responder alguém ou arrumar algo.",
+   "Tu coloca numa lista um erro recente e do lado tu escreve o que tu aprendeu com ele, sem te xingar.",
+   "Tu relê uma mensagem antiga de alguém te agradecendo e salva ela numa pasta separada do celular.",
+   "Tu escreve duas colunas: o que prova que tu não vale nada hoje e o que prova o contrário, com fatos dos últimos dias. Depois tu olha pra primeira coluna e pergunta: \"que prova de verdade eu tenho disso?\" e risca o que não tiver prova. Por último, tu escreve embaixo uma frase mais realista, tipo \"hoje eu tô triste, mas eu continuo valendo\".",
+   "Tu termina uma tarefa bem pequena que tu já começou, tipo dobrar 5 peças de roupa, e marca ela como feita no papel."
+  ]
+ },
+ "challenging|Tristeza|Autonomia": {
+  "reflexao": "Mesmo triste, tu ainda pode escolher uma coisa tua. O que tu quer decidir por ti hoje, sem pedir permissão?",
+  "acoes": [
+   "Tu escolhe a música que tu vai ouvir agora e coloca ela pra tocar até o fim, do teu jeito.",
+   "Tu manda uma mensagem dizendo que hoje tu não vai num compromisso que tu não quer ir e propõe outro dia.",
+   "Tu diz em voz alta, pra ti mesma: \"hoje eu escolho ficar em casa\" ou \"hoje eu escolho sair\", e faz isso por 5 minutos.",
+   "Tu troca um plano que fizeram por ti: tu avisa que prefere outro horário e espera a resposta sem voltar atrás na hora.",
+   "Tu escreve o que tu imagina que vão dizer se tu falar o que tu quer e, depois de falar, escreve o que disseram de verdade."
+  ]
+ },
+ "challenging|Tristeza|Crescimento": {
+  "reflexao": "Um prazer pequeno também conta num dia triste. O que já te fez bem outras vezes e cabe agora?",
+  "acoes": [
+   "Tu pega um livro ou revista tua e lê 2 páginas sentada num lugar com luz.",
+   "Tu faz uma bebida que tu gosta, do teu jeito, e toma ela olhando pra fora por 5 minutos.",
+   "Tu coloca uma música antiga que tu ama e canta junto o refrão, mesmo baixinho.",
+   "Tu rega uma planta tua ou arruma um cantinho da casa do jeito que tu acha bonito.",
+   "Tu escreve o que tu imagina que vai sentir se tu retomar esse prazer por 5 minutos e, depois, escreve o que tu sentiu de verdade."
+  ]
+ },
+ "challenging|Medo|Corpo": {
+  "reflexao": "A entrevista é amanhã, a conversa com teu marido vai acontecer, a conta vence essa semana. Teu corpo já tá sentindo hoje. O que teu corpo precisa agora pra aguentar até lá?",
+  "acoes": [
+   "Tu senta, coloca os pés no chão e respira devagar por 1 minuto, contando 4 pra entrar o ar e 6 pra sair.",
+   "Tu toma um copo d'água gelada bem devagar, gole por gole, sem olhar o celular.",
+   "Tu aperta as mãos bem forte, conta até 5 e solta. Repete 10 vezes, pra tirar a tensão dos ombros e das mãos.",
+   "Tu come uma fruta ou um pedaço de pão, mastigando devagar, mesmo sem fome. Corpo sem comida sente mais medo.",
+   "Tu escreve num papel o que tu imagina que teu corpo vai fazer na hora da entrevista ou da conversa, tipo tremer ou chorar. Depois tu escreve o que teu corpo tá fazendo agora, de verdade."
+  ]
+ },
+ "challenging|Medo|Segurança": {
+  "reflexao": "O medo da consulta, da conversa com o chefe ou da dívida cresce quando tu não sabe como vai ser. Que informação dessa situação tu pode conferir agora?",
+  "acoes": [
+   "Tu pega o papel ou a mensagem da consulta, da entrevista ou da conta e confere o dia, a hora e o lugar. Anota num papel e deixa na geladeira.",
+   "Tu escreve num papel duas colunas: de um lado, o que tu sabe de verdade, tipo \"a entrevista é terça às 9h\" ou \"a conta vence dia 10\". Do outro, o que tu tá imaginando, tipo \"vai dar tudo errado\". Depois tu circula o que é imaginação e pergunta: \"que prova eu tenho de que vai dar tudo errado?\" e escreve embaixo só o que tu sabe de verdade até agora.",
+   "Tu escreve o próximo passo pequeno e coloca alarme no celular. Por exemplo: \"ligar pro banco às 14h pra perguntar da dívida\" ou \"confirmar o horário da consulta\".",
+   "Tu separa hoje o que tu precisa levar amanhã: documento, carteira de trabalho, cartão, dinheiro da passagem. Deixa tudo dentro da bolsa, pronta junto da porta.",
+   "Tu escreve o que tu imagina que vai acontecer na conversa com teu chefe ou com teu marido. Depois que passar, tu volta no papel e escreve o que aconteceu de verdade."
+  ]
+ },
+ "challenging|Medo|Conexões": {
+  "reflexao": "Tu é uma mulher adulta enfrentando uma situação difícil, não precisa de alguém pra te proteger dela. Quem faz tu te sentir importante e presente na tua vida?",
+  "acoes": [
+   "Tu manda uma mensagem pra uma pessoa tua contando o que tu vai enfrentar amanhã, a entrevista, a consulta ou a conversa, e pede: \"me manda uma mensagem antes, só pra eu saber que tu tá comigo\".",
+   "Tu combina com alguém de tomar um café ou um chimarrão depois da entrevista, da consulta ou da conversa difícil, pra tu contar como foi pra quem se importa contigo.",
+   "Tu conta pra uma pessoa tua, em 2 frases, o que tu tá com medo e o que tu decidiu fazer mesmo assim. Por exemplo: \"eu vou conversar com meu marido sobre dinheiro hoje. Tô com medo da briga, mas eu decidi que não dá mais pra adiar\".",
+   "Tu agradece uma pessoa que já esteve presente num momento difícil teu, dizendo o que ela fez e o que isso significou pra ti.",
+   "Tu escreve o que tu imagina que a pessoa vai dizer se tu contar teu medo pra ela. Depois de contar, tu escreve o que ela respondeu de verdade."
+  ]
+ },
+ "challenging|Medo|Valor": {
+  "reflexao": "Ter medo de dirigir, de perder o emprego ou do resultado do exame não apaga o que tu já enfrentou. Que vez tu já fez uma coisa difícil mesmo com medo?",
+  "acoes": [
+   "Tu escreve num papel uma vez que tu foi com medo mesmo: a entrevista que tu fez, a conversa que tu teve com tua mãe, a dívida que tu pagou. E escreve como terminou.",
+   "Tu escreve 3 coisas que tu faz bem no teu dia, tipo cuidar da casa, trabalhar, cuidar dos teus. O medo de hoje não apaga nada disso.",
+   "Tu escreve duas colunas: de um lado, o que tu tá pensando de ti, tipo \"eu sou fraca\". Do outro, os fatos da tua vida que mostram o contrário. Depois tu pergunta: \"eu diria 'tu é fraca' pra uma amiga que passou pelo que eu passei?\" e escreve embaixo a frase que tu diria pra ela, agora pra ti.",
+   "Tu faz uma tarefa pequena que tu sabe fazer bem, tipo arrumar uma gaveta ou fazer um bolo simples, e deixa pronta pra tu ver.",
+   "Tu pega uma foto ou uma mensagem antiga de alguém te agradecendo e olha pra ela por 5 minutos, sem corrigir nada."
+  ]
+ },
+ "challenging|Medo|Autonomia": {
+  "reflexao": "A consulta, o trabalho e a conversa em casa são teus. Quem decide como tu vai passar por eles é tu. Que escolha pequena tu pode fazer do teu jeito?",
+  "acoes": [
+   "Tu diz em voz alta, numa frase só, o que tu quer. Por exemplo: \"eu aceito o trabalho, mas não trabalho no sábado\" ou \"eu vou na consulta, mas quero que minha irmã entre comigo\". Antes de ouvir a opinião dos outros.",
+   "Tu manda uma mensagem pedindo mais tempo pra decidir, já com a data da resposta. Por exemplo: \"me dá até sexta pra eu pensar e te respondo\".",
+   "Tu escolhe como tu vai fazer a parte difícil: o horário da conversa com teu filho, quem vai contigo no banco, como tu vai pagar a conta. Tu avisa a tua escolha e não volta atrás na hora.",
+   "Tu diz não pra um pedido que aumenta teu medo hoje. Por exemplo: \"hoje eu não consigo resolver isso, amanhã eu vejo\". E oferece o que tu aceita fazer.",
+   "Tu escreve o que tu imagina que vai acontecer se tu disser o que tu quer pro teu chefe ou pro teu marido. Depois de dizer, tu escreve o que aconteceu de verdade."
+  ]
+ },
+ "challenging|Medo|Crescimento": {
+  "reflexao": "Aprender a dirigir, falar na frente dos outros, começar um trabalho novo. Dá medo, e tu pode ir no teu ritmo. Qual é o passo mais pequeno que tu consegue dar hoje?",
+  "acoes": [
+   "Tu escreve num papel 3 perguntas sobre o exame, a entrevista ou o curso que tu quer fazer pra quem vai te atender. Por exemplo: quanto tempo dura, o que eu preciso levar, quando sai o resultado. E leva o papel contigo.",
+   "Tu faz a versão mais fácil da coisa. Se o medo é falar na frente dos outros, tu grava um áudio de 1 minuto no celular, só pra ti ouvir. Se é dirigir, tu senta no carro parado e liga ele por 2 minutos.",
+   "Tu escreve uma pergunta sobre o assunto e manda pra alguém que já passou por isso. Por exemplo: \"tu já começou um trabalho novo com medo? Como foi pra ti?\"",
+   "Tu separa o que tu precisa pra começar amanhã: o caderno do curso, a roupa da entrevista, os papéis do trabalho novo. Deixa tudo em cima da mesa, pronto.",
+   "Tu escreve o que tu imagina que vai acontecer nesse passo pequeno. Depois de fazer, tu escreve o que aconteceu de verdade."
+  ]
+ },
+ "challenging|Ansiedade|Corpo": {
+  "reflexao": "A cabeça tá a mil pensando na encomenda, na roupa, no almoço de amanhã, e o corpo acelera junto. O que pode descarregar um pouco agora?",
+  "acoes": [
+   "Tu larga o celular, vai até o portão ou dá uma volta na quadra por 5 minutos, contando os passos de 10 em 10.",
+   "Tu molha o rosto e o pescoço com água fria na pia da cozinha e seca bem devagar com a toalha.",
+   "Tu alonga o pescoço e os ombros por 2 minutos, soltando o ar a cada movimento. É o ombro que carrega a casa e o trabalho o dia todo.",
+   "Tu senta pra comer alguma coisa leve, sem rolar o WhatsApp das clientes, até terminar.",
+   "Tu escreve o que tu imagina que vai acontecer se tu parar por 5 minutos, tipo a cliente desistir ou a casa virar uma bagunça. Depois da pausa com alarme, tu escreve o que aconteceu de verdade."
+  ]
+ },
+ "challenging|Ansiedade|Segurança": {
+  "reflexao": "Encomenda pra entregar, mercado pra fazer, filho pedindo, conta vencendo. Tudo junto na cabeça aperta. Qual é a única coisa das próximas horas?",
+  "acoes": [
+   "Tu escreve num papel tudo que tá rodando na tua cabeça, sem ordem, por 3 minutos: encomenda, roupa, mercado, conta. Depois tu circula só uma coisa, a de agora.",
+   "Tu coloca um alarme pra daqui a 25 minutos e faz só a coisa circulada até ele tocar. O WhatsApp espera esses 25 minutos.",
+   "Tu olha o que tu tem pra hoje e risca o que pode ficar pra amanhã, tipo passar roupa ou responder cliente que não é urgente.",
+   "Tu confere uma informação que tá te apertando: o prazo da encomenda, o valor da conta ou o que falta no mercado. Anota num papel, pra cabeça parar de rodar no mesmo lugar.",
+   "Tu escreve o que tu imagina que vai dar errado se tu fizer uma coisa de cada vez. Do lado, tu escreve uma vez que tu fez assim e deu conta."
+  ]
+ },
+ "challenging|Ansiedade|Conexões": {
+  "reflexao": "Tu dá conta da casa, do filho, das clientes, e ninguém vê o quanto tua cabeça tá cheia. Quem faz tu te sentir importante e presente na tua vida?",
+  "acoes": [
+   "Tu manda um áudio pra uma pessoa tua contando como tá teu dia de verdade, a encomenda atrasada, a casa virada, sem pedir solução. Só pra alguém saber.",
+   "Tu combina um chimarrão ou um café com uma amiga ou vizinha ainda hoje, nem que seja 15 minutos, pra conversar de outra coisa que não seja trabalho e casa.",
+   "Tu senta do lado de alguém da tua casa, marido ou filho, e faz junto uma coisa simples, tipo dobrar roupa, conversando sem pressa.",
+   "Tu agradece uma pessoa que te ajuda de verdade, tua mãe que fica com o filho ou a amiga que indica teu trabalho, dizendo o que ela faz e o que isso significa pra ti.",
+   "Tu escreve o que tu imagina que a pessoa vai pensar se tu contar que tá ansiosa. Depois de contar, tu escreve o que ela respondeu de verdade."
+  ]
+ },
+ "challenging|Ansiedade|Valor": {
+  "reflexao": "Cabeça cheia não quer dizer que tu tá fazendo tudo errado. O que tu já deu conta essa semana, mesmo ansiosa?",
+  "acoes": [
+   "Tu escreve 3 coisas que tu já resolveu essa semana: a encomenda entregue, o almoço feito, a conta paga. Mesmo com a cabeça cheia.",
+   "Tu escreve um problema que tu resolveu mês passado, tipo um cliente difícil ou um mês apertado de dinheiro, e o passo que tu deu pra resolver.",
+   "Tu escreve duas colunas: de um lado, o que tua ansiedade diz de ti, tipo \"eu não dou conta de nada\". Do outro, os fatos: casa cuidada, filho criado, trabalho entregue. Depois tu pergunta: \"isso é fato ou é a minha cabeça cansada falando?\" e risca o que for só a cabeça falando. Por último, tu escreve uma frase mais realista, tipo \"hoje tá pesado, mas eu já dei conta de muita coisa\".",
+   "Tu termina uma coisa bem pequena que tá aberta, tipo responder uma cliente no WhatsApp ou guardar a roupa dobrada, e risca ela da lista.",
+   "Tu tira print de uma mensagem de cliente agradecendo ou elogiando teu trabalho, salva numa pasta do celular chamada \"pra reler\" e relê ela agora."
+  ]
+ },
+ "challenging|Ansiedade|Autonomia": {
+  "reflexao": "Todo mundo pede um pedaço de ti: filho, marido, mãe, cliente. Tu pode escolher onde tu coloca tua energia agora. O que tu quer tirar da tua frente hoje?",
+  "acoes": [
+   "Tu manda uma mensagem pra cliente dizendo que a encomenda fica pronta amanhã num horário certo, em vez de prometer pra hoje e passar a noite trabalhando.",
+   "Tu escolhe uma coisa da casa pra não fazer hoje, tipo passar roupa ou limpar a janela, e deixa ela pra amanhã sem culpa.",
+   "Tu diz em uma frase o que tu precisa agora, tipo \"preciso de 10 minutos sozinha\", e vai pro quarto ou pro quintal com o alarme marcado.",
+   "Tu troca o \"sim\" apressado pra cliente, pra mãe ou pra vizinha por \"deixa eu ver minha agenda e te respondo às 18h\". E coloca lembrete pra responder.",
+   "Tu escreve o que tu imagina que vai acontecer se tu disser não pra esse pedido. Depois de dizer, tu escreve o que aconteceu de verdade."
+  ]
+ },
+ "challenging|Ansiedade|Crescimento": {
+  "reflexao": "Tu trabalha, cuida da casa, cuida de todo mundo, e o prazer fica sempre pra depois. O que tu gosta e anda deixando pra depois?",
+  "acoes": [
+   "Tu coloca tua música preferida enquanto dobra roupa ou embala encomenda e canta junto por uma música inteira.",
+   "Tu pega um caderno teu e escreve ou desenha livre por 5 minutos, sem ser lista de tarefa nem preço de produto.",
+   "Tu faz um chimarrão ou um café do teu jeito e toma ele na janela ou no quintal, sem celular, até terminar.",
+   "Tu pega o bordado, o livro ou a receita que tu já gostou de fazer só por prazer e fica nele por 5 minutos com o alarme marcado, sem meta nenhuma.",
+   "Tu escreve o que tu imagina que vai perder se tu parar pra esse prazer agora, tipo atrasar a encomenda. Depois, tu escreve o que aconteceu de verdade com tuas tarefas."
+  ]
+ },
+ "challenging|Raiva|Corpo": {
+  "reflexao": "Tu tá com raiva e teu corpo tá pedindo descarga. O que teu corpo tá precisando agora pra baixar um pouco?",
+  "acoes": [
+   "Coloca uma música bem alta, canta e dança junto por 2 minutos, pra colocar isso pra fora.",
+   "Aperta uma almofada bem forte e solta, 10 vezes seguidas.",
+   "Bebe um copo de água gelada devagar, em goles pequenos.",
+   "Solta os ombros e gira eles pra trás 10 vezes, respirando junto.",
+   "Come alguma coisa simples agora, se tu tá há horas sem comer."
+  ]
+ },
+ "challenging|Raiva|Segurança": {
+  "reflexao": "Com raiva, tudo parece maior do que é. O que é fato aqui e o que é a tua cabeça imaginando?",
+  "acoes": [
+   "Escreve em duas colunas: fato de um lado, interpretação do outro. Depois tu lê a interpretação e pergunta: \"que prova eu tenho disso, ou eu tô completando a história na minha cabeça?\" e escreve embaixo só o que tu sabe de verdade.",
+   "Anota o que tu imagina que vai acontecer e guarda pra conferir depois o que aconteceu de verdade.",
+   "Escolhe só o próximo passo de 5 minutos e escreve ele num papel.",
+   "Manda uma mensagem curta adiando a conversa pra hoje às 20h e escreve a frase que tu vai dizer quando voltar.",
+   "Deixa a chave, a bolsa e o celular em cima da mesa, senta numa cadeira e fica 2 minutos sem pegar o celular, só respirando."
+  ]
+ },
+ "challenging|Raiva|Conexões": {
+  "reflexao": "Raiva também aparece quando tu quer ser ouvida. O que tu precisa que a outra pessoa entenda de verdade?",
+  "acoes": [
+   "Escreve uma frase começando com \"eu me senti...\" e lê ela em voz alta pra ti.",
+   "Manda um áudio curto dizendo só o que tu sentiu, sem acusar ninguém.",
+   "Pede 5 minutos pra falar e combina a hora certa de hoje pra essa conversa.",
+   "Escreve uma coisa concreta que tu valoriza nessa relação e o motivo, tipo \"ela me ajudou quando eu precisei, porque ficou com meu filho pra eu ir ao médico\", mesmo com raiva.",
+   "Escreve o que tu imagina que a pessoa vai responder e depois compara com o que ela responder de verdade."
+  ]
+ },
+ "challenging|Raiva|Valor": {
+  "reflexao": "Sentir raiva não faz de ti uma pessoa ruim. O que essa raiva tá tentando proteger em ti?",
+  "acoes": [
+   "Escreve: \"eu sinto raiva e continuo sendo uma pessoa boa\" e embaixo um motivo concreto de hoje, tipo \"porque mesmo com raiva eu não gritei com meu filho\" ou \"porque eu parei pra pensar antes de falar\".",
+   "Anota três coisas que tu já fez bem essa semana, mesmo cansada.",
+   "Escreve fato x interpretação sobre ti: \"eu gritei\" de um lado, \"eu sou péssima\" do outro. Depois tu pergunta: \"gritar uma vez faz de mim uma pessoa péssima?\" e escreve embaixo uma frase mais realista, tipo \"eu gritei, e eu posso reparar\".",
+   "Troca a frase \"eu sou assim\" por \"eu agi assim dessa vez\" e escreve a nova.",
+   "Faz uma coisa pequena que tu faz bem e termina ela: arruma uma gaveta até o fim ou prepara um chá do teu jeito e toma sentada."
+  ]
+ },
+ "challenging|Raiva|Autonomia": {
+  "reflexao": "Tu pode sentir raiva e ainda escolher como tu vai falar. O que tu quer dizer, com respeito e sem se apagar?",
+  "acoes": [
+   "Escreve a frase do não que tu precisa dizer, curta e direta, e lê ela 3 vezes.",
+   "Diz em voz alta: \"eu não vou fazer isso hoje\" e treina sem pedir desculpa depois.",
+   "Escolhe uma coisa que tu vai parar de assumir hoje e avisa a pessoa por mensagem.",
+   "Anota o que tu imagina que acontece se tu disser não e confere depois o que aconteceu de verdade.",
+   "Sai pra outro cômodo por 10 minutos com o alarme marcado e, quando ele tocar, volta e diz a frase que tu escreveu no papel."
+  ]
+ },
+ "challenging|Raiva|Crescimento": {
+  "reflexao": "Essa raiva pode te ensinar alguma coisa sobre ti. O que tu aprende contigo nesse episódio?",
+  "acoes": [
+   "Anota o sinal que veio antes da raiva, tipo mandíbula dura ou peito apertado.",
+   "Escreve o que tu fez que ajudou um pouco e o que tu quer testar da próxima vez.",
+   "Retoma por 5 minutos uma coisa tua que tu deixou de lado, tipo uma música que tu gosta.",
+   "Escreve fato x interpretação do episódio inteiro, sem enfeitar nem piorar. Depois tu volta na interpretação e pergunta: \"o que eu tô aumentando aqui por causa da raiva?\" e reescreve só o que aconteceu, sem o aumento.",
+   "Marca no celular um lembrete pra amanhã com a frase que tu quer lembrar na próxima vez."
+  ]
+ },
+ "challenging|Vergonha|Corpo": {
+  "reflexao": "Vergonha faz o corpo querer sumir, se encolher, baixar a cabeça. O que teu corpo precisa agora pra tu te sentir um pouco mais firme?",
+  "acoes": [
+   "Lava o rosto com água fria na pia da cozinha e seca devagar.",
+   "Toma um banho rápido e troca de roupa, coloca uma roupa que tu gosta de te ver.",
+   "Arruma o cabelo do teu jeito, passa um batom se tu gosta, e te olha no espelho por 1 minuto.",
+   "Faz um chá ou um café e toma sentada na mesa, segurando a xícara com as duas mãos.",
+   "Tira o calçado, coloca o pé na grama e faz o aterramento por 2 minutos, sentindo a grama embaixo do pé."
+  ]
+ },
+ "challenging|Vergonha|Segurança": {
+  "reflexao": "Às vezes a vergonha é porque aconteceu alguma coisa de verdade. Às vezes é a tua cabeça imaginando o que os outros vão pensar. Qual das duas é hoje?",
+  "acoes": [
+   "Escreve em duas colunas: o que aconteceu de verdade e o que tu tá imaginando que pensaram. Depois tu pergunta: \"alguém me falou isso ou sou eu imaginando o olhar dos outros?\" e risca o que ninguém falou de verdade.",
+   "Se aconteceu de verdade, escreve o fato em uma frase, sem aumentar: \"eu falei alto com a minha mãe\", e só isso.",
+   "Se é imaginação, anota o que tu imagina que vão falar de ti e guarda pra conferir depois se alguém falou mesmo.",
+   "Se amanhã tu precisa sair e tá com vergonha de encontrar alguém, escreve agora a frase que tu vai dizer se encontrar essa pessoa, tipo \"oi, tudo bem?\", e lê ela 3 vezes em voz alta.",
+   "Manda um \"oi, como tu tá?\" pra alguém do teu dia a dia, só pra manter o contato e não te isolar."
+  ]
+ },
+ "challenging|Vergonha|Conexões": {
+  "reflexao": "Tu não precisa te esconder pra continuar sendo importante pras pessoas. Com quem tu pode ser tu, mesmo com vergonha?",
+  "acoes": [
+   "Manda um \"oi, lembrei de ti\" pra uma amiga ou irmã com quem tu te sente à vontade, sem precisar explicar nada.",
+   "Conta pra alguém próximo, em uma frase, que hoje tu tá com vergonha de alguma coisa.",
+   "Se tu fez algo com alguém, manda uma mensagem curta pedindo desculpa pela tua parte.",
+   "Aceita tomar um chimarrão ou um café com alguém hoje, nem que seja 15 minutos, em vez de ficar sozinha remoendo.",
+   "Senta perto de alguém da casa e puxa uma conversa simples do dia, tipo perguntar como foi o dia dela, e escuta a resposta inteira."
+  ]
+ },
+ "challenging|Vergonha|Valor": {
+  "reflexao": "Teu valor não tá no que tu faz, tá em quem tu é. Só por ser, tu já é suficiente. O que continua verdadeiro sobre ti, mesmo com vergonha?",
+  "acoes": [
+   "Escreve: \"eu sou suficiente do jeito que eu sou, mesmo com vergonha hoje\" e embaixo um fato da tua vida que mostra isso, tipo \"porque eu cuido da minha casa e da minha família do meu jeito\" ou \"porque quem me ama me ama como eu sou\".",
+   "Escreve a frase que a vergonha tá dizendo de ti, tipo \"eu sou ridícula\", e embaixo escreve: isso é um pensamento, não é quem eu sou.",
+   "Pergunta pra ti: se uma amiga minha tivesse passado pela mesma coisa, eu ia dizer que ela não vale nada? Escreve a resposta que tu daria pra ela e lê como se fosse pra ti.",
+   "Relê uma mensagem antiga de alguém que te ama do jeito que tu é, sem tu ter feito nada pra merecer.",
+   "Fica 2 minutos sem fazer nada pra provar valor: senta, respira e só existe, sem arrumar, sem ajudar, sem produzir."
+  ]
+ },
+ "challenging|Vergonha|Autonomia": {
+  "reflexao": "Tu pode aparecer do teu jeito, sem pedir licença pra existir. O que tu quer fazer ou dizer, mesmo com vergonha?",
+  "acoes": [
+   "Diz a tua opinião numa conversa em casa, em uma frase só, sem pedir desculpa antes.",
+   "Manda a foto que tu queria mandar, sem apagar depois de 5 minutos.",
+   "Veste a roupa que tu quer usar hoje, sem trocar por medo do que vão falar.",
+   "Se tu vende alguma coisa, posta o teu produto ou manda pra uma cliente hoje, mesmo achando que não tá perfeito.",
+   "Anota o que tu imagina que acontece se tu aparecer e confere depois o que aconteceu de verdade."
+  ]
+ },
+ "challenging|Vergonha|Crescimento": {
+  "reflexao": "Vergonha também mostra onde tu quer crescer. O que tu quer aprender a fazer com mais leveza?",
+  "acoes": [
+   "Treina sozinha em casa, por 5 minutos, a coisa que te deu vergonha: fala a frase em voz alta, grava um vídeo só pra ti ou repete até ficar mais leve.",
+   "Anota o que tu aprendeu nesse episódio que tu não sabia antes.",
+   "Coloca uma música que tu gosta e dança na cozinha por 2 minutos, só pra ti.",
+   "Escreve fato x imaginação sobre como tu foi: o que aconteceu de verdade e o que a tua cabeça aumentou. Depois tu pergunta: \"se uma amiga minha tivesse feito igual, eu ia julgar ela desse jeito?\" e escreve pra ti a resposta que tu daria pra ela.",
+   "Marca no celular um treino pequeno pra amanhã, com hora certa."
+  ]
+ },
+ "challenging|Culpa|Corpo": {
+  "reflexao": "Culpa pesa no corpo também. O que teu corpo tá precisando agora pra tu conseguir pensar com clareza?",
+  "acoes": [
+   "Deita por 5 minutos com as pernas apoiadas e respira soltando o ar devagar.",
+   "Toma um banho morno rápido e troca de roupa depois.",
+   "Come uma refeição simples sentada, sem celular na mão.",
+   "Estica o pescoço e as costas por 2 minutos, bem devagar.",
+   "Bebe água e deixa um copo cheio do teu lado pra próxima hora."
+  ]
+ },
+ "challenging|Culpa|Segurança": {
+  "reflexao": "Com culpa, a cabeça mistura tudo. Qual parte disso é tua de verdade e qual parte não é?",
+  "acoes": [
+   "Escreve em duas colunas: minha parte e parte que não é minha. Depois tu olha pra coluna da tua parte e pergunta: \"isso aqui é meu de verdade ou eu tô carregando o que é do outro?\" e risca o que não for teu.",
+   "Anota o fato do que aconteceu, sem palavras de julgamento.",
+   "Escolhe um passo concreto de reparo pra hoje — pedir desculpa, devolver, pagar ou ajudar em algo — e escreve num papel a hora que tu vai fazer ele.",
+   "Escreve o que tu imagina que vai acontecer se tu reparar e confere depois o que aconteceu de verdade.",
+   "Deixa anotado num papel o que já tá resolvido, pra tu não voltar nele toda hora."
+  ]
+ },
+ "challenging|Culpa|Conexões": {
+  "reflexao": "Reparar aproxima mais do que se punir sozinha. O que tu pode fazer pra cuidar desse vínculo agora?",
+  "acoes": [
+   "Manda uma mensagem curta reconhecendo a tua parte.",
+   "Pergunta direto pra pessoa o que ajudaria ela agora.",
+   "Faz hoje um gesto concreto de reparo: devolve o que tu pegou, paga o que tu deve ou ajuda a pessoa numa tarefa de 5 minutos.",
+   "Combina uma conversa de 10 minutos com a pessoa, no horário que tu escolher, e escreve o que tu quer dizer nela.",
+   "Escreve o que tu imagina que a pessoa sente e depois compara com o que ela te disser de verdade."
+  ]
+ },
+ "challenging|Culpa|Valor": {
+  "reflexao": "Às vezes a culpa é real, tu tem a tua parte de responsabilidade mesmo. Mas ter responsabilidade por uma parte não faz de ti uma pessoa ruim como um todo. O que é a tua parte aqui, e o que isso não diz sobre quem tu é?",
+  "acoes": [
+   "Escreve: \"eu errei nisso e eu continuo valendo\" e embaixo o motivo concreto, tipo \"porque eu já pedi desculpa e vou reparar\" ou \"porque um erro não apaga quem eu sou pra minha família\".",
+   "Escreve fato x interpretação: \"eu esqueci o compromisso\" de um lado, \"eu não presto\" do outro. Depois tu pergunta: \"esquecer um compromisso faz de mim uma pessoa que não presta?\" e escreve embaixo uma frase mais realista, tipo \"eu esqueci um compromisso, e eu posso avisar e reparar\".",
+   "Escreve: \"meu valor não tá no que eu faço, tá em quem eu sou. Eu sou suficiente\" e embaixo uma situação real que mostra isso, tipo \"minha mãe me ama sem eu precisar provar nada\" ou \"meu filho me procura só pra ficar perto\".",
+   "Troca a frase \"eu sou culpada de tudo\" por \"eu sou responsável por essa parte\" e escreve a nova.",
+   "Assume a tua parte e repara o que dá. Depois disso, para de te punir: escolhe uma coisa boa e simples pra ti — um banho demorado, uma refeição gostosa ou 5 minutos no sol — e faz ela sem negociar contigo."
+  ]
+ },
+ "challenging|Culpa|Autonomia": {
+  "reflexao": "Tu pode assumir a tua parte sem carregar a parte dos outros. O que tu escolhe fazer e o que tu escolhe não carregar?",
+  "acoes": [
+   "Diz em voz alta o limite: \"isso eu faço, isso eu não vou fazer\".",
+   "Manda uma mensagem dizendo até onde tu vai ajudar, com hora de começar e terminar.",
+   "Escreve a frase do não que tu precisa dizer e treina ela 3 vezes.",
+   "Escreve o que tu acha que a pessoa sente quando tu põe limite e, depois de pôr, anota o que ela fez de verdade.",
+   "Escolhe uma decisão pequena tua de hoje, tipo o que tu vai comer ou a roupa que tu vai usar, e sustenta ela sem pedir aprovação de ninguém."
+  ]
+ },
+ "challenging|Culpa|Crescimento": {
+  "reflexao": "Depois de reparar, tu pode aprender e seguir. O que tu leva desse episódio pra próxima vez?",
+  "acoes": [
+   "Anota uma lição prática em uma frase, tipo \"eu preciso avisar antes\".",
+   "Escreve o que tu vai fazer diferente e coloca um lembrete no celular.",
+   "Retoma por 5 minutos algo que te dá prazer — uma música, um capítulo do livro, um chá na janela — sem culpa por descansar.",
+   "Escreve fato x interpretação do que tu aprendeu, sem exagerar o erro. Depois tu volta no que tu escreveu e pergunta: \"eu tô contando o erro do tamanho que ele foi ou maior?\" e reescreve a lição sem aumentar o erro.",
+   "Fecha o episódio escrevendo \"fiz o meu melhor e esse é um assunto encerrado\" e guarda o papel numa gaveta."
+  ]
+ },
+ "challenging|Inveja|Corpo": {
+  "reflexao": "Comparar cansa. O que teu corpo tá pedindo pra ti agora?",
+  "acoes": [
+   "Tu bebe um copo de água devagar, sentada.",
+   "Tu passa creme nas mãos e nos braços por 2 minutos.",
+   "Tu troca a roupa apertada por uma em que tu respira bem.",
+   "Tu escreve num papel “pro meu corpo eu quero...” e completa com uma palavra só, tipo descanso, água ou movimento. Depois faz essa coisa por 2 minutos.",
+   "Tu marca no celular um horário amanhã pra repetir um cuidado pequeno que tu fez hoje."
+  ]
+ },
+ "challenging|Inveja|Segurança": {
+  "reflexao": "Tu não precisa resolver tua vida hoje. O que já tá de pé pra ti neste momento?",
+  "acoes": [
+   "Tu anota 3 fatos da tua vida hoje que já tão resolvidos.",
+   "Escreve o momento feliz que tu viu dela, tipo \"ela viajando e rindo na foto\", e embaixo escreve o que tu não sabe da vida dela: as contas, as brigas, os dias ruins que não aparecem na foto. Depois tu pergunta: \"eu tô comparando a minha vida inteira com um momento dela?\"",
+   "Tu guarda R$ 5 num envelope e escreve nele o que tu quer fazer com esse dinheiro, tipo \"minha viagem\" ou \"meu curso\", pra tu lembrar pra onde tu tá indo.",
+   "Escreve 3 coisas da tua vida que estão indo bem e, do lado de cada uma, o motivo concreto: tipo \"meu filho tá bem, porque ele tá comendo e dormindo bem\" ou \"tenho trabalho, porque essa semana entraram duas encomendas\".",
+   "Escreve o que tu imagina que vai acontecer com a tua vida essa semana por tu estar \"atrasada\", e marca a data pra conferir depois o que aconteceu de verdade."
+  ]
+ },
+ "challenging|Inveja|Conexões": {
+  "reflexao": "Querer pertencer não te faz menos. Quem tu quer perto de ti de verdade?",
+  "acoes": [
+   "Tu manda mensagem pra uma pessoa querida contando uma coisa boa do teu dia.",
+   "Tu convida alguém pra um café curto essa semana, com dia e hora marcados.",
+   "Tu escreve o nome de 2 pessoas que já te acolheram e o cuidado que cada uma teve contigo.",
+   "Tu responde com carinho um comentário que tu recebeu, agradecendo a pessoa pelo que ela escreveu pra ti, sem te comparar com ninguém.",
+   "Fica longe da rede social pelo resto do dia, ou pelo menos naquela tarde, e usa esse tempo com alguém da tua casa."
+  ]
+ },
+ "challenging|Inveja|Valor": {
+  "reflexao": "Teu valor não diminui porque outra brilhou. Tu vale por quem tu é, só por ser suficiente. O que continua verdadeiro sobre ti?",
+  "acoes": [
+   "Escreve: \"eu sou suficiente do jeito que eu sou, mesmo vendo outra brilhar\" e embaixo um fato concreto da tua vida, tipo \"porque minha casa tá de pé e meu filho tá bem\" ou \"porque essa semana entraram duas encomendas do meu trabalho\".",
+   "Tu relê uma mensagem antiga de agradecimento que tu recebeu.",
+   "Escreve a frase que a inveja tá dizendo, tipo \"eu tô atrasada\", e pergunta: \"atrasada em relação a quem? Quem decidiu esse prazo?\" Depois escreve uma frase mais realista, tipo \"eu tô no meu tempo\".",
+   "Faz uma montagem com fotos dos passos que tu já deu no teu caminho, tipo fotos antigas da tua casa, do teu trabalho, dos teus filhos crescendo, e para 5 minutos pra pensar na tua jornada até aqui.",
+   "Escolhe uma foto ou uma frase que te lembre o teu valor e deixa ela na tela do celular hoje."
+  ]
+ },
+ "challenging|Inveja|Autonomia": {
+  "reflexao": "Tu pode querer outra coisa, do teu jeito. O que tu escolhe fazer por ti essa semana?",
+  "acoes": [
+   "Tu escreve numa frase só o que tu quer de verdade por trás da comparação, tipo “eu quero ter meu próprio dinheiro” ou “eu quero ser vista”.",
+   "Tu diz não pra um pedido pequeno que tu não quer fazer hoje.",
+   "Tu escolhe 1 passo teu que caiba em 5 minutos — mandar uma mensagem, pesquisar um preço, separar um material — e faz ele agora.",
+   "Escolhe um compromisso que tu aceitou só pra agradar, treina a frase em voz alta, tipo \"eu não vou conseguir fazer isso\", e manda pra pessoa avisando que tu não vai fazer mais.",
+   "Escreve o que tu quer fazer por ti, tipo \"eu quero guardar dinheiro pra mim\" ou \"eu quero descansar sem culpa\", e deixa guardado como lembrete na tela do celular ou na porta da geladeira."
+  ]
+ },
+ "challenging|Inveja|Crescimento": {
+  "reflexao": "Inveja também mostra um desejo vivo. O que tu quer aprender ou viver mais?",
+  "acoes": [
+   "Tu assiste a um vídeo curto, de até 5 minutos, sobre algo que tu quer aprender.",
+   "Tu anota um passo pequeno pra esse desejo e coloca uma data nele.",
+   "Tu faz uma coisa prazerosa que tu adiou, como ouvir tua música preferida inteira.",
+   "Tu pesquisa preço e horário de uma aula que tu quer, sem decidir hoje.",
+   "Tu escreve num papel como tu imagina que tu vai te sentir depois do primeiro passo e, quando tu fizer ele, volta no papel e escreve como tu se sentiu de verdade."
+  ]
+ },
+ "challenging|Nojo|Corpo": {
+  "reflexao": "Teu corpo tá sinalizando um limite. O que ele precisa pra se sentir bem agora?",
+  "acoes": [
+   "Tu lava as mãos e o rosto com água fresca por 1 minuto.",
+   "Tu veste uma camiseta limpa e cheirosa.",
+   "Tu escova os dentes devagar e bebe água depois.",
+   "Limpa uma parte da casa que tá te incomodando, tipo a pia, a mesa ou um canto do quarto, por 5 minutos.",
+   "Tu abre a janela do quarto por 5 minutos pra renovar o ar."
+  ]
+ },
+ "challenging|Nojo|Segurança": {
+  "reflexao": "Nojo muitas vezes é um limite teu sendo passado. O que tu precisa pra te sentir segura e respeitada na tua própria casa?",
+  "acoes": [
+   "Escreve o que te deu nojo em uma frase, só o fato: tipo \"eu falei e não tive resposta\" ou \"a pessoa ficou só me olhando\".",
+   "Escreve o que tu aceita e o que tu não aceita mais dentro da tua casa, em 2 linhas.",
+   "Tu anota em duas linhas o que tu viu de fato e o que tu só supôs. Depois tu pergunta: \"o que eu vi com os meus olhos e o que a minha cabeça completou?\" e fica só com o que tu viu de verdade.",
+   "Separa um lugar só teu em casa, tipo uma gaveta ou um canto do quarto, e deixa ele do teu jeito, sem ninguém mexer.",
+   "Escreve quem tu pode chamar se a situação passar do limite, com o nome e o telefone dessa pessoa, e deixa guardado no celular."
+  ]
+ },
+ "challenging|Nojo|Conexões": {
+  "reflexao": "Tu pode não gostar de uma atitude e ainda cuidar das tuas relações. Como tu quer falar disso sem atacar ninguém?",
+  "acoes": [
+   "Tu escreve num papel a frase que tu quer dizer começando com “eu”, tipo “eu não me sinto bem quando isso acontece aqui em casa”.",
+   "Tu manda mensagem pra uma pessoa que te faz bem e combina um encontro curto com dia e hora, tipo um café de 20 minutos essa semana.",
+   "Escreve em duas linhas: o que a pessoa fez hoje que te deu nojo, tipo \"ele me ignorou quando eu falei\", e embaixo como ela normalmente é, tipo \"normalmente ele é amoroso\" ou \"ele é um bom provedor\". Separar o que aconteceu nesse momento do que acontece sempre.",
+   "Tu manda uma mensagem agradecendo alguém por um cuidado concreto que tu recebeu, dizendo o que a pessoa fez, tipo “obrigada por ter me ouvido ontem”.",
+   "Tu prepara um chá pra ti e oferece uma xícara pra alguém da casa."
+  ]
+ },
+ "challenging|Nojo|Valor": {
+  "reflexao": "Teu valor continua teu, mesmo quando algo te enoja. O que tu respeita em ti hoje?",
+  "acoes": [
+   "Tu anota 2 valores teus de que tu não quer abrir mão.",
+   "Escreve nas tuas Minhas Memórias um fato que mostra teu valor hoje, tipo \"eu cuidei da minha família\" ou \"eu trabalhei pra trazer dinheiro pra casa\", pra tu reler nos dias difíceis.",
+   "Tu escreve uma frase de respeito por ti, tipo \"eu mereço ser tratada com respeito, inclusive por mim\", e embaixo um jeito concreto de te respeitar hoje, tipo \"vou descansar 10 minutos sem me chamar de preguiçosa\".",
+   "Tu escreve de um lado a atitude que tu não aceita e do outro o que tu sabe da pessoa além daquilo.",
+   "Tu penteia o cabelo com calma ou lixa as unhas por 5 minutos, sentada e sem celular na mão."
+  ]
+ },
+ "challenging|Nojo|Autonomia": {
+  "reflexao": "Tu pode dizer teu limite com calma. Pra que tu quer dizer não hoje?",
+  "acoes": [
+   "Tu escreve teu não numa frase curta e clara.",
+   "Tu manda a mensagem com teu limite, sem xingar e sem explicar demais.",
+   "Tu avisa que tu pausa a conversa agora e volta pro assunto às 19h, pra falar com calma.",
+   "Tu tira do teu quarto um objeto que te incomoda e guarda ele em outro lugar.",
+   "Tu escolhe uma coisa de hoje do teu jeito — a música que vai tocar, a comida do almoço ou o caminho que tu vai fazer — e faz sem pedir opinião."
+  ]
+ },
+ "challenging|Nojo|Crescimento": {
+  "reflexao": "Tu também pode te aproximar do que te faz bem. O que te traz um prazer leve agora?",
+  "acoes": [
+   "Tu limpa um canto pequeno e coloca uma flor ou uma planta ali.",
+   "Tu prepara uma fruta fresca e come ela devagar.",
+   "Tu ouve uma música que tu ama inteira, com o celular longe da mão.",
+   "Tu anota 3 coisas boas que tu quer mais na tua semana.",
+   "Tu marca um horário pra um passeio curto num lugar de que tu gosta."
+  ]
+ },
+ "challenging|Tédio (sem vontade de nada, tudo parece igual)|Corpo": {
+  "reflexao": "Dia sem graça também pede cuidado. O que teu corpo quer mexer agora?",
+  "acoes": [
+   "Tu faz uma caminhada de 5 minutos na tua rua.",
+   "Tu alonga braços e costas por 2 minutos, encostada na parede.",
+   "Tu bebe água gelada e lava o rosto.",
+   "Tu dança uma música inteira na sala.",
+   "Tu sobe e desce um lance de escada 3 vezes, no teu ritmo."
+  ]
+ },
+ "challenging|Tédio (sem vontade de nada, tudo parece igual)|Segurança": {
+  "reflexao": "Tu não precisa de uma grande mudança hoje. O que te dá uma base boa pra esse dia?",
+  "acoes": [
+   "Tu arruma tua cama e abre a cortina.",
+   "Tu anota 3 coisas que já tão resolvidas hoje.",
+   "Tu escreve o que tu acha que vai acontecer com teu ânimo se tu sair por 10 minutos, e confere quando tu voltar.",
+   "Tu separa a roupa de amanhã e deixa ela pronta.",
+   "Tu guarda R$ 5 ou R$ 10 num envelope escrito com o nome do plano que tu quer fazer, tipo “passeio” ou “livro”."
+  ]
+ },
+ "challenging|Tédio (sem vontade de nada, tudo parece igual)|Conexões": {
+  "reflexao": "Vontade baixa não quer dizer que tu tá sozinha. Quem tu quer chamar pra perto hoje?",
+  "acoes": [
+   "Tu liga pra uma amiga por 5 minutos só pra ouvir a voz dela.",
+   "Tu manda uma foto antiga pra alguém e escreve “lembrei de ti”.",
+   "Tu convida alguém pra tomar um café ou um chimarrão amanhã.",
+   "Tu manda um áudio curto pra pessoa que sempre te faz rir.",
+   "Tu abre uma conversa antiga que tu deixou sem resposta e manda uma mensagem curta, tipo “oi, desculpa a demora, como tu tá?”."
+  ]
+ },
+ "challenging|Tédio (sem vontade de nada, tudo parece igual)|Valor": {
+  "reflexao": "Tu continua sendo tu, mesmo num dia parado. O que tu já fez que te dá orgulho?",
+  "acoes": [
+   "Tu relê uma anotação, foto ou mensagem tua que mostra uma conquista pequena tua e lê ela até o fim.",
+   "Tu manda uma mensagem ensinando pra alguém uma coisa que tu sabe fazer bem, tipo uma receita ou um jeito de organizar algo, em 3 frases curtas.",
+   "Escreve a frase “eu não faço nada de bom” e embaixo 2 coisas boas que tu fez essa semana, tipo \"cuidei da casa\" e \"ajudei minha vizinha\".",
+   "Tu organiza uma gaveta tua e guarda o que tu quer manter.",
+   "Tu pega um objeto que conta tua história — uma foto, um presente, um certificado — e coloca ele num lugar onde tu enxerga todo dia."
+  ]
+ },
+ "challenging|Tédio (sem vontade de nada, tudo parece igual)|Autonomia": {
+  "reflexao": "Tu pode escolher um rumo pequeno pra hoje. O que tu decide fazer do teu jeito?",
+  "acoes": [
+   "Tu escreve num papel 2 opções simples pra agora, tipo caminhar ou tomar um banho, escolhe uma e faz ela por 5 minutos.",
+   "Tu diz não pra uma tarefa que pode esperar até amanhã.",
+   "Tu olha tua lista de hoje, escolhe a tarefa que tu mais quer fazer e começa por ela por 5 minutos, deixando as outras pra depois.",
+   "Tu anota o que tu espera sentir depois da tua escolha e confere no fim do dia.",
+   "Escolhe uma coisa que tu quer fazer por ti hoje, tipo pintar a unha, tomar um chimarrão no pátio ou ouvir tua música preferida, e faz ela por 5 minutos."
+  ]
+ },
+ "challenging|Tédio (sem vontade de nada, tudo parece igual)|Crescimento": {
+  "reflexao": "Uma novidade pequena já muda o dia. O que tu quer retomar que tu deixou esquecido?",
+  "acoes": [
+   "Tu pega um livro esquecido e lê 2 páginas.",
+   "Aprende uma coisa pequena e nova pelo celular, tipo uma receita rápida ou um truque pra casa, e testa ela hoje.",
+   "Tu testa uma receita simples com o que tu tem em casa.",
+   "Tu desenha ou escreve por 5 minutos, sem capricho.",
+   "Tu pesquisa no celular um hobby antigo teu — preço, horário ou um vídeo curto — e marca na agenda 15 minutos pra ele essa semana."
+  ]
+ },
+ "challenging|Surpresa|Corpo": {
+  "reflexao": "Imprevisto assusta o corpo também. O que teu corpo precisa pra acalmar agora?",
+  "acoes": [
+   "Tu senta, apoia os pés no chão e bebe água devagar.",
+   "Tu solta os ombros e respira contando até 4, por 1 minuto.",
+   "Tu lava as mãos com água morna e seca elas devagar.",
+   "Tu come algo pequeno se tu tá sem comer há horas.",
+   "Tu deita por 5 minutos com o celular longe e o alarme marcado."
+  ]
+ },
+ "challenging|Surpresa|Segurança": {
+  "reflexao": "Tu não precisa decidir tudo com o susto no peito. Qual é o fato, sem o resto da história?",
+  "acoes": [
+   "Tu escreve só o fato em 1 frase, sem “e se”.",
+   "Tu faz 2 colunas num papel: fato numa, imaginação na outra. Depois tu pergunta: \"isso é fato ou é o susto falando?\" e circula só o que tu sabe de verdade.",
+   "Tu confere a informação direto na fonte: abre o documento, a mensagem ou o aplicativo e anota num papel o horário, o endereço ou o valor exato que tá escrito lá.",
+   "Tu marca uma hora pra decidir e salva ela no celular.",
+   "Escreve o próximo passo pequeno que tu pode dar hoje, tipo \"ligar amanhã às 9h\" ou \"pedir ajuda pra minha irmã\", e deixa ele anotado no celular com o horário."
+  ]
+ },
+ "challenging|Surpresa|Conexões": {
+  "reflexao": "Tu não precisa carregar o imprevisto sozinha. Quem tu pode chamar pra ficar contigo nisso?",
+  "acoes": [
+   "Tu manda mensagem pra uma pessoa de confiança pedindo 5 minutos de escuta.",
+   "Tu pede uma ajuda concreta, como companhia, carona ou revisão de um papel.",
+   "Tu anota quem já te ajudou antes e escolhe 1 nome pra chamar.",
+   "Tu escreve o que tu imagina que a pessoa vai responder e compara depois que ela responder.",
+   "Tu abraça alguém da casa ou manda um áudio carinhoso pra quem tá longe."
+  ]
+ },
+ "challenging|Surpresa|Valor": {
+  "reflexao": "Um imprevisto não apaga quem tu é. O que tu já enfrentou antes e deu conta?",
+  "acoes": [
+   "Tu anota 1 situação difícil que tu já resolveu e como tu fez.",
+   "Escreve a frase \"eu não dou conta\" e embaixo 2 coisas que tu já deu conta essa semana, tipo \"paguei a conta de luz\" e \"cuidei da casa mesmo cansada\".",
+   "Tu escreve uma frase tua de força, tipo \"eu já passei por coisa difícil antes e dei conta\", e embaixo a situação real: o que foi e como tu saiu dela.",
+   "Tu troca de roupa, arruma tua postura e te olha no espelho por 1 minuto.",
+   "Tu registra 1 passo que tu já deu hoje, mesmo pequeno."
+  ]
+ },
+ "challenging|Surpresa|Autonomia": {
+  "reflexao": "Tu pode escolher o próximo passo, sem pressa de resolver tudo. O que tu decide agora e o que fica pra depois?",
+  "acoes": [
+   "Tu faz 2 listas curtas: decide agora e decide na hora marcada.",
+   "Tu responde pra quem tá te pressionando que tu vai pensar e volta com a resposta às 18h.",
+   "Tu escolhe 1 pessoa pra ouvir agora e marca amanhã às 9h pra voltar às outras opiniões e decidir.",
+   "Tu escreve tua opinião numa frase antes de ouvir os outros.",
+   "Tu cancela ou remarca 1 compromisso de hoje pra abrir espaço pra ti."
+  ]
+ },
+ "challenging|Surpresa|Crescimento": {
+  "reflexao": "Depois do susto, tu também pode aprender algo teu. O que esse imprevisto te mostra que tu quer cuidar?",
+  "acoes": [
+   "Tu escreve 1 aprendizado pequeno em 1 frase.",
+   "Tu marca na agenda 15 minutos essa semana pra organizar o que o imprevisto bagunçou: papéis numa pasta, contas numa lista ou a agenda refeita.",
+   "Tu fecha o dia com um banho demorado, uma música ou um chá quente.",
+   "Tu anota como tu imagina que tu vai estar daqui a 7 dias e marca a data pra conferir.",
+   "Tu pesquisa por 5 minutos, num site oficial ou com uma pessoa que entende do assunto, 1 informação sobre o que aconteceu — e para quando o alarme tocar."
+  ]
+ },
+ "positive|Confiança|Corpo": {
+  "reflexao": "Teu corpo tá te acompanhando hoje. O que te ajudou a chegar assim?",
+  "acoes": [
+   "Anotar no celular como tu dormiu e o que tu comeu ontem.",
+   "Caminhar 5 minutos no teu ritmo, sem parar pra mexer no celular.",
+   "Separar a roupa de exercício de amanhã e deixar do lado da cama.",
+   "Tomar um copo de água agora e deixar a garrafa cheia pra depois.",
+   "Fazer 10 agachamentos ou alongar as costas por 2 minutos."
+  ]
+ },
+ "positive|Confiança|Segurança": {
+  "reflexao": "Hoje tu tá se sentindo firme. O que tá te dando essa segurança?",
+  "acoes": [
+   "Anotar uma conta ou compromisso que tu já deixou organizado.",
+   "Guardar um documento importante — identidade, contrato ou comprovante — numa pasta ou gaveta fixa, agora, pra tu saber onde ele tá.",
+   "Escrever num papel o próximo passo de uma coisa que tu vinha adiando, bem pequeno, tipo “ligar pra marcar” ou “separar os papéis”.",
+   "Conferir tua agenda de amanhã e deixar o primeiro horário claro.",
+   "Mandar mensagem pra confirmar um combinado que tá pendente."
+  ]
+ },
+ "positive|Confiança|Conexões": {
+  "reflexao": "Confiar fica mais leve com gente perto. Quem te ajuda a se sentir assim?",
+  "acoes": [
+   "Mandar um áudio curto agradecendo alguém que te apoiou.",
+   "Convidar uma amiga pra um café ou uma caminhada nesta semana.",
+   "Escrever o nome de duas pessoas com quem tu pode contar.",
+   "Responder aquela mensagem que tu deixou pra depois, com uma frase curta, sem precisar resolver tudo nela.",
+   "Contar pra alguém uma coisa boa que tu fez hoje."
+  ]
+ },
+ "positive|Confiança|Valor": {
+  "reflexao": "Tu tá vendo o teu valor hoje. O que tu fez que merece ser guardado?",
+  "acoes": [
+   "Escrever uma conquista de hoje sem diminuir ela.",
+   "Salvar um elogio que tu recebeu numa nota do celular.",
+   "Anotar uma coisa que tu sabe fazer bem.",
+   "Tirar uma foto tua num momento bom e guardar nas tuas Minhas Memórias, aqui no aplicativo.",
+   "Escrever num papel um fato difícil que aconteceu e como tu lidou com ele, tipo \"faltou dinheiro e eu me organizei\", e deixar esse papel na bolsa ou na geladeira pra reler num dia difícil."
+  ]
+ },
+ "positive|Confiança|Autonomia": {
+  "reflexao": "Hoje tu tá decidindo por ti. Qual escolha tua tu quer repetir?",
+  "acoes": [
+   "Anotar uma decisão que tu tomou sozinha e deu certo.",
+   "Escolher agora uma coisa pequena do teu dia do teu jeito — a roupa, a música ou o caminho — sem pedir opinião de ninguém.",
+   "Dizer não pra um pedido que não cabe hoje, com educação.",
+   "Escrever o que tu quer fazer esta semana, só por ti.",
+   "Marcar na agenda 30 minutos pra uma coisa tua."
+  ]
+ },
+ "positive|Confiança|Crescimento": {
+  "reflexao": "Com confiança, tu pode dar um passo maior. Qual passo tu quer tentar?",
+  "acoes": [
+   "Escrever num papel uma ideia nova tua e, embaixo, o primeiro passo dela que cabe em 5 minutos, tipo pesquisar um preço ou mandar uma mensagem.",
+   "Assistir 5 minutos de uma aula que tu quer fazer.",
+   "Mandar mensagem pra alguém que pode te ensinar algo que tu quer aprender, perguntando como ela começou.",
+   "Separar um livro ou vídeo pra começar hoje à noite.",
+   "Anotar uma coisa que tu quer aprender este mês."
+  ]
+ },
+ "positive|Alegria|Corpo": {
+  "reflexao": "Alegria também mora no corpo. O que fez teu corpo ficar leve hoje?",
+  "acoes": [
+   "Colocar uma música que tu ama e dançar uma música inteira.",
+   "Caminhar no sol por 5 minutos.",
+   "Preparar uma comida simples que tu gosta, sem pressa, e comer sentada à mesa, sem celular.",
+   "Tomar um banho demorado e trocar por uma roupa confortável.",
+   "Alongar o corpo sorrindo, por 2 minutos."
+  ]
+ },
+ "positive|Alegria|Segurança": {
+  "reflexao": "Tá bom e tá seguro ao mesmo tempo. O que tu pode deixar pronto pra amanhã?",
+  "acoes": [
+   "Deixar a mesa ou a bolsa arrumada pra amanhã.",
+   "Anotar três coisas que já estão resolvidas esta semana.",
+   "Guardar um dinheirinho, nem que seja pouco, pra um gosto teu.",
+   "Conferir se tu tem o que precisa pra amanhã de manhã — roupa separada, bolsa pronta e chave no lugar — e deixar tudo junto da porta.",
+   "Escrever o horário que tu vai dormir hoje e cumprir ele."
+  ]
+ },
+ "positive|Alegria|Conexões": {
+  "reflexao": "Alegria boa é alegria espalhada. Pra quem tu quer contar isso?",
+  "acoes": [
+   "Mandar uma foto ou um áudio contando teu momento bom.",
+   "Mandar pra alguém uma foto, um vídeo curto ou uma história engraçada do teu dia, pra rir junto nem que seja por mensagem.",
+   "Fazer um elogio sincero pra uma pessoa hoje.",
+   "Convidar alguém querido pra comer contigo esta semana.",
+   "Escrever um bilhete carinhoso e deixar pra alguém da casa."
+  ]
+ },
+ "positive|Alegria|Valor": {
+  "reflexao": "Tu pode celebrar sem se diminuir. O que tu quer comemorar hoje?",
+  "acoes": [
+   "Escrever o que deu certo hoje, do teu jeito.",
+   "Brindar com um café ou um suco, só pra marcar o momento.",
+   "Escrever o que tu fez bem hoje e o motivo de ter dado certo, tipo \"a encomenda saiu no prazo, porque eu comecei cedo e pedi ajuda\".",
+   "Guardar uma foto desse dia nas tuas Minhas Memórias, aqui no aplicativo, com uma legenda tua.",
+   "Anotar num papel uma qualidade tua que apareceu hoje, com o exemplo: o que tu fez e onde essa qualidade apareceu."
+  ]
+ },
+ "positive|Alegria|Autonomia": {
+  "reflexao": "Tu escolheu o que te faz bem. O que tu quer escolher de novo?",
+  "acoes": [
+   "Escolher a música, o filme ou a comida de hoje, sem pedir permissão.",
+   "Anotar uma escolha tua que te deixou alegre.",
+   "Dizer sim pra um convite que tu realmente quer.",
+   "Recusar um programa que tu não quer, sem inventar desculpa.",
+   "Marcar um momento só teu ainda esta semana."
+  ]
+ },
+ "positive|Alegria|Crescimento": {
+  "reflexao": "Dia alegre pede um gosto a mais. Que prazer pequeno tu quer repetir?",
+  "acoes": [
+   "Ler 5 páginas de um livro que tu tá gostando.",
+   "Testar uma receita nova e simples.",
+   "Salvar no celular uma ideia divertida pra fazer no fim de semana — um lugar pra ir, um filme ou uma receita — com o dia escrito do lado.",
+   "Aprender uma palavra nova ou uma curiosidade boba.",
+   "Fazer um desenho, um bordado ou qualquer coisa com as mãos por 5 minutos."
+  ]
+ },
+ "positive|Satisfação|Corpo": {
+  "reflexao": "Tu fez e teu corpo sentiu. O que te deixou satisfeita hoje?",
+  "acoes": [
+   "Anotar num papel o que tu fez pelo teu corpo hoje, tipo caminhou, comeu bem ou descansou, com a hora que tu fez.",
+   "Preparar um lanche gostoso e comer sentada, sem celular.",
+   "Deitar 5 minutos e descansar sem culpa.",
+   "Trocar a roupa por algo limpo e confortável.",
+   "Beber água e deixar a garrafa do lado pra amanhã."
+  ]
+ },
+ "positive|Satisfação|Segurança": {
+  "reflexao": "Uma coisa foi fechada hoje. O que tu concluiu?",
+  "acoes": [
+   "Riscar da lista uma tarefa que tu terminou.",
+   "Guardar numa pasta os papéis e comprovantes do que tu resolveu hoje, pra tu achar eles quando precisar.",
+   "Anotar o próximo compromisso já com data e hora.",
+   "Deixar uma conta paga ou agendada, se tiver alguma pendente.",
+   "Arrumar uma gaveta pequena até o fim."
+  ]
+ },
+ "positive|Satisfação|Conexões": {
+  "reflexao": "Feito bom também se compartilha. Quem fez parte disso contigo?",
+  "acoes": [
+   "Agradecer quem te ajudou, com uma mensagem curta.",
+   "Contar pra alguém o que tu terminou hoje.",
+   "Oferecer uma ajuda pequena e concreta pra uma pessoa querida, tipo levar algo, ouvir por 5 minutos ou ajudar numa tarefa curta.",
+   "Mandar uma foto do resultado pra quem torce por ti.",
+   "Marcar um momento junto pra comemorar sem gastar muito."
+  ]
+ },
+ "positive|Satisfação|Valor": {
+  "reflexao": "Tu terminou e isso conta. O que tu quer reconhecer em ti?",
+  "acoes": [
+   "Escrever: \"eu fiz\" e completar com o que tu concluiu.",
+   "Guardar uma foto do resultado nas tuas Minhas Memórias, aqui no aplicativo, pra rever depois.",
+   "Anotar quanto tempo e esforço tu colocou nisso.",
+   "Escrever uma conquista tua desta semana e o que tu fez pra ela acontecer, tipo \"paguei a conta, porque guardei um pouco de cada encomenda\".",
+   "Escolher uma recompensa pequena e merecida pra hoje — um doce, um banho demorado ou 10 minutos sem fazer nada — e fazer ela sem culpa."
+  ]
+ },
+ "positive|Satisfação|Autonomia": {
+  "reflexao": "Tu fez do teu jeito e fechou. Qual decisão tua fez diferença?",
+  "acoes": [
+   "Anotar num papel uma escolha tua que te ajudou a terminar, tipo começar cedo, pedir ajuda ou fazer em partes.",
+   "Decidir agora qual é a próxima coisa, sem pressa de começar.",
+   "Dizer não pra uma tarefa nova hoje, pra proteger teu descanso.",
+   "Escrever num papel uma tarefa que tu não vai mais carregar sozinha e o nome de quem pode dividir ela contigo.",
+   "Fechar o dia escrevendo o que já tá bom assim."
+  ]
+ },
+ "positive|Satisfação|Crescimento": {
+  "reflexao": "Ciclo fechado abre espaço pro novo. O que tu quer aprender depois disso?",
+  "acoes": [
+   "Anotar uma lição que esse feito te ensinou.",
+   "Salvar no celular um vídeo ou texto curto sobre o próximo passo que tu quer dar, pra tu assistir ou ler ainda hoje.",
+   "Escrever uma meta pequena pra semana que vem.",
+   "Comemorar com um prazer simples: um doce, uma música, um banho.",
+   "Separar 5 minutos pra planejar um gosto novo."
+  ]
+ },
+ "positive|Amor|Corpo": {
+  "reflexao": "Amor também se sente no corpo. Como teu corpo tá recebendo carinho hoje?",
+  "acoes": [
+   "Passar um creme nas mãos e nos braços, sem pressa.",
+   "Abraçar alguém querido por alguns segundos a mais.",
+   "Preparar uma comida feita com carinho pra ti ou pra casa.",
+   "Tomar um banho quente e vestir uma roupa macia.",
+   "Deitar 5 minutos com uma coberta gostosa."
+  ]
+ },
+ "positive|Amor|Segurança": {
+  "reflexao": "Amar com segurança é descanso. O que te faz se sentir cuidada?",
+  "acoes": [
+   "Anotar um cuidado que tu recebeu hoje.",
+   "Deixar um combinado claro com quem tu ama: escrever ou falar o dia, a hora e o que cada um vai fazer, sem deixar no ar.",
+   "Guardar uma mensagem carinhosa pra reler depois.",
+   "Escrever num papel o nome e o telefone de 2 pessoas que tu pode chamar num dia difícil e deixar o papel na bolsa.",
+   "Arrumar um cantinho da casa pra ficar junto de quem tu ama."
+  ]
+ },
+ "positive|Amor|Conexões": {
+  "reflexao": "Hoje o carinho tá presente. Pra quem tu quer demonstrar isso?",
+  "acoes": [
+   "Mandar um \"te amo\" ou um agradecimento pra alguém.",
+   "Fazer um favor pequeno e concreto sem a pessoa pedir, tipo preparar um café, arrumar algo dela ou mandar uma mensagem de cuidado.",
+   "Convidar alguém querido pra um momento junto esta semana.",
+   "Escrever um bilhete e deixar num lugar que a pessoa vai ver.",
+   "Ligar pra uma pessoa que tu tá com saudade."
+  ]
+ },
+ "positive|Amor|Valor": {
+  "reflexao": "Tu merece o carinho que recebe. O que tu reconhece de bom em ti?",
+  "acoes": [
+   "Escrever uma qualidade tua que as pessoas amam em ti.",
+   "Aceitar um elogio hoje sem diminuir ele.",
+   "Guardar uma foto tua sorrindo com quem tu ama nas tuas Minhas Memórias, aqui no aplicativo.",
+   "Anotar um cuidado que tu fez por alguém.",
+   "Escrever uma frase carinhosa pra ti e embaixo um fato que mostra ela, tipo \"eu sou uma mulher amada, porque hoje minha amiga me mandou mensagem só pra saber de mim\"."
+  ]
+ },
+ "positive|Amor|Autonomia": {
+  "reflexao": "Amar sem se apagar é possível. Como tu cuidou de ti hoje também?",
+  "acoes": [
+   "Anotar num papel uma escolha tua que tu manteve mesmo amando, tipo teu horário de descanso ou uma opinião tua, e como tu sustentou ela.",
+   "Pedir o que tu precisa, com calma e clareza.",
+   "Dizer não pra algo que te cansa, sem brigar.",
+   "Marcar um momento só teu, sem culpa.",
+   "Escrever o que tu gosta de fazer sozinha."
+  ]
+ },
+ "positive|Amor|Crescimento": {
+  "reflexao": "Amor também cresce com novidade. Que momento gostoso tu quer criar?",
+  "acoes": [
+   "Planejar um programa simples com quem tu ama e já deixar dia e hora marcados, tipo um café, um filme em casa ou uma caminhada.",
+   "Aprender uma receita pra fazer junto.",
+   "Salvar uma música que lembra esse amor e ouvir ela.",
+   "Escrever uma ideia de passeio pra outro dia.",
+   "Contar uma lembrança boa pra alguém e rir junto."
+  ]
+ },
+ "positive|Surpresa|Corpo": {
+  "reflexao": "Algo bom te pegou de surpresa. Como teu corpo reagiu?",
+  "acoes": [
+   "Anotar o que aconteceu e como tu se sentiu.",
+   "Respirar fundo e sorrir por 1 minuto e depois escrever esse momento nas tuas Minhas Memórias, aqui no aplicativo, pra guardar ele.",
+   "Caminhar 5 minutos pra aproveitar a energia boa.",
+   "Tomar um copo de água e comer algo gostoso pra comemorar.",
+   "Tirar uma foto tua nesse momento e guardar nas tuas Minhas Memórias, aqui no aplicativo."
+  ]
+ },
+ "positive|Surpresa|Segurança": {
+  "reflexao": "Nem toda surpresa assusta, essa foi boa. O que ela te trouxe de firmeza?",
+  "acoes": [
+   "Guardar a foto da surpresa nas tuas Minhas Memórias, aqui no aplicativo, com uma frase sobre como tu se sentiu.",
+   "Anotar num papel o que essa surpresa muda nos teus planos: o que entra, o que sai e o que continua igual.",
+   "Escrever num papel o próximo passo depois dessa surpresa, bem pequeno, e a hora que tu vai fazer ele amanhã.",
+   "Conferir tua agenda e encaixar o novo sem apertar tudo.",
+   "Deixar anotado quem te ajudou nisso."
+  ]
+ },
+ "positive|Surpresa|Conexões": {
+  "reflexao": "Surpresa boa pede companhia. Pra quem tu quer contar primeiro?",
+  "acoes": [
+   "Mandar um áudio contando a novidade pra alguém querido.",
+   "Agradecer quem fez a surpresa pra ti.",
+   "Convidar alguém pra comemorar junto, de um jeito simples.",
+   "Compartilhar uma foto do momento no grupo da família.",
+   "Escrever quem tu quer ter perto nas próximas boas notícias."
+  ]
+ },
+ "positive|Surpresa|Valor": {
+  "reflexao": "Isso também fala de ti. O que essa surpresa mostra do teu valor?",
+  "acoes": [
+   "Escrever por que tu merece essa coisa boa.",
+   "Guardar a notícia numa nota pra reler num dia difícil.",
+   "Anotar o que tu fez antes pra isso acontecer.",
+   "Contar pra alguém essa coisa boa do jeito que ela foi, sem dizer \"não foi nada\" nem diminuir o que aconteceu.",
+   "Escolher um jeito pequeno de comemorar hoje."
+  ]
+ },
+ "positive|Surpresa|Autonomia": {
+  "reflexao": "O novo chegou, a escolha é tua. O que tu quer fazer com isso?",
+  "acoes": [
+   "Escrever num papel duas opções do que tu pode fazer com essa novidade e escolher uma, no teu tempo, sem responder ninguém agora.",
+   "Dizer sim pra uma oportunidade que tu realmente quer.",
+   "Dizer não pra uma pressa dos outros sobre a novidade.",
+   "Anotar o que tu quer manter igual, mesmo com a mudança.",
+   "Marcar na agenda o primeiro passo que tu escolheu."
+  ]
+ },
+ "positive|Surpresa|Crescimento": {
+  "reflexao": "Surpresa boa abre porta nova. Que caminho tu quer explorar?",
+  "acoes": [
+   "Salvar no celular uma ideia que surgiu com a surpresa, escrita em uma frase, pra tu olhar ela amanhã com calma.",
+   "Pesquisar por 5 minutos sobre essa novidade.",
+   "Anotar uma coisa nova que tu quer testar esta semana.",
+   "Contar pra alguém e pedir uma ideia boa.",
+   "Fazer hoje um prazer pequeno pra marcar esse dia."
+  ]
+ }
+};
+function bancoCombinacao(mode, emotion, need) {
+  if (!need) {
+    const em = (EMOTIONS[mode] || []).find(e => e.name === emotion);
+    need = em ? em.need : 'Corpo';
+  }
+  return BANCO_APROVADO[`${mode}|${emotion}|${need}`] || null;
+}
+const REDE_SEGURANCA = "Se o medo, a ansiedade ou a tristeza tiverem pesados demais, ou se isso tá se repetindo todo dia por mais de duas semanas, procura ajuda profissional. Me chama e podemos conversar sobre isso. O aplicativo não é terapia, ele é uma ferramenta de prática.";
+
 // Retorna as ações para o estado atual (emoção × necessidade com fallback)
 function getActions(mode, emotion, need) {
   // Segurança: se não houver necessidade, usa a necessidade padrão da emoção
@@ -4293,6 +5207,8 @@ function getActions(mode, emotion, need) {
     const em = (EMOTIONS[mode] || []).find(e => e.name === emotion);
     need = em ? em.need : 'Corpo';
   }
+  const banco = bancoCombinacao(mode, emotion, need);
+  if (banco && banco.acoes.length) return banco.acoes;
   const specific = ACTIONS_MAP[`${mode}|${emotion}|${need}`];
   if (specific && specific.length) return specific;
   const fallback = ACTIONS_MAP[`fallback|${mode === 'comum' ? 'positive' : mode}|${need}`];
@@ -4607,6 +5523,7 @@ let state = {
   pastEntry: null,     // registro anterior da mesma combinação (releitura do passado)
   _shortcutOpen: false, // se a pessoa abriu o atalho de necessidade
   gratidoes: ['', '', ''], // 3 pontos de gratidão
+  raivaIntensidadeAntes: null, raivaIntensidadeDepois: null,
   pensamentoRegistro: '', provaPensamentoRegistro: '', pensamentoRegistroUltimaEtapa: 1.5
 };
 
@@ -5562,9 +6479,26 @@ function renderAction(c) {
     });
   }
 
-  const btns = list.map(a => `
+  const nkEfetiva = nk || ((getEmotionData() || {}).need) || 'Corpo';
+  const banco = bancoCombinacao(state.mode, state.emotion, nkEfetiva);
+  const reflexaoHtml = banco ? `
+    <div style="background:${isPos ? 'rgba(74,94,66,0.15)' : 'rgba(232,96,26,0.1)'};border-left:3px solid ${accent()};border-radius:10px;padding:14px 16px;margin-bottom:16px">
+      <p style="font-size:14px;color:var(--text-primary);font-family:'Poppins',sans-serif;font-weight:300;line-height:1.65;font-style:italic">${banco.reflexao}</p>
+    </div>` : '';
+  const redeHtml = ['Tristeza','Medo','Ansiedade'].includes(state.emotion) ? `
+    <p style="font-size:12px;color:var(--text-secondary);font-family:'Poppins',sans-serif;font-weight:300;line-height:1.6;margin-bottom:16px">${REDE_SEGURANCA}</p>` : '';
+  const botoesIntensidade = campo => [0,1,2,3,4,5,6,7,8,9,10].map(n =>
+    `<button class="action-btn" style="flex:1;padding:8px 0;text-align:center;${state[campo] === n ? 'border-color:'+accent()+';font-weight:600' : ''}" onclick="state.${campo}=${n};render()">${n}</button>`).join('');
+  const raivaAntesHtml = state.emotion === 'Raiva' ? `
+    <p class="card-sub" style="margin-bottom:8px">Qual é a intensidade disso que tu tá sentindo, de 0 a 10?</p>
+    <div style="display:flex;gap:4px;margin-bottom:16px">${botoesIntensidade('raivaIntensidadeAntes')}</div>` : '';
+  const raivaDepoisHtml = state.emotion === 'Raiva' ? `
+    <p class="card-sub" style="margin-top:16px;margin-bottom:8px">Faz a ação que tu escolheu, para 5 minutos e anota de novo: e agora, qual é a intensidade?</p>
+    <div style="display:flex;gap:4px;margin-bottom:8px">${botoesIntensidade('raivaIntensidadeDepois')}</div>` : '';
+  window._acoesTela = list.slice();
+  const btns = list.map((a, i) => `
     <button class="action-btn ${state.action === a ? 'selected-'+state.mode : ''}"
-      onclick="selectAction('${a.replace(/'/g,"\\'")}')">
+      onclick="selectAction(window._acoesTela[${i}])">
       ${a}
       ${badgeComunidade(nk, a)}
     </button>
@@ -5575,9 +6509,11 @@ function renderAction(c) {
   if (nk2 && (getActions(state.mode, state.emotion, nk2).length > 0)) {
     const list2 = getActions(state.mode, state.emotion, nk2);
     const n2 = NEEDS[nk2];
-    const btns2 = list2.map(a => `
+    const base2 = window._acoesTela.length;
+    window._acoesTela = window._acoesTela.concat(list2);
+    const btns2 = list2.map((a, i) => `
       <button class="action-btn ${state.action === a ? 'selected-'+state.mode : ''}"
-        onclick="selectAction('${a.replace(/'/g,"\\'")}')">
+        onclick="selectAction(window._acoesTela[${base2 + i}])">
         ${a}
         ${badgeComunidade(nk2, a)}
       </button>
@@ -5596,8 +6532,12 @@ function renderAction(c) {
       ? 'Inteligência emocional também se desenvolve no dia bom: escolhe um cuidado pra continuar bem. Se não quiser, pode pular — sem cobrança. 🧡'
       : 'Um cuidado pequeno e concreto pra ti hoje.'
     }</p>
+    ${reflexaoHtml}
+    ${raivaAntesHtml}
     ${btns}
     ${secondActionsHtml}
+    ${raivaDepoisHtml}
+    ${redeHtml}
     ${(typeof recargaHtmlRegistro === 'function') ? recargaHtmlRegistro(state.action, state.mode) : ''}
     <p class="card-sub" style="margin-top:14px;margin-bottom:6px">Ou escreve a tua:</p>
     <textarea id="ta-action" placeholder="Hoje eu vou…" style="min-height:60px">${state.customAction}</textarea>
@@ -9053,9 +9993,12 @@ function renderTesteRelacoes(){
     var qtdBem = testeRespostas.filter(function(t){ return t === 'bem'; }).length;
     var reconhecimento = (tema !== 'bem' && qtdBem > 0)
       ? '<p class="teste-texto">E olha: em ' + qtdBem + ' das 6 cenas tu já te posiciona. Tu não tá começando do zero. 🧡</p>' : '';
-    var conviteTexto = tema === 'bem'
+    var ehPlayTeste = document.documentElement.classList.contains('app-android');
+    var conviteTexto = ehPlayTeste
+      ? 'A trilha “Saber não é viver” acontece dentro da Comunidade Emocionadas: seis meses falando de relacionamentos, um tema por mês, com aula ao vivo, prática e conversa durante o mês inteiro e acesso ao aplicativo completo. 🧡'
+      : (tema === 'bem'
       ? 'A trilha “Saber não é viver” acontece dentro da Comunidade Emocionadas, que é paga: seis meses falando de relacionamentos, um tema por mês, com aula ao vivo, prática e conversa durante o mês inteiro e acesso ao aplicativo completo. Planos a partir de R$ 49,90/mês. Pra aprofundar o que tu já vive — e seguir vivendo diferente. 🧡'
-      : 'Esse tema faz parte da trilha “Saber não é viver”: seis meses falando de relacionamentos, um tema por mês. A trilha acontece dentro da Comunidade Emocionadas, que é paga, com aula ao vivo todo mês, prática e conversa durante o mês inteiro e acesso ao aplicativo completo. Planos a partir de R$ 49,90/mês. Quer viver diferente, não só saber? 🧡';
+      : 'Esse tema faz parte da trilha “Saber não é viver”: seis meses falando de relacionamentos, um tema por mês. A trilha acontece dentro da Comunidade Emocionadas, que é paga, com aula ao vivo todo mês, prática e conversa durante o mês inteiro e acesso ao aplicativo completo. Planos a partir de R$ 49,90/mês. Quer viver diferente, não só saber? 🧡');
     try { localStorage.setItem('re-teste-relacoes', JSON.stringify({ tema: tema, quando: new Date().toISOString() })); } catch(_){}
     prog.textContent = 'Teu resultado';
     fill.style.width = '100%';
@@ -9069,7 +10012,7 @@ function renderTesteRelacoes(){
         '<p class="tc-rotulo">Comunidade Emocionadas</p>' +
         '<h3>Saber não é viver</h3>' +
         '<p>' + conviteTexto + '</p>' +
-        '<a href="https://kjansenbonatto.github.io/reset-novo-layout/entrar.html" target="_blank" rel="noopener">Quero entrar na comunidade</a>' +
+        '<a class="so-web" href="https://kjansenbonatto.github.io/reset-novo-layout/entrar.html" target="_blank" rel="noopener">Quero entrar na comunidade</a>' +
       '</div>' +
       '<button class="teste-refazer" onclick="comecarTesteRelacoes()">Refazer o teste</button>';
   }
