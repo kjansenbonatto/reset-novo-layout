@@ -2349,7 +2349,7 @@ body.theme-aquarela .theme-toggle, body.theme-aquarela .settings-toggle { displa
 (function () {
   try {
     if (document.referrer.indexOf('android-app://') === 0) sessionStorage.setItem('re-android', '1');
-    if (sessionStorage.getItem('re-android') === '1') document.documentElement.classList.add('app-android');
+    if (sessionStorage.getItem('re-android') === '1' || /[?&]play=1/.test(location.search)) document.documentElement.classList.add('app-android');
   } catch (_) {}
 })();
 </script>
@@ -7589,8 +7589,10 @@ function verificarAcessoVencendo(){
   var dias = Math.round((vence - hoje) / 86400000);
   if (dias < 0 || dias > 5) { box.style.display='none'; box.innerHTML=''; return; }
   var dataFmt = ('0'+vence.getDate()).slice(-2) + '/' + ('0'+(vence.getMonth()+1)).slice(-2);
+  var ehPlay = document.documentElement.classList.contains('app-android');
   box.innerHTML = '<div class="aula-hoje"><p>Teu acesso completo vai até <strong>' + dataFmt + '</strong> 🧡<br>' +
-    'Quer continuar? Teu lugar é na <a href="https://kjansenbonatto.github.io/reset-novo-layout/entrar.html" target="_blank" rel="noopener">Comunidade Emocionadas</a>.</p></div>';
+    (ehPlay ? 'Quer continuar? Fala com a Kamila pra renovar teu acesso à Comunidade Emocionadas.</p></div>'
+            : 'Quer continuar? Teu lugar é na <a href="https://kjansenbonatto.github.io/reset-novo-layout/entrar.html" target="_blank" rel="noopener">Comunidade Emocionadas</a>.</p></div>');
   box.style.display = '';
 }
 // Boas-vindas da aluna nova (30/12/2026, pedido dela): depois que ela
