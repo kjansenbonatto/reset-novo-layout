@@ -3664,7 +3664,6 @@ const EMOTIONS_CHALLENGING = [
 const EMOTIONS_POSITIVE = [
   { name: "Alegria",      icon: "🌟", need: "Corpo" },
   { name: "Satisfação",   icon: "☀️",  need: "Corpo" },
-  { name: "Serenidade",   icon: "🌿",  need: "Corpo" },
   { name: "Confiança",    icon: "💪",  need: "Valor" },
   { name: "Amor",         icon: "💛",  need: "Conexões" },
   { name: "Surpresa",     icon: "🌠",  need: "Segurança" }
@@ -5268,6 +5267,9 @@ function restoreState() {
     saved.pensamentoRegistro = saved.pensamentoRegistro || '';
     saved.provaPensamentoRegistro = saved.provaPensamentoRegistro || '';
     saved.pensamentoRegistroUltimaEtapa = saved.pensamentoRegistroUltimaEtapa || 1.5;
+    // 02/01/2027: serenidade saiu das emoções; rascunho antigo com ela
+    // volta pra escolha da emoção, sem perder o resto do registro.
+    if (saved.emotion === 'Serenidade') { saved.emotion = null; saved.step = 3; }
     state = saved;
     return true;
   } catch(_) { return false; }
@@ -6488,7 +6490,7 @@ function renderAction(c) {
   const redeHtml = ['Tristeza','Medo','Ansiedade'].includes(state.emotion) ? `
     <p style="font-size:12px;color:var(--text-secondary);font-family:'Poppins',sans-serif;font-weight:300;line-height:1.6;margin-bottom:16px">${REDE_SEGURANCA}</p>` : '';
   const botoesIntensidade = campo => [0,1,2,3,4,5,6,7,8,9,10].map(n =>
-    `<button class="action-btn" style="flex:1;padding:8px 0;text-align:center;${state[campo] === n ? 'border-color:'+accent()+';font-weight:600' : ''}" onclick="state.${campo}=${n};render()">${n}</button>`).join('');
+    `<button class="action-btn" style="flex:1;padding:8px 0;text-align:center;${state[campo] === n ? 'border-color:'+accent()+';font-weight:600' : ''}" onclick="state.${campo}=${n};persistState();render()">${n}</button>`).join('');
   const raivaAntesHtml = state.emotion === 'Raiva' ? `
     <p class="card-sub" style="margin-bottom:8px">Qual é a intensidade disso que tu tá sentindo, de 0 a 10?</p>
     <div style="display:flex;gap:4px;margin-bottom:16px">${botoesIntensidade('raivaIntensidadeAntes')}</div>` : '';
@@ -6705,6 +6707,8 @@ function finish() {
     gratidoes: [...gratidoes],
     pensamentoRegistro: state.pensamentoRegistro || '',
     provaPensamentoRegistro: state.provaPensamentoRegistro || '',
+    raivaIntensidadeAntes: state.emotion === 'Raiva' ? state.raivaIntensidadeAntes : null,
+    raivaIntensidadeDepois: state.emotion === 'Raiva' ? state.raivaIntensidadeDepois : null,
     emoFerramenta: state.emoFerramenta || null,
     rating: null,
     registroId
@@ -6735,7 +6739,12 @@ function finish() {
         nome:          (sessionStorage.getItem('re-nome') || ''),
         o_que_aconteceu: state.eventText || '',
         corpo:           state.bodyText || '',
-        o_que_te_fez_bem: state.celebrateText || ''
+        o_que_te_fez_bem: state.celebrateText || '',
+        // 02/01/2027: intensidade da raiva (0–10, antes e depois) pra
+        // planilha. Colunas novas no Apps Script; script publicado
+        // ignora até a atualização na migração, sem quebrar.
+        intensidade_antes:  state.emotion === 'Raiva' ? state.raivaIntensidadeAntes : null,
+        intensidade_depois: state.emotion === 'Raiva' ? state.raivaIntensidadeDepois : null
       })
     }).catch(() => {});
   }
@@ -10040,9 +10049,9 @@ var EMOCOES = {
 "Não dou conta":{q:"É muita coisa ao mesmo tempo, ou uma coisa só que pesa?",opts:["Muita coisa","Uma coisa só","Não sei"],emo:"Desalento ou tensão",def:"Desalento é a falta de ânimo ao perceber o cansaço e que a meta não vai ser tão fácil.",fonte:"Emocionário",perg:"Qual é a única coisa de agora?"},
 "Culpada":{q:"Tu sabe que fez algo errado, ou só acha que fez?",opts:["Sei que errei","Só acho","Não sei"],emo:"Culpa ou remorso",def:"Culpa é acreditar que tu fez algo ruim — termômetro da consciência. Remorso é quando tu sabe que errou.",fonte:"Emocionário",perg:"Isso é um fato ou uma cobrança tua contigo?"},
 "Ansiosa":{q:"Isso já aconteceu ou tu tá imaginando o que pode acontecer?",opts:["Já aconteceu","Tô imaginando","Os dois"],emo:"Medo / ansiedade",def:"A ansiedade fica na família do medo: preocupação com o que ainda não aconteceu, medo de que algo ruim aconteça.",fonte:"Goleman",perg:"O que é fato hoje, e o que é imaginação?"},
-"Tranquila":{q:"Essa calma vem mais de onde?",opts:["Corpo descansado","Cabeça quieta","Nada pesando agora"],emo:"Tranquilidade / serenidade",def:"Serenidade é a calma de quem não tá em alerta: o corpo entende que tá tudo bem e a cabeça desacelera.",fonte:"Emocionário",perg:"O que te ajuda a ficar assim?"},
+"Tranquila":{q:"Essa calma vem mais de onde?",opts:["Corpo descansado","Cabeça quieta","Nada pesando agora"],emo:"Tranquilidade",def:"Tranquilidade é a calma de quem não tá em alerta: o corpo entende que tá tudo bem e a cabeça desacelera.",fonte:"Emocionário",perg:"O que te ajuda a ficar assim?"},
 "Aliviada":{q:"O que saiu das tuas costas?",opts:["Resolvi algo","Disse o que eu precisava","Passou o que pesava"],emo:"Alívio",def:"Alívio é a sensação de que um peso saiu: a tensão que tava segurando o corpo começa a soltar.",fonte:"Emocionário",perg:"O que tu fez que trouxe esse alívio?"},
-"Leve":{q:"A leveza é mais no corpo ou na cabeça?",opts:["No corpo","Na cabeça","Nos dois"],emo:"Leveza / serenidade",def:"Leveza é quando nada tá pesando: corpo solto, cabeça sem repassar tudo o tempo todo.",fonte:"Emocionário",perg:"O que tu soltou pra ficar leve?"},
+"Leve":{q:"A leveza é mais no corpo ou na cabeça?",opts:["No corpo","Na cabeça","Nos dois"],emo:"Leveza",def:"Leveza é quando nada tá pesando: corpo solto, cabeça sem repassar tudo o tempo todo.",fonte:"Emocionário",perg:"O que tu soltou pra ficar leve?"},
 "Contente":{q:"O que te deixou contente?",opts:["Algo bom aconteceu","Consegui algo","Só tô bem hoje"],emo:"Alegria",def:"Alegria é a energia que sobe quando algo faz bem — e ela também merece ser registrada, não só o que pesa.",fonte:"Emocionário",perg:"O que tu quer guardar desse momento?"},
 "Orgulhosa de mim":{q:"Do que tu tá orgulhosa?",opts:["Disse não / me posicionei","Fiz o que eu precisava","Cuidei de mim"],emo:"Orgulho / satisfação",def:"Orgulho de si é reconhecer o que tu fez por ti. É a prova, no teu dia, de que saber tá virando viver.",fonte:"Emocionário",perg:"O que isso mostra sobre ti?"},
 "Dia comum":{q:"Como tá teu corpo hoje?",opts:["Cansado","Tranquilo","Tenso"],emo:"Dia comum — e tá tudo bem",def:"Nem todo dia é problema, nem todo dia é vitória. Dia comum também conta: é nele que a tua vida acontece, e uma necessidade pequena continua sendo necessidade.",fonte:"Emocionário",perg:"O que tu tava precisando hoje, mesmo sendo um dia comum?"},
@@ -10127,7 +10136,7 @@ function reiniciarEmocoes(){
 }
 function guardarEmocaoNoDiario(){
   var d = EMOCOES[emoPalavra] || {};
-  var mapa = {"Cansada":"Tristeza","Me cobrando":"Culpa","Me comparando":"Inveja","Pesada":"Tristeza","Cabeça que não para":"Ansiedade","Vazia":"Tristeza","Culpada":"Culpa","Ansiosa":"Ansiedade","Tranquila":"Serenidade","Aliviada":"Serenidade","Leve":"Serenidade","Contente":"Alegria","Orgulhosa de mim":"Satisfação","Dia comum":"Serenidade"};
+  var mapa = {"Cansada":"Tristeza","Me cobrando":"Culpa","Me comparando":"Inveja","Pesada":"Tristeza","Cabeça que não para":"Ansiedade","Vazia":"Tristeza","Culpada":"Culpa","Ansiosa":"Ansiedade","Tranquila":null,"Aliviada":null,"Leve":null,"Contente":"Alegria","Orgulhosa de mim":"Satisfação","Dia comum":null};
   var palavrasPositivas = ["Tranquila","Aliviada","Leve","Contente","Orgulhosa de mim","Dia comum"];
   document.getElementById('screen-emocoes').classList.remove('active');
   startDiary();
